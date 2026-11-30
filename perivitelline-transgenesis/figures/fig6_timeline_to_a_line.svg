@@ -23,10 +23,21 @@
     those three months is made on evidence gathered in the first five days.
     Zebrafish reach sexual maturity at roughly 3 months.
 
-  PALETTE
-    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
-    invitro #DCE8EE/#7FA8BC | embryo #CFE0CB/#6F9469 | raise #F4E2AC/#C9AC63
-    gate #A8392B | ok #4E7A4A | caution #C98A2B
+  PALETTE - near-monochrome. One accent only, for the injected payload.
+    ink         #1A1A1A   all text, principal outlines
+    grey        #6E6E6E   secondary text, leader lines
+    grey-light  #A6A6A6   ticks, hairlines
+    hairline    #D8D8D8   rules
+    panel       #F4F4F2   box fills
+    chorion     #AFAFAF fill / #5F5F5F stroke
+    perivitell. #EFEFEF fill / #A6A6A6 stroke
+    yolk        #D9D9D9 fill / #8C8C8C stroke
+    blastodisc  #BDBDBD fill / #3A3A3A stroke
+    payload     #9E3B2B   DNA + transfection reagent - the only hue in the set
+
+  Severity and status are carried by glyphs (open / half / filled circles) and by
+  rule weight, never by hue, so every panel survives greyscale printing and reads
+  correctly for colour-blind viewers.
 -->
 <svg
    xmlns="http://www.w3.org/2000/svg"
@@ -57,56 +68,56 @@
 
     <!-- gate guide lines, drawn behind the bars -->
     <g id="gate-lines">
-      <path d="M 265.7,54 L 265.7,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
-      <path d="M 334.3,54 L 334.3,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
-      <path d="M 542,54 L 542,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
-      <text x="265.7" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 1</text>
-      <text x="334.3" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 2</text>
-      <text x="542" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 3</text>
+      <path d="M 265.7,54 L 265.7,284" fill="none" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4,3" />
+      <path d="M 334.3,54 L 334.3,284" fill="none" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4,3" />
+      <path d="M 542,54 L 542,284" fill="none" stroke="#1A1A1A" stroke-width="1" stroke-dasharray="4,3" />
+      <text x="265.7" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">gate 1</text>
+      <text x="334.3" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">gate 2</text>
+      <text x="542" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">gate 3</text>
     </g>
 
     <!-- bar 1: in vitro pre-work -->
     <g id="bar-invitro">
-      <rect x="60" y="64" width="160" height="16" rx="2" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="1" />
+      <rect x="60" y="64" width="160" height="16" rx="2" fill="#EFEFEF" stroke="#A6A6A6" stroke-width="1" />
       <text x="66" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">lipoplex vs perivitelline fluid, in a tube (Fig. 4C)</text>
     </g>
 
     <!-- bar 2: inject -->
     <g id="bar-inject">
-      <rect x="216" y="88" width="10" height="16" rx="2" fill="#BC4B36" stroke="#8E3425" stroke-width="1" />
+      <rect x="216" y="88" width="10" height="16" rx="2" fill="#9E3B2B" stroke="#7A2C1D" stroke-width="1" />
       <rect x="229" y="89" width="206" height="14" fill="#FFFFFF" />
       <text x="232" y="100" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">inject &#8212; all six arms, same clutches, one morning</text>
     </g>
 
     <!-- bar 3: embryo readouts -->
     <g id="bar-embryo">
-      <rect x="220" y="112" width="45.7" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <rect x="220" y="112" width="45.7" height="16" rx="2" fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1" />
       <text x="272" y="124" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">readouts 1&#8211;3: survival, expression, and <tspan font-weight="bold">which tissue</tspan></text>
     </g>
 
     <!-- bar 4: integration -->
     <g id="bar-integration">
-      <rect x="311.4" y="136" width="22.9" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <rect x="311.4" y="136" width="22.9" height="16" rx="2" fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1" />
       <text x="341" y="148" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">readout 4: Tol2 junction PCR and copy number, 5 dpf</text>
     </g>
 
     <!-- bar 5: raise F0 -->
     <g id="bar-raise">
-      <rect x="334.3" y="160" width="45.7" height="16" rx="2" fill="#F4E2AC" stroke="#C9AC63" stroke-width="1" />
-      <rect x="404" y="160" width="110.4" height="16" rx="2" fill="#F4E2AC" stroke="#C9AC63" stroke-width="1" />
+      <rect x="334.3" y="160" width="45.7" height="16" rx="2" fill="#D9D9D9" stroke="#8C8C8C" stroke-width="1" />
+      <rect x="404" y="160" width="110.4" height="16" rx="2" fill="#D9D9D9" stroke="#8C8C8C" stroke-width="1" />
       <text x="410" y="172" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">raise F0 to adulthood</text>
     </g>
 
     <!-- bar 6: outcross and F1 screen -->
     <g id="bar-f1">
-      <rect x="514.4" y="184" width="27.6" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <rect x="514.4" y="184" width="27.6" height="16" rx="2" fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1" />
       <text x="548" y="196" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">outcross F0, screen F1</text>
     </g>
 
     <!-- bar 7: establish line -->
     <g id="bar-line">
-      <rect x="542" y="208" width="138" height="16" rx="2" fill="#E8F0E6" stroke="#4E7A4A" stroke-width="1" />
-      <text x="548" y="220" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">establish the line, raise F1</text>
+      <rect x="542" y="208" width="138" height="16" rx="2" fill="#F2F2F0" stroke="#1A1A1A" stroke-width="1" />
+      <text x="548" y="220" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">establish the line, raise F1</text>
     </g>
 
     <!-- axis -->
@@ -143,28 +154,28 @@
     <text x="38" y="344" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">The three decisions, and what stops the experiment</text>
 
     <g id="gate-1">
-      <rect x="18" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#A8392B" stroke-width="1.1" />
-      <text x="28" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Gate 1 &#8212; day 2</text>
+      <rect x="18" y="356" width="220" height="82" rx="3" fill="#F4F4F2" stroke="#1A1A1A" stroke-width="1.1" />
+      <text x="28" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Gate 1 &#8212; day 2</text>
       <text x="28" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Arm 1 made normal, expressing</text>
       <text x="28" y="396" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">embryos, and arm 2 shows reporter</text>
       <text x="28" y="406" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">in <tspan font-weight="bold">blastoderm-derived tissue</tspan>.</text>
-      <text x="28" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">Stop if arm 2 is yolk-only.</text>
+      <text x="28" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Stop if arm 2 is yolk-only.</text>
       <text x="28" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">no amount of raising will rescue it</text>
     </g>
 
     <g id="gate-2">
-      <rect x="250" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#A8392B" stroke-width="1.1" />
-      <text x="260" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Gate 2 &#8212; day 5</text>
+      <rect x="250" y="356" width="220" height="82" rx="3" fill="#F4F4F2" stroke="#1A1A1A" stroke-width="1.1" />
+      <text x="260" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Gate 2 &#8212; day 5</text>
       <text x="260" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Tol2 junctions are detectable in</text>
       <text x="260" y="396" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">arm 2 and absent in arm 4.</text>
-      <text x="260" y="412" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">Stop if arm 2 matches arm 4.</text>
+      <text x="260" y="412" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Stop if arm 2 matches arm 4.</text>
       <text x="260" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">that means episomal plasmid only, and</text>
       <text x="260" y="430" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">three months of fish would prove nothing</text>
     </g>
 
     <g id="gate-3">
-      <rect x="482" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#4E7A4A" stroke-width="1.1" />
-      <text x="492" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#4E7A4A">Gate 3 &#8212; month 3</text>
+      <rect x="482" y="356" width="220" height="82" rx="3" fill="#F4F4F2" stroke="#1A1A1A" stroke-width="1.1" />
+      <text x="492" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Gate 3 &#8212; month 3</text>
       <text x="492" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">F1 clutches carry the reporter.</text>
       <text x="492" y="400" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Report <tspan font-weight="bold">% of F0 transmitting</tspan>,</text>
       <text x="492" y="410" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">beside arm 1 on the same clutches.</text>

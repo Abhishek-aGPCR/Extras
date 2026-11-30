@@ -27,10 +27,21 @@
 
   PANEL B IS A PREDICTION, NOT A RESULT. It is drawn in outline and labelled as such.
 
-  PALETTE
-    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
-    perivitelline #DCE8EE/#7FA8BC | lectin #2E6B8A | payload #BC4B36
-    ok #4E7A4A | caution #C98A2B | risk #A8392B
+  PALETTE - near-monochrome. One accent only, for the injected payload.
+    ink         #1A1A1A   all text, principal outlines
+    grey        #6E6E6E   secondary text, leader lines
+    grey-light  #A6A6A6   ticks, hairlines
+    hairline    #D8D8D8   rules
+    panel       #F4F4F2   box fills
+    chorion     #AFAFAF fill / #5F5F5F stroke
+    perivitell. #EFEFEF fill / #A6A6A6 stroke
+    yolk        #D9D9D9 fill / #8C8C8C stroke
+    blastodisc  #BDBDBD fill / #3A3A3A stroke
+    payload     #9E3B2B   DNA + transfection reagent - the only hue in the set
+
+  Severity and status are carried by glyphs (open / half / filled circles) and by
+  rule weight, never by hue, so every panel survives greyscale printing and reads
+  correctly for colour-blind viewers.
 -->
 <svg
    xmlns="http://www.w3.org/2000/svg"
@@ -60,44 +71,44 @@
     <text x="38" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">What is dissolved in that 100&#8211;300 nL</text>
     <text x="38" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">85 proteins present at every stage, maternal in origin, already there before the egg is laid</text>
 
-    <rect x="18" y="54" width="330" height="178" rx="3" fill="#F2F7F9" stroke="#7FA8BC" stroke-width="0.9" id="pvf-container" />
+    <rect x="18" y="54" width="330" height="178" rx="3" fill="#F6F6F6" stroke="#A6A6A6" stroke-width="0.9" id="pvf-container" />
 
     <!-- lectins -->
     <g id="class-lectins">
       <g transform="translate(42,78)">
-        <path d="M -5,2 L -5,6 M -8.2,-1.6 L -5,2 L -1.8,-1.6" fill="none" stroke="#2E6B8A" stroke-width="1.5" />
-        <path d="M 5,2 L 5,6 M 1.8,-1.6 L 5,2 L 8.2,-1.6" fill="none" stroke="#2E6B8A" stroke-width="1.5" />
+        <path d="M -5,2 L -5,6 M -8.2,-1.6 L -5,2 L -1.8,-1.6" fill="none" stroke="#3A3A3A" stroke-width="1.5" />
+        <path d="M 5,2 L 5,6 M 1.8,-1.6 L 5,2 L 8.2,-1.6" fill="none" stroke="#3A3A3A" stroke-width="1.5" />
       </g>
       <text x="62" y="76" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">Lectins</text>
       <text x="62" y="87" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">C-reactive protein (2 pentraxins) and C-type lectins</text>
       <text x="62" y="97" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">with galactose- and rhamnose-binding domains</text>
-      <text x="62" y="108" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#2E6B8A">&#8594; cross-link anything with a sugar on it</text>
+      <text x="62" y="108" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; cross-link anything with a sugar on it</text>
     </g>
 
     <!-- alpha-2-macroglobulin -->
     <g id="class-a2m">
       <g transform="translate(42,128)">
-        <path d="M -6,-5 C -9,0 -9,4 -6,6 L 6,6 C 9,4 9,0 6,-5" fill="none" stroke="#6F5B86" stroke-width="1.5" />
-        <path d="M -6,-5 L -2,-1 M 6,-5 L 2,-1" fill="none" stroke="#6F5B86" stroke-width="1.2" />
+        <path d="M -6,-5 C -9,0 -9,4 -6,6 L 6,6 C 9,4 9,0 6,-5" fill="none" stroke="#5A5A5A" stroke-width="1.5" />
+        <path d="M -6,-5 L -2,-1 M 6,-5 L 2,-1" fill="none" stroke="#5A5A5A" stroke-width="1.2" />
       </g>
       <text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">&#945;-2-macroglobulin</text>
       <text x="62" y="137" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">8 isoforms from 6 genes, at every stage sampled</text>
-      <text x="62" y="148" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#6F5B86">&#8594; broad-substrate protease trap</text>
+      <text x="62" y="148" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; broad-substrate protease trap</text>
     </g>
 
     <!-- chitinases and glucosidases -->
     <g id="class-glycosidases">
       <g transform="translate(42,172)">
-        <path d="M -7,0 L 7,0" fill="none" stroke="#C98A2B" stroke-width="1.5" />
-        <path d="M -7,-4 L -7,4 M 0,-4 L 0,4 M 7,-4 L 7,4" fill="none" stroke="#C98A2B" stroke-width="1.5" />
-        <path d="M 2.5,-7 L 5.5,-4" fill="none" stroke="#C98A2B" stroke-width="1.2" />
+        <path d="M -7,0 L 7,0" fill="none" stroke="#5F5F5F" stroke-width="1.5" />
+        <path d="M -7,-4 L -7,4 M 0,-4 L 0,4 M 7,-4 L 7,4" fill="none" stroke="#5F5F5F" stroke-width="1.5" />
+        <path d="M 2.5,-7 L 5.5,-4" fill="none" stroke="#5F5F5F" stroke-width="1.2" />
       </g>
       <text x="62" y="170" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">Chitinases and glucosidases</text>
       <text x="62" y="181" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">acidic chitinases Chia.3 and Chia.4</text>
-      <text x="62" y="192" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#C98A2B">&#8594; enzymatically remodel foreign surfaces</text>
+      <text x="62" y="192" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; enzymatically remodel foreign surfaces</text>
     </g>
 
-    <path d="M 30,206 L 336,206" fill="none" stroke="#7FA8BC" stroke-width="0.6" />
+    <path d="M 30,206 L 336,206" fill="none" stroke="#A6A6A6" stroke-width="0.6" />
     <text x="30" y="220" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">&#8776; 1.5 mg/mL total protein. Agglutinating activity</text>
     <text x="30" y="230" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">survives a 10-fold dilution.</text>
 
@@ -111,7 +122,7 @@
 
     <text x="370" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
     <text x="390" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Predicted fate of a cationic lipoplex</text>
-    <text x="390" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#A8392B" font-style="italic">a prediction from the composition above, not a measurement</text>
+    <text x="390" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A" font-style="italic">a prediction from the composition above, not a measurement</text>
 
     <text x="520" y="68" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="middle">in buffer</text>
     <text x="640" y="68" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="middle">in perivitelline fluid</text>
@@ -122,18 +133,18 @@
       <text x="374" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">as injected</text>
       <text x="374" y="106" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">cationic, &#8776;150 nm</text>
       <g id="fate-1-buffer">
-        <circle cx="498" cy="96" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="520" cy="104" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="542" cy="94" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="510" cy="82" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="534" cy="112" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="498" cy="96" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="520" cy="104" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="542" cy="94" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="510" cy="82" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="534" cy="112" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
       </g>
       <g id="fate-1-pvf">
-        <circle cx="618" cy="96" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="640" cy="104" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="662" cy="94" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="630" cy="82" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="654" cy="112" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="618" cy="96" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="640" cy="104" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="662" cy="94" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="630" cy="82" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="654" cy="112" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
       </g>
     </g>
 
@@ -143,21 +154,21 @@
       <text x="374" y="170" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">protein corona;</text>
       <text x="374" y="180" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">surface charge lost</text>
       <g id="fate-2-buffer">
-        <circle cx="498" cy="162" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="520" cy="170" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="542" cy="160" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="510" cy="148" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="534" cy="178" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="498" cy="162" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="520" cy="170" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="542" cy="160" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="510" cy="148" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="534" cy="178" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
       </g>
       <g id="fate-2-pvf">
-        <circle cx="618" cy="162" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="618" cy="162" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
-        <circle cx="640" cy="170" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="640" cy="170" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
-        <circle cx="662" cy="160" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="662" cy="160" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
-        <circle cx="630" cy="146" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="630" cy="146" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="618" cy="162" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="618" cy="162" r="8" fill="none" stroke="#3A3A3A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="640" cy="170" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="640" cy="170" r="8" fill="none" stroke="#3A3A3A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="662" cy="160" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="662" cy="160" r="8" fill="none" stroke="#3A3A3A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="630" cy="146" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="630" cy="146" r="8" fill="none" stroke="#3A3A3A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
       </g>
     </g>
 
@@ -168,22 +179,22 @@
       <text x="374" y="244" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">aggregates too big</text>
       <text x="374" y="254" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">to be endocytosed</text>
       <g id="fate-3-buffer">
-        <circle cx="498" cy="226" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="520" cy="234" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="542" cy="224" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="510" cy="212" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="534" cy="242" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <text x="520" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#4E7A4A" text-anchor="middle">stays dispersed</text>
+        <circle cx="498" cy="226" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="520" cy="234" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="542" cy="224" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="510" cy="212" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="534" cy="242" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <text x="520" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">stays dispersed</text>
       </g>
       <g id="fate-3-pvf">
-        <circle cx="630" cy="220" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="639" cy="227" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="628" cy="231" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="640" cy="215" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="650" cy="226" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="636" cy="238" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
-        <circle cx="637" cy="226" r="18" fill="none" stroke="#2E6B8A" stroke-width="1.2" />
-        <text x="637" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#A8392B" text-anchor="middle">agglutinates</text>
+        <circle cx="630" cy="220" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="639" cy="227" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="628" cy="231" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="640" cy="215" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="650" cy="226" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="636" cy="238" r="5" fill="#E0CBC7" stroke="#9E3B2B" stroke-width="0.9" />
+        <circle cx="637" cy="226" r="18" fill="none" stroke="#3A3A3A" stroke-width="1.2" />
+        <text x="637" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">agglutinates</text>
       </g>
     </g>
   </g>
@@ -196,7 +207,7 @@
 
     <!-- step 1 -->
     <g id="step-1">
-      <rect x="18" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <rect x="18" y="326" width="150" height="86" rx="3" fill="#F4F4F2" stroke="#6E6E6E" stroke-width="0.9" />
       <text x="28" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">1 &#160;Harvest the fluid</text>
       <text x="28" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Cut chorions of 0&#8211;2 hpf</text>
       <text x="28" y="367" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">embryos, collect the fluid</text>
@@ -209,7 +220,7 @@
 
     <!-- step 2 -->
     <g id="step-2">
-      <rect x="192" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <rect x="192" y="326" width="150" height="86" rx="3" fill="#F4F4F2" stroke="#6E6E6E" stroke-width="0.9" />
       <text x="202" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">2 &#160;Challenge</text>
       <text x="202" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Your lipoplex into:</text>
       <text x="202" y="369" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; neat perivitelline fluid</text>
@@ -222,7 +233,7 @@
 
     <!-- step 3 -->
     <g id="step-3">
-      <rect x="366" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <rect x="366" y="326" width="150" height="86" rx="3" fill="#F4F4F2" stroke="#6E6E6E" stroke-width="0.9" />
       <text x="376" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">3 &#160;Measure</text>
       <text x="376" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; particle size, by light</text>
       <text x="376" y="367" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#160;&#160;scattering</text>
@@ -237,12 +248,12 @@
     <g id="step-4-gate">
       <rect x="540" y="326" width="162" height="86" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.3" />
       <text x="550" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">4 &#160;Go / no-go</text>
-      <circle cx="556" cy="358" r="3.4" fill="#4E7A4A" />
+      <circle cx="556" cy="358" r="3.6" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
       <text x="566" y="361" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Size and charge hold</text>
-      <text x="566" y="371" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">&#8594; inject embryos</text>
-      <circle cx="556" cy="386" r="3.4" fill="#A8392B" />
+      <text x="566" y="371" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; inject embryos</text>
+      <circle cx="556" cy="386" r="3.4" fill="#1A1A1A" />
       <text x="566" y="389" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">It aggregates</text>
-      <text x="566" y="399" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">&#8594; reformulate first (Fig. 7)</text>
+      <text x="566" y="399" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; reformulate first (Fig. 7)</text>
     </g>
 
     <text x="18" y="434" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">This costs one spawning and a few hours of instrument time, and it is the single cheapest way to find out whether the whole idea is viable.</text>

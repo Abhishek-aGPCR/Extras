@@ -26,10 +26,21 @@
                         25 pg / (300+1) nL = 0.083 pg/nL
         ratio 20x to 60x
 
-  PALETTE
-    ink #1A1A1A | grey #6E6E6E | grey-light #B4B4B4 | hairline #D8D8D8
-    chorion #C4B183/#8A7846 | perivitelline #DCE8EE/#7FA8BC | yolk #F4E2AC/#9A7F3C
-    blastodisc #CFE0CB/#6F9469 | hit #2E6B8A | miss #C0C0C0 | payload #BC4B36
+  PALETTE - near-monochrome. One accent only, for the injected payload.
+    ink         #1A1A1A   all text, principal outlines
+    grey        #6E6E6E   secondary text, leader lines
+    grey-light  #A6A6A6   ticks, hairlines
+    hairline    #D8D8D8   rules
+    panel       #F4F4F2   box fills
+    chorion     #AFAFAF fill / #5F5F5F stroke
+    perivitell. #EFEFEF fill / #A6A6A6 stroke
+    yolk        #D9D9D9 fill / #8C8C8C stroke
+    blastodisc  #BDBDBD fill / #3A3A3A stroke
+    payload     #9E3B2B   DNA + transfection reagent - the only hue in the set
+
+  Severity and status are carried by glyphs (open / half / filled circles) and by
+  rule weight, never by hue, so every panel survives greyscale printing and reads
+  correctly for colour-blind viewers.
 -->
 <svg
    xmlns="http://www.w3.org/2000/svg"
@@ -64,37 +75,37 @@
 
       <g id="t1-vectors" transform="translate(200,160)">
         <!-- misses -->
-        <g transform="rotate(11.25)"  id="t1-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(33.75)"  id="t1-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(56.25)"  id="t1-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(78.75)"  id="t1-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(101.25)" id="t1-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(123.75)" id="t1-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(146.25)" id="t1-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(168.75)" id="t1-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(191.25)" id="t1-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(213.75)" id="t1-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(326.25)" id="t1-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
-        <g transform="rotate(348.75)" id="t1-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(11.25)"  id="t1-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(33.75)"  id="t1-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(56.25)"  id="t1-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(78.75)"  id="t1-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(101.25)" id="t1-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(123.75)" id="t1-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(146.25)" id="t1-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(168.75)" id="t1-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(191.25)" id="t1-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(213.75)" id="t1-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(326.25)" id="t1-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
+        <g transform="rotate(348.75)" id="t1-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#C8C8C8" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C8C8C8" /></g>
         <!-- hits: the four trajectories that reach the animal-pole cap -->
-        <g transform="rotate(236.25)" id="t1-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(258.75)" id="t1-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(281.25)" id="t1-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(303.75)" id="t1-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(236.25)" id="t1-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(258.75)" id="t1-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(281.25)" id="t1-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(303.75)" id="t1-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
       </g>
 
       <g id="t1-egg" transform="translate(200,160)">
-        <circle cx="0" cy="0" r="52" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
-        <circle cx="0" cy="0" r="49.8" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.8" />
-        <circle cx="0" cy="0" r="38.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="1.1" />
+        <circle cx="0" cy="0" r="52" fill="#AFAFAF" stroke="#5F5F5F" stroke-width="1" />
+        <circle cx="0" cy="0" r="49.8" fill="#EFEFEF" stroke="#A6A6A6" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="38.6" fill="#D9D9D9" stroke="#6E6E6E" stroke-width="1.1" />
         <path d="M -26.9,-27.7 A 38.6,38.6 0 0 1 26.9,-27.7 C 19,-21.8 -19,-21.8 -26.9,-27.7 Z"
-              fill="#CFE0CB" stroke="#6F9469" stroke-width="1.4" />
+              fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1.4" />
       </g>
 
       <g id="t1-text">
         <text x="200" y="266" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Target: the blastodisc</text>
         <text x="200" y="280" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">a cap of half-angle 44&#176; at the animal pole</text>
-        <text x="200" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#2E6B8A" text-anchor="middle" font-weight="bold">4 of 16 in section &#8212; 14% of all 3-D directions</text>
+        <text x="200" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#1A1A1A" text-anchor="middle" font-weight="bold">4 of 16 in section &#8212; 14% of all 3-D directions</text>
         <text x="200" y="307" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">and the egg must first be rolled animal-pole up</text>
       </g>
     </g>
@@ -103,36 +114,36 @@
     <g id="target-2-perivitelline">
 
       <g id="t2-vectors" transform="translate(520,160)">
-        <g transform="rotate(11.25)"  id="t2-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(33.75)"  id="t2-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(56.25)"  id="t2-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(78.75)"  id="t2-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(101.25)" id="t2-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(123.75)" id="t2-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(146.25)" id="t2-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(168.75)" id="t2-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(191.25)" id="t2-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(213.75)" id="t2-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(236.25)" id="t2-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(258.75)" id="t2-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(281.25)" id="t2-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(303.75)" id="t2-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(326.25)" id="t2-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
-        <g transform="rotate(348.75)" id="t2-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(11.25)"  id="t2-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(33.75)"  id="t2-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(56.25)"  id="t2-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(78.75)"  id="t2-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(101.25)" id="t2-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(123.75)" id="t2-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(146.25)" id="t2-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(168.75)" id="t2-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(191.25)" id="t2-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(213.75)" id="t2-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(236.25)" id="t2-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(258.75)" id="t2-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(281.25)" id="t2-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(303.75)" id="t2-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(326.25)" id="t2-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
+        <g transform="rotate(348.75)" id="t2-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#3A3A3A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#3A3A3A" /></g>
       </g>
 
       <g id="t2-egg" transform="translate(520,160)">
-        <circle cx="0" cy="0" r="52" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
-        <circle cx="0" cy="0" r="49.8" fill="#DCE8EE" stroke="#2E6B8A" stroke-width="1.4" />
-        <circle cx="0" cy="0" r="38.6" fill="#F4E2AC" stroke="#2E6B8A" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="52" fill="#AFAFAF" stroke="#5F5F5F" stroke-width="1" />
+        <circle cx="0" cy="0" r="49.8" fill="#EFEFEF" stroke="#3A3A3A" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="38.6" fill="#D9D9D9" stroke="#3A3A3A" stroke-width="1.4" />
         <path d="M -26.9,-27.7 A 38.6,38.6 0 0 1 26.9,-27.7 C 19,-21.8 -19,-21.8 -26.9,-27.7 Z"
-              fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+              fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1" />
       </g>
 
       <g id="t2-text">
         <text x="520" y="266" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Target: the perivitelline space</text>
         <text x="520" y="280" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">a complete shell enclosing the whole egg</text>
-        <text x="520" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#2E6B8A" text-anchor="middle" font-weight="bold">16 of 16 &#8212; 100% of all 3-D directions</text>
+        <text x="520" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#1A1A1A" text-anchor="middle" font-weight="bold">16 of 16 &#8212; 100% of all 3-D directions</text>
         <text x="520" y="307" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">orientation of the egg does not matter</text>
       </g>
     </g>
@@ -150,12 +161,12 @@
     <g id="volume-chart">
 
       <text x="150" y="376" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Blastodisc</text>
-      <rect x="156" y="366" width="50.1" height="13" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" id="bar-blastodisc" />
+      <rect x="156" y="366" width="50.1" height="13" fill="#BDBDBD" stroke="#3A3A3A" stroke-width="1" id="bar-blastodisc" />
       <text x="212" y="376" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">&#8776; 4 nL</text>
 
       <text x="150" y="400" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Perivitelline space</text>
-      <rect x="156" y="390" width="166.7" height="13" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="1" id="bar-pvs-min" />
-      <rect x="322.7" y="390" width="39.7" height="13" fill="#F0F5F8" stroke="#7FA8BC" stroke-width="1" stroke-dasharray="2.5,2" id="bar-pvs-range" />
+      <rect x="156" y="390" width="166.7" height="13" fill="#EFEFEF" stroke="#A6A6A6" stroke-width="1" id="bar-pvs-min" />
+      <rect x="322.7" y="390" width="39.7" height="13" fill="#F7F7F7" stroke="#A6A6A6" stroke-width="1" stroke-dasharray="2.5,2" id="bar-pvs-range" />
       <text x="368" y="400" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">100&#8211;300 nL</text>
 
       <!-- log axis -->
@@ -182,19 +193,19 @@
       <text x="462" y="368" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Inject 1 nL carrying 25 pg of DNA</text>
 
       <g id="dose-row-cell">
-        <circle cx="468" cy="386" r="3.6" fill="#BC4B36" />
+        <circle cx="468" cy="386" r="3.6" fill="#9E3B2B" />
         <text x="480" y="389" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">into the cell (&#8776; 4 nL)</text>
         <text x="702" y="389" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">&#8776; 5 pg/nL</text>
       </g>
 
       <g id="dose-row-shell">
-        <circle cx="468" cy="408" r="2" fill="#BC4B36" opacity="0.45" />
+        <circle cx="468" cy="408" r="2" fill="#9E3B2B" opacity="0.45" />
         <text x="480" y="411" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">into the shell (100&#8211;300 nL)</text>
         <text x="702" y="411" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">0.08&#8211;0.25 pg/nL</text>
       </g>
 
       <path d="M 462,424 L 702,424" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
-      <text x="462" y="442" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BC4B36">20&#8211;60&#215; more dilute at the cell surface</text>
+      <text x="462" y="442" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">20&#8211;60&#215; more dilute at the cell surface</text>
       <text x="462" y="456" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">before a single molecule has crossed a membrane</text>
     </g>
   </g>

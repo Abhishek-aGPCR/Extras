@@ -21,9 +21,21 @@
     PEG shielding and ionizable rather than permanently cationic lipids are the standard
     remedies for protein-corona formation and are listed in that order of expected payoff.
 
-  PALETTE
-    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
-    risk #A8392B | caution #C98A2B | ok #4E7A4A | accent #2E6B8A
+  PALETTE - near-monochrome. One accent only, for the injected payload.
+    ink         #1A1A1A   all text, principal outlines
+    grey        #6E6E6E   secondary text, leader lines
+    grey-light  #A6A6A6   ticks, hairlines
+    hairline    #D8D8D8   rules
+    panel       #F4F4F2   box fills
+    chorion     #AFAFAF fill / #5F5F5F stroke
+    perivitell. #EFEFEF fill / #A6A6A6 stroke
+    yolk        #D9D9D9 fill / #8C8C8C stroke
+    blastodisc  #BDBDBD fill / #3A3A3A stroke
+    payload     #9E3B2B   DNA + transfection reagent - the only hue in the set
+
+  Severity and status are carried by glyphs (open / half / filled circles) and by
+  rule weight, never by hue, so every panel survives greyscale printing and reads
+  correctly for colour-blind viewers.
 -->
 <svg
    xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +65,7 @@
     <text x="18" y="43" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">every endpoint names a specific barrier from Figure 3, and every barrier has a specific thing to change</text>
 
     <!-- start -->
-    <rect x="186" y="54" width="348" height="26" rx="3" fill="#F6E4E1" stroke="#A8392B" stroke-width="1.2" id="start-box" />
+    <rect x="186" y="54" width="348" height="26" rx="3" fill="#EFEFEF" stroke="#1A1A1A" stroke-width="1.2" id="start-box" />
     <text x="360" y="71" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Arm 2 produced no germline founders</text>
     <path d="M 360,80 L 360,90" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 360,94 L 357,87 L 363,87 Z" fill="#6E6E6E" />
@@ -65,16 +77,16 @@
     <!-- Q1 -> no -->
     <path d="M 534,109 L 556,109" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 560,109 L 553,112 L 553,106 Z" fill="#6E6E6E" />
-    <text x="545" y="104" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#A8392B" text-anchor="middle">no</text>
-    <rect x="562" y="88" width="140" height="44" rx="3" fill="#F6E4E1" stroke="#A8392B" stroke-width="1" />
-    <text x="570" y="102" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">Stop here.</text>
+    <text x="545" y="104" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">no</text>
+    <rect x="562" y="88" width="140" height="44" rx="3" fill="#EFEFEF" stroke="#1A1A1A" stroke-width="1" />
+    <text x="570" y="102" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Stop here.</text>
     <text x="570" y="113" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The construct, mRNA, fish or</text>
     <text x="570" y="123" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">technique is at fault, not the route.</text>
 
     <!-- Q1 -> yes -->
     <path d="M 360,122 L 360,138" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 360,142 L 357,135 L 363,135 Z" fill="#6E6E6E" />
-    <text x="372" y="134" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#4E7A4A">yes</text>
+    <text x="372" y="134" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">yes</text>
 
     <!-- Q2 -->
     <rect x="186" y="144" width="348" height="26" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1" id="q2-box" />
@@ -96,12 +108,12 @@
     <rect x="18" y="204" width="332" height="20" rx="2" fill="#1A1A1A" id="left-header" />
     <text x="184" y="218" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">NO EXPRESSION &#8212; nothing reached the cytosol</text>
 
-    <rect x="18" y="230" width="332" height="62" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+    <rect x="18" y="230" width="332" height="62" rx="3" fill="#F4F4F2" stroke="#6E6E6E" stroke-width="0.9" />
     <text x="28" y="245" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Look at the in vitro result from Figure 4C:</text>
-    <circle cx="33" cy="259" r="3" fill="#A8392B" />
-    <text x="43" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">it aggregated in perivitelline fluid &#8594; <tspan font-weight="bold" fill="#A8392B">barrier 2</tspan></text>
-    <circle cx="33" cy="277" r="3" fill="#C98A2B" />
-    <text x="43" y="280" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">it stayed intact &#8594; <tspan font-weight="bold" fill="#C98A2B">barrier 3 or 4</tspan> (uptake, escape)</text>
+    <circle cx="33" cy="259" r="3.4" fill="#1A1A1A" />
+    <text x="43" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">it aggregated in perivitelline fluid &#8594; <tspan font-weight="bold" fill="#1A1A1A">barrier 2</tspan></text>
+    <circle cx="33" cy="277" r="3.4" fill="none" stroke="#1A1A1A" stroke-width="1.1" /><path d="M 33,273.6 A 3.4,3.4 0 0 1 33,280.4 Z" fill="#1A1A1A" />
+    <text x="43" y="280" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">it stayed intact &#8594; <tspan font-weight="bold" fill="#1A1A1A">barrier 3 or 4</tspan> (uptake, escape)</text>
 
     <path d="M 184,292 L 184,304" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 184,308 L 181,301 L 187,301 Z" fill="#6E6E6E" />
@@ -109,7 +121,7 @@
     <rect x="18" y="310" width="332" height="128" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1" />
     <text x="28" y="325" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Levers, best expected payoff first</text>
 
-    <text x="28" y="341" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#A8392B">for barrier 2</text>
+    <text x="28" y="341" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">for barrier 2</text>
     <text x="28" y="353" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Shield it: ionizable-lipid nanoparticle with a PEG</text>
     <text x="36" y="363" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">coat, rather than a bare cationic lipoplex</text>
     <text x="28" y="375" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Compete the lectins: free <tspan font-weight="bold">galactose and rhamnose</tspan></text>
@@ -117,7 +129,7 @@
     <text x="36" y="395" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">specificities of the C-type lectins actually present</text>
     <text x="28" y="407" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Inject less volume at higher concentration</text>
 
-    <text x="28" y="423" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#C98A2B">for barriers 3 and 4</text>
+    <text x="28" y="423" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">for barriers 3 and 4</text>
     <text x="28" y="434" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Image a labelled lipoplex at the blastodisc surface</text>
   </g>
 
@@ -127,12 +139,12 @@
     <rect x="370" y="204" width="332" height="20" rx="2" fill="#1A1A1A" id="right-header" />
     <text x="536" y="218" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">EXPRESSION &#8212; but it never became a line</text>
 
-    <rect x="370" y="230" width="332" height="62" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+    <rect x="370" y="230" width="332" height="62" rx="3" fill="#F4F4F2" stroke="#6E6E6E" stroke-width="0.9" />
     <text x="380" y="245" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Look at readout 3 &#8212; which tissue was lit up:</text>
-    <circle cx="385" cy="259" r="3" fill="#A8392B" />
-    <text x="395" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">yolk / YSL only &#8594; <tspan font-weight="bold" fill="#A8392B">barrier 3</tspan>, wrong compartment</text>
-    <circle cx="385" cy="277" r="3" fill="#C98A2B" />
-    <text x="395" y="280" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">blastoderm, but late and patchy &#8594; <tspan font-weight="bold" fill="#C98A2B">barrier 5</tspan></text>
+    <circle cx="385" cy="259" r="3.4" fill="#1A1A1A" />
+    <text x="395" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">yolk / YSL only &#8594; <tspan font-weight="bold" fill="#1A1A1A">barrier 3</tspan>, wrong compartment</text>
+    <circle cx="385" cy="277" r="3.4" fill="none" stroke="#1A1A1A" stroke-width="1.1" /><path d="M 385,273.6 A 3.4,3.4 0 0 1 385,280.4 Z" fill="#1A1A1A" />
+    <text x="395" y="280" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">blastoderm, but late and patchy &#8594; <tspan font-weight="bold" fill="#1A1A1A">barrier 5</tspan></text>
 
     <path d="M 536,292 L 536,304" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 536,308 L 533,301 L 539,301 Z" fill="#6E6E6E" />
@@ -140,12 +152,12 @@
     <rect x="370" y="310" width="332" height="128" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.1" />
     <text x="380" y="325" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Levers, best expected payoff first</text>
 
-    <text x="380" y="341" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#A8392B">for barrier 3</text>
+    <text x="380" y="341" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">for barrier 3</text>
     <text x="380" y="353" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Inject at the animal pole, so the bolus sits against</text>
     <text x="388" y="363" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">the blastodisc instead of spreading round the shell</text>
     <text x="380" y="375" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; This also recovers part of the dose (Figure 2B)</text>
 
-    <text x="380" y="391" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#C98A2B">for barrier 5 &#8212; the timing problem</text>
+    <text x="380" y="391" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">for barrier 5 &#8212; the timing problem</text>
     <text x="380" y="403" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; Measure the lag directly: deliver reporter <tspan font-style="italic">mRNA</tspan> and</text>
     <text x="388" y="413" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">time the first fluorescence. That number decides it.</text>
     <text x="380" y="425" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; If the lag is hours, no formulation rescues plasmid</text>
@@ -160,8 +172,8 @@
     <path d="M 360,452 L 360,462" fill="none" stroke="#6E6E6E" stroke-width="1" />
     <path d="M 360,466 L 357,459 L 363,459 Z" fill="#6E6E6E" />
 
-    <rect x="18" y="468" width="684" height="62" rx="3" fill="#E8F0E6" stroke="#4E7A4A" stroke-width="1.2" id="offramp-box" />
-    <text x="30" y="485" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#4E7A4A">If barrier 5 is confirmed, the method is not dead &#8212; it is just not a transgenesis method</text>
+    <rect x="18" y="468" width="684" height="62" rx="3" fill="#F2F2F0" stroke="#1A1A1A" stroke-width="1.2" id="offramp-box" />
+    <text x="30" y="485" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">If barrier 5 is confirmed, the method is not dead &#8212; it is just not a transgenesis method</text>
     <text x="30" y="500" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">A route that delivers nucleic acid into F0 embryos without a steady hand, without dechorionation, and without hitting a 250 &#181;m cell is still worth having. It</text>
     <text x="30" y="511" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">would serve transient mosaic labelling, reporter and knockdown screens, and teaching &#8212; all of which tolerate the delay that kills germline transgenesis.</text>
     <text x="30" y="524" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Deciding in advance to report that outcome, rather than discarding it, is what makes this project worth starting.</text>
