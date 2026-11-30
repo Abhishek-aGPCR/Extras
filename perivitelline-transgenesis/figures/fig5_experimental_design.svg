@@ -172,12 +172,12 @@
         <circle cx="0" cy="12.5" r="1.5" fill="#9E3B2B" opacity="0.7" />
       </g>
       <text x="62" y="262" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">5 &#160;Bath lipofection, dechorionated</text>
-      <text x="62" y="273" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">the published alternative route</text>
+      <text x="62" y="273" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">later stages only &#8212; see note</text>
       <text x="236" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Same lipoplex, but soaked</text>
       <text x="236" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">after removing the chorion</text>
-      <text x="432" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Benchmark. If soaking already works as well, the</text>
-      <text x="432" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">injection step buys only the chorion &#8212; which is a</text>
-      <text x="432" y="282" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">real but smaller claim.</text>
+      <text x="432" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Delivery chemistry alone, decoupled from the chorion.</text>
+      <text x="432" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Cannot be run at 1 cell: early dechorionated embryos</text>
+      <text x="432" y="282" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">do not survive it (Fig. 1C). Run at a later stage.</text>
       <path d="M 18,290 L 702,290" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
     </g>
 
@@ -276,7 +276,7 @@
   <!-- ===================== 90 Caption ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
     <text x="18" y="540" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 5.</tspan> A design in which a negative result is still informative. (<tspan font-weight="bold">A</tspan>) Each arm isolates exactly one variable; arm 1 is what makes the rest interpretable, and arm 5</text>
-    <text x="18" y="552" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">is the standard the proposal must beat. (<tspan font-weight="bold">B</tspan>) Readouts are ordered by cost, so the experiment can be abandoned early and cheaply. Readout 3 is the one most likely</text>
+    <text x="18" y="552" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">is a delivery-chemistry control, not a benchmark &#8212; it cannot be run at 1 cell. (<tspan font-weight="bold">B</tspan>) Readouts are ordered by cost, so the experiment can be abandoned early. Readout 3 is most likely</text>
     <text x="18" y="564" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">to be skipped and the one most likely to be decisive: a yolk-restricted reporter is the characteristic signature of a payload that reached the egg but not the cell.</text>
   </g>
 

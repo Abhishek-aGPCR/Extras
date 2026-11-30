@@ -90,9 +90,9 @@
       <rect x="318" y="68" width="150" height="17" rx="2" fill="#F4F4F2" stroke="#9A9A9A" stroke-width="0.8" />
       <circle cx="328" cy="76.5" r="3.8" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
       <text x="340" y="80" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Bypassed &#8212; a real gain</text>
-      <text x="492" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The needle delivers past it, so chorion</text>
-      <text x="492" y="86" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">permeability stops mattering. Bath</text>
-      <text x="492" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">lipofection must dechorionate; this need not.</text>
+      <text x="492" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The needle delivers past it. Bath lipofection</text>
+      <text x="492" y="86" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">must dechorionate first, which early embryos</text>
+      <text x="492" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">do not survive (Fig. 1C). So this is the only route.</text>
       <path d="M 18,106 L 702,106" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
     </g>
 
