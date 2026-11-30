@@ -46,8 +46,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    version="1.1"
    width="180mm"
-   height="123mm"
-   viewBox="0 0 720 492"
+   height="129.2mm"
+   viewBox="0 0 720 517"
    id="fig6">
 
   <title>Timeline from injection to a germline-confirmed line</title>
@@ -57,7 +57,7 @@
 
   <!-- ===================== 00 Background ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
-    <rect x="0" y="0" width="720" height="492" fill="#ffffff" id="artboard" />
+    <rect x="0" y="0" width="720" height="517" fill="#ffffff" id="artboard" />
   </g>
 
   <!-- ===================== 10 Panel A - gantt ===================== -->
@@ -188,6 +188,11 @@
   <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
     <text x="18" y="462" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 6.</tspan> The schedule is deliberately front-loaded. Gates 1 and 2 fall within five days and cost almost nothing; they exist so that the three-month commitment</text>
     <text x="18" y="474" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">to raising F0 fish is only ever made on evidence. The in vitro week before day 0 is cheaper still, and can retire the whole idea before any embryo is touched.</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="95 Sources" id="layer-sources" style="display:inline">
+      <path d="M 18,496 L 702,496" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="18" y="508" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Zebrafish reach sexual maturity at roughly 3 months, which sets the length of the only expensive step. Gate criteria are set out in Figure 5.</text>
   </g>
 
 </svg>

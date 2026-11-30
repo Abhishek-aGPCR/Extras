@@ -51,8 +51,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    version="1.1"
    width="180mm"
-   height="150mm"
-   viewBox="0 0 720 600"
+   height="156.2mm"
+   viewBox="0 0 720 625"
    id="fig5">
 
   <title>Experimental design: six arms and a readout ladder</title>
@@ -62,7 +62,7 @@
 
   <!-- ===================== 00 Background ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
-    <rect x="0" y="0" width="720" height="600" fill="#ffffff" id="artboard" />
+    <rect x="0" y="0" width="720" height="625" fill="#ffffff" id="artboard" />
   </g>
 
   <!-- ===================== 10 Panel A - arms ===================== -->
@@ -278,6 +278,11 @@
     <text x="18" y="540" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 5.</tspan> A design in which a negative result is still informative. (<tspan font-weight="bold">A</tspan>) Each arm isolates exactly one variable; arm 1 is what makes the rest interpretable, and arm 5</text>
     <text x="18" y="552" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">is a delivery-chemistry control, not a benchmark &#8212; it cannot be run at 1 cell. (<tspan font-weight="bold">B</tspan>) Readouts are ordered by cost, so the experiment can be abandoned early. Readout 3 is most likely</text>
     <text x="18" y="564" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">to be skipped and the one most likely to be decisive: a yolk-restricted reporter is the characteristic signature of a payload that reached the egg but not the cell.</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="95 Sources" id="layer-sources" style="display:inline">
+      <path d="M 18,604 L 702,604" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="18" y="616" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Doses are standard zebrafish practice, not optimised values. The arm 5 constraint is set out in Figure 1C. Readout 3 distinguishes blastoderm-derived tissue from the extraembryonic yolk syncytial layer.</text>
   </g>
 
 </svg>

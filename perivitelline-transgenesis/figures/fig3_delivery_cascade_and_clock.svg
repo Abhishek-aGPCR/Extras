@@ -48,8 +48,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    version="1.1"
    width="180mm"
-   height="145mm"
-   viewBox="0 0 720 580"
+   height="154.0mm"
+   viewBox="0 0 720 616"
    id="fig3">
 
   <title>The delivery cascade and the developmental clock</title>
@@ -59,7 +59,7 @@
 
   <!-- ===================== 00 Background ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
-    <rect x="0" y="0" width="720" height="580" fill="#ffffff" id="artboard" />
+    <rect x="0" y="0" width="720" height="616" fill="#ffffff" id="artboard" />
   </g>
 
   <!-- ===================== 10 Panel A - cascade ===================== -->
@@ -107,13 +107,13 @@
         <circle cx="-2" cy="0" r="2.6" fill="#9E3B2B" opacity="0.75" />
       </g>
       <text x="64" y="124" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">2 &#160;Perivitelline fluid</text>
-      <text x="64" y="136" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">100&#8211;300 nL, &#8776; 1.5 mg/mL protein</text>
+      <text x="64" y="136" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">100&#8211;300 nL est. &#183; &#8776;1.5 mg/mL derived</text>
       <rect x="318" y="116" width="150" height="17" rx="2" fill="#F4F4F2" stroke="#9A9A9A" stroke-width="0.8" />
       <circle cx="328" cy="124.5" r="3.8" fill="#1A1A1A" />
       <text x="340" y="128" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Hostile &#8212; and never tested</text>
       <text x="492" y="124" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Lectins, 8 &#945;-2-macroglobulin isoforms,</text>
-      <text x="492" y="134" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">chitinases. Agglutinates particles, and still</text>
-      <text x="492" y="144" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">does so at 10% dilution. See Figure 4.</text>
+      <text x="492" y="134" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">chitinases. Agglutinates Gram-negative bacteria;</text>
+      <text x="492" y="144" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">effect on a lipoplex is untested. See Figure 4.</text>
       <path d="M 18,154 L 702,154" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
     </g>
 
@@ -269,6 +269,12 @@
   <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
     <text x="18" y="560" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 3.</tspan> Injection buys you barrier 1 and inherits barriers 2&#8211;6. The perivitelline fluid (2) and the cleavage clock (5) are the two untested</text>
     <text x="18" y="572" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">assumptions the whole proposal rests on. Lipoplex timings in <tspan font-weight="bold">B</tspan> are typical cultured-cell ranges, not zebrafish measurements &#8212; measure them first.</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="95 Sources" id="layer-sources" style="display:inline">
+      <path d="M 18,584 L 702,584" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="18" y="596" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Chorion: Bonsignorio et al. 1996 Zygote 4:101. Perivitelline fluid: De la Paz et al. 2020 Biomolecules 10:1274. Nanoparticle uptake: Chen et al. 2016 Nanotoxicology 10:42. Staging: Kimmel et al. 1995.</text>
+      <text x="18" y="607" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Lipoplex timings in B are typical values from cultured cells, NOT zebrafish measurements, and are the quantity most worth measuring first.</text>
   </g>
 
 </svg>

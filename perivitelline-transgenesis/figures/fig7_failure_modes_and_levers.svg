@@ -44,8 +44,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    version="1.1"
    width="180mm"
-   height="146mm"
-   viewBox="0 0 720 584"
+   height="155.0mm"
+   viewBox="0 0 720 620"
    id="fig7">
 
   <title>Failure modes and the levers that address them</title>
@@ -55,7 +55,7 @@
 
   <!-- ===================== 00 Background ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
-    <rect x="0" y="0" width="720" height="584" fill="#ffffff" id="artboard" />
+    <rect x="0" y="0" width="720" height="620" fill="#ffffff" id="artboard" />
   </g>
 
   <!-- ===================== 10 Tree - trunk ===================== -->
@@ -183,6 +183,12 @@
   <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
     <text x="18" y="552" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 7.</tspan> Each negative result points at one barrier from Figure 3, and each barrier has a specific, cheap thing to change. The galactose and rhamnose</text>
     <text x="18" y="564" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">lever is not generic advice: those are the published sugar specificities of the C-type lectins found in zebrafish perivitelline fluid, so they are the right competitors to try.</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="95 Sources" id="layer-sources" style="display:inline">
+      <path d="M 18,588 L 702,588" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="18" y="600" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Lectin sugar specificities (galactose, rhamnose): De la Paz et al. 2020 Biomolecules 10:1274. Lipid-nanoparticle evidence in zebrafish embryos: Patton et al. 2018 Zebrafish 15:217 (injected,</text>
+      <text x="18" y="611" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">non-toxic, naked mRNA gave little or no expression); ionizable-lipid ranking in zebrafish embryos: Escalona-Rayo et al. 2023 Biomed Pharmacother 165:115065.</text>
   </g>
 
 </svg>

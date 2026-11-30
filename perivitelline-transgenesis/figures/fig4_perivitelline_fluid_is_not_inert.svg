@@ -50,8 +50,8 @@
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    version="1.1"
    width="180mm"
-   height="125mm"
-   viewBox="0 0 720 500"
+   height="134.0mm"
+   viewBox="0 0 720 536"
    id="fig4">
 
   <title>The perivitelline fluid is not an inert buffer</title>
@@ -61,7 +61,7 @@
 
   <!-- ===================== 00 Background ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
-    <rect x="0" y="0" width="720" height="500" fill="#ffffff" id="artboard" />
+    <rect x="0" y="0" width="720" height="536" fill="#ffffff" id="artboard" />
   </g>
 
   <!-- ===================== 10 Panel A - composition ===================== -->
@@ -82,7 +82,7 @@
       <text x="62" y="76" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">Lectins</text>
       <text x="62" y="87" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">C-reactive protein (2 pentraxins) and C-type lectins</text>
       <text x="62" y="97" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">with galactose- and rhamnose-binding domains</text>
-      <text x="62" y="108" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; cross-link anything with a sugar on it</text>
+      <text x="62" y="108" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8594; bind glycosylated surfaces &#8212; shown for bacteria</text>
     </g>
 
     <!-- alpha-2-macroglobulin -->
@@ -109,8 +109,8 @@
     </g>
 
     <path d="M 30,206 L 336,206" fill="none" stroke="#A6A6A6" stroke-width="0.6" />
-    <text x="30" y="220" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">&#8776; 1.5 mg/mL total protein. Agglutinating activity</text>
-    <text x="30" y="230" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">survives a 10-fold dilution.</text>
+    <text x="30" y="220" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">&#8776; 1.5 mg/mL total protein (derived: 150 &#181;g per 100 &#181;L).</text>
+    <text x="30" y="230" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Agglutinates Gram-negative bacteria.</text>
 
     <text x="18" y="250" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">This compartment did not evolve to be a delivery</text>
     <text x="18" y="261" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">medium. It evolved to stop particles reaching the</text>
@@ -262,8 +262,14 @@
   <!-- ===================== 90 Caption ===================== -->
   <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
     <text x="18" y="464" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 4.</tspan> The compartment that makes injection easy is also the one evolved to neutralise particles. (<tspan font-weight="bold">A</tspan>) Proteomic composition of zebrafish perivitelline</text>
-    <text x="18" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">fluid: lectins, &#945;-2-macroglobulins and glycosidases at &#8776; 1.5 mg/mL, with agglutinating activity that survives tenfold dilution. (<tspan font-weight="bold">B</tspan>) The predicted consequence for</text>
+    <text x="18" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">fluid: lectins, &#945;-2-macroglobulins and glycosidases, with agglutinating activity demonstrated against Gram-negative bacteria. (<tspan font-weight="bold">B</tspan>) The predicted consequence for</text>
     <text x="18" y="488" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">a cationic lipoplex &#8212; corona formation, charge neutralisation, cross-linking. This is a hypothesis drawn from <tspan font-weight="bold">A</tspan>, not an observation. (<tspan font-weight="bold">C</tspan>) The experiment that tests it.</text>
+  </g>
+
+  <g inkscape:groupmode="layer" inkscape:label="95 Sources" id="layer-sources" style="display:inline">
+      <path d="M 18,504 L 702,504" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="18" y="516" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Panel A is entirely from De la Paz et al. 2020 Biomolecules 10:1274 (doi:10.3390/biom10091274): proteomics of zebrafish perivitelline fluid. Agglutination there was demonstrated against</text>
+      <text x="18" y="527" font-family="Arial, Helvetica, sans-serif" font-size="7.5" fill="#6E6E6E">Gram-negative bacteria. Panel B extends that to a lipoplex, which no one has tested - it is a prediction drawn from panel A, and panel C is the experiment that would settle it.</text>
   </g>
 
 </svg>
