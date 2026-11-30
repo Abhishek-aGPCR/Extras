@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 6 - From injection to a germline-confirmed line, and where to decide
+  ===========================================================================
+  Plain SVG 1.1, presentation attributes only. Inkscape / Affinity safe.
+
+  LAYERS
+    00 Background
+    10 Panel A - gantt    the schedule, with a broken axis (days, then months)
+    20 Panel B - gates    the three go / no-go decisions and their stop conditions
+    90 Caption
+
+  AXIS MAPPING (broken axis, two linear segments)
+    Segment 1, days -7 to +7:    x = 60 + (day + 7) * 22.857
+      day -7 -> 60 | day 0 -> 220 | day 1 -> 242.9 | day 2 -> 265.7 | day 5 -> 334.3 | day 7 -> 380
+    Break drawn between x = 380 and x = 404
+    Segment 2, months 1 to 6:    x = 404 + (month - 1) * 55.2
+      m1 -> 404 | m3 -> 514.4 | m3.5 -> 542 | m4 -> 569.6 | m6 -> 680
+
+  WHY THE SHAPE MATTERS
+    Everything cheap happens in the first week; the single expensive commitment is raising
+    F0 fish for three months. The design in Figure 5 exists so that the decision to spend
+    those three months is made on evidence gathered in the first five days.
+    Zebrafish reach sexual maturity at roughly 3 months.
+
+  PALETTE
+    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
+    invitro #DCE8EE/#7FA8BC | embryo #CFE0CB/#6F9469 | raise #F4E2AC/#C9AC63
+    gate #A8392B | ok #4E7A4A | caution #C98A2B
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="123mm"
+   viewBox="0 0 720 492"
+   id="fig6">
+
+  <title>Timeline from injection to a germline-confirmed line</title>
+  <desc>A schedule showing that all cheap readouts fall in the first five days while the only expensive commitment is a three-month raise, with three go/no-go gates marked.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="492" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - gantt ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - gantt" id="layer-panelA" style="display:inline">
+
+    <text x="18" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Everything cheap happens in week one; only one step costs three months</text>
+
+    <!-- gate guide lines, drawn behind the bars -->
+    <g id="gate-lines">
+      <path d="M 265.7,54 L 265.7,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
+      <path d="M 334.3,54 L 334.3,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
+      <path d="M 542,54 L 542,284" fill="none" stroke="#A8392B" stroke-width="1" stroke-dasharray="4,3" />
+      <text x="265.7" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 1</text>
+      <text x="334.3" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 2</text>
+      <text x="542" y="50" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B" text-anchor="middle">gate 3</text>
+    </g>
+
+    <!-- bar 1: in vitro pre-work -->
+    <g id="bar-invitro">
+      <rect x="60" y="64" width="160" height="16" rx="2" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="1" />
+      <text x="66" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">lipoplex vs perivitelline fluid, in a tube (Fig. 4C)</text>
+    </g>
+
+    <!-- bar 2: inject -->
+    <g id="bar-inject">
+      <rect x="216" y="88" width="10" height="16" rx="2" fill="#BC4B36" stroke="#8E3425" stroke-width="1" />
+      <rect x="229" y="89" width="206" height="14" fill="#FFFFFF" />
+      <text x="232" y="100" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">inject &#8212; all six arms, same clutches, one morning</text>
+    </g>
+
+    <!-- bar 3: embryo readouts -->
+    <g id="bar-embryo">
+      <rect x="220" y="112" width="45.7" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <text x="272" y="124" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">readouts 1&#8211;3: survival, expression, and <tspan font-weight="bold">which tissue</tspan></text>
+    </g>
+
+    <!-- bar 4: integration -->
+    <g id="bar-integration">
+      <rect x="311.4" y="136" width="22.9" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <text x="341" y="148" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">readout 4: Tol2 junction PCR and copy number, 5 dpf</text>
+    </g>
+
+    <!-- bar 5: raise F0 -->
+    <g id="bar-raise">
+      <rect x="334.3" y="160" width="45.7" height="16" rx="2" fill="#F4E2AC" stroke="#C9AC63" stroke-width="1" />
+      <rect x="404" y="160" width="110.4" height="16" rx="2" fill="#F4E2AC" stroke="#C9AC63" stroke-width="1" />
+      <text x="410" y="172" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A">raise F0 to adulthood</text>
+    </g>
+
+    <!-- bar 6: outcross and F1 screen -->
+    <g id="bar-f1">
+      <rect x="514.4" y="184" width="27.6" height="16" rx="2" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      <text x="548" y="196" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">outcross F0, screen F1</text>
+    </g>
+
+    <!-- bar 7: establish line -->
+    <g id="bar-line">
+      <rect x="542" y="208" width="138" height="16" rx="2" fill="#E8F0E6" stroke="#4E7A4A" stroke-width="1" />
+      <text x="548" y="220" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">establish the line, raise F1</text>
+    </g>
+
+    <!-- axis -->
+    <g id="time-axis">
+      <path d="M 60,284 L 380,284" fill="none" stroke="#6E6E6E" stroke-width="0.9" />
+      <path d="M 404,284 L 690,284" fill="none" stroke="#6E6E6E" stroke-width="0.9" />
+      <!-- break marker -->
+      <path d="M 382,289 L 388,279 L 394,289 L 400,279" fill="none" stroke="#6E6E6E" stroke-width="0.9" />
+
+      <g id="axis-ticks-days">
+        <path d="M 60,284 L 60,289 M 220,284 L 220,289 M 242.9,284 L 242.9,289 M 265.7,284 L 265.7,289 M 334.3,284 L 334.3,289" fill="none" stroke="#6E6E6E" stroke-width="0.9" />
+        <text x="60" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">&#8722;7 d</text>
+        <text x="220" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#1A1A1A" text-anchor="middle">day 0</text>
+        <text x="245" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">1</text>
+        <text x="267" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">2</text>
+        <text x="334.3" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">5</text>
+      </g>
+      <g id="axis-ticks-months">
+        <path d="M 404,284 L 404,289 M 514.4,284 L 514.4,289 M 569.6,284 L 569.6,289 M 680,284 L 680,289" fill="none" stroke="#6E6E6E" stroke-width="0.9" />
+        <text x="404" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">1 mo</text>
+        <text x="514.4" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">3</text>
+        <text x="569.6" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">4</text>
+        <text x="680" y="300" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">6</text>
+      </g>
+      <text x="220" y="314" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">days</text>
+      <text x="542" y="314" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">months</text>
+    </g>
+  </g>
+
+  <!-- ===================== 20 Panel B - gates ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel B - gates" id="layer-panelB" style="display:inline">
+
+    <text x="18" y="344" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="38" y="344" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">The three decisions, and what stops the experiment</text>
+
+    <g id="gate-1">
+      <rect x="18" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#A8392B" stroke-width="1.1" />
+      <text x="28" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Gate 1 &#8212; day 2</text>
+      <text x="28" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Arm 1 made normal, expressing</text>
+      <text x="28" y="396" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">embryos, and arm 2 shows reporter</text>
+      <text x="28" y="406" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">in <tspan font-weight="bold">blastoderm-derived tissue</tspan>.</text>
+      <text x="28" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">Stop if arm 2 is yolk-only.</text>
+      <text x="28" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">no amount of raising will rescue it</text>
+    </g>
+
+    <g id="gate-2">
+      <rect x="250" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#A8392B" stroke-width="1.1" />
+      <text x="260" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Gate 2 &#8212; day 5</text>
+      <text x="260" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Tol2 junctions are detectable in</text>
+      <text x="260" y="396" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">arm 2 and absent in arm 4.</text>
+      <text x="260" y="412" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">Stop if arm 2 matches arm 4.</text>
+      <text x="260" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">that means episomal plasmid only, and</text>
+      <text x="260" y="430" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">three months of fish would prove nothing</text>
+    </g>
+
+    <g id="gate-3">
+      <rect x="482" y="356" width="220" height="82" rx="3" fill="#F7F7F5" stroke="#4E7A4A" stroke-width="1.1" />
+      <text x="492" y="372" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#4E7A4A">Gate 3 &#8212; month 3</text>
+      <text x="492" y="386" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">F1 clutches carry the reporter.</text>
+      <text x="492" y="400" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Report <tspan font-weight="bold">% of F0 transmitting</tspan>,</text>
+      <text x="492" y="410" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">beside arm 1 on the same clutches.</text>
+      <text x="492" y="426" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">this is the number the whole proposal</text>
+      <text x="492" y="434" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">lives or dies by</text>
+    </g>
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="462" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 6.</tspan> The schedule is deliberately front-loaded. Gates 1 and 2 fall within five days and cost almost nothing; they exist so that the three-month commitment</text>
+    <text x="18" y="474" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">to raising F0 fish is only ever made on evidence. The in vitro week before day 0 is cheaper still, and can retire the whole idea before any embryo is touched.</text>
+  </g>
+
+</svg>

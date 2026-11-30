@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 5 - Experimental design: six arms and a readout ladder
+  =============================================================
+  Plain SVG 1.1, presentation attributes only. Inkscape / Affinity safe.
+
+  LAYERS
+    00 Background
+    10 Panel A - arms      six injection arms, each with the one thing it controls for
+    20 Panel B - readouts  the ladder of readouts, in the order that fails cheapest first
+    90 Caption
+
+  DESIGN LOGIC
+    Arm 1 is the load-bearing control. Without a working conventional injection in the same
+    hands, on the same clutch, with the same construct, a negative result in arm 2 is
+    uninterpretable - it could mean the route fails, or that the plasmid prep is bad.
+    Arm 3 isolates the contribution of the transfection reagent from the puncture itself.
+    Arm 4 separates episomal expression from genuine Tol2 integration.
+    Arm 5 benchmarks against the published bath-lipofection route.
+    Arm 6 measures the cost of the puncture alone.
+
+    Readout 3 (tissue of expression) is the discriminating one and is easy to miss:
+    at the 1-cell stage yolk and blastodisc are cytoplasmically continuous, but after a few
+    cleavages the yolk syncytial layer is a separate, extraembryonic compartment. A reporter
+    that lights up only the yolk / YSL means the payload entered the wrong compartment, and
+    will never reach the germline, however bright the embryo looks at 24 hpf.
+
+    Standard zebrafish injection doses used as the reference: ~1 nL carrying ~25 pg Tol2
+    donor plasmid and ~25 pg transposase mRNA.
+
+  PALETTE
+    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
+    chorion #C4B183/#8A7846 | perivitelline #DCE8EE/#7FA8BC | yolk #F4E2AC/#9A7F3C
+    blastodisc #CFE0CB/#6F9469 | payload #BC4B36
+    ok #4E7A4A | caution #C98A2B | risk #A8392B
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="150mm"
+   viewBox="0 0 720 600"
+   id="fig5">
+
+  <title>Experimental design: six arms and a readout ladder</title>
+  <desc>Six injection arms, each isolating one variable, and five readouts ordered so that the cheapest and most decisive failures are detected first.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="600" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - arms ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - arms" id="layer-panelA" style="display:inline">
+
+    <text x="18" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Six arms, split across the same clutches</text>
+    <text x="38" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">clutch is the largest nuisance variable in zebrafish injection &#8212; every arm must be represented in every clutch</text>
+
+    <g id="arms-header">
+      <text x="62"  y="64" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">ARM</text>
+      <text x="236" y="64" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">WHAT GOES IN</text>
+      <text x="432" y="64" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">THE ONE THING IT CONTROLS FOR</text>
+      <path d="M 18,70 L 702,70" fill="none" stroke="#1A1A1A" stroke-width="0.8" />
+    </g>
+
+    <!-- ========== arm 1 ========== -->
+    <g id="arm-1">
+      <g transform="translate(38,92)">
+        <circle cx="0" cy="0" r="13" fill="#C4B183" stroke="#8A7846" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="12.4" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.5" />
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.7" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <circle cx="0" cy="-8" r="2.6" fill="#BC4B36" />
+      </g>
+      <text x="62" y="86" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">1 &#160;Conventional, into the cell</text>
+      <text x="62" y="97" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#4E7A4A" font-weight="bold">the load-bearing positive control</text>
+      <text x="236" y="86" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Tol2 donor plasmid &#8776; 25 pg</text>
+      <text x="236" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">+ transposase mRNA &#8776; 25 pg,</text>
+      <text x="236" y="106" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">naked, in &#8776; 1 nL</text>
+      <text x="432" y="86" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Your construct, your fish, your hands. If this arm</text>
+      <text x="432" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">does not make transgenics, nothing else in the</text>
+      <text x="432" y="106" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">experiment can be interpreted.</text>
+      <path d="M 18,114 L 702,114" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== arm 2 ========== -->
+    <g id="arm-2">
+      <g transform="translate(38,136)">
+        <circle cx="0" cy="0" r="13" fill="#C4B183" stroke="#8A7846" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="12.4" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.5" />
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.7" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <circle cx="7.8" cy="-7.8" r="2.4" fill="#BC4B36" />
+        <circle cx="-7.8" cy="-7.8" r="1.6" fill="#BC4B36" opacity="0.6" />
+        <circle cx="10.5" cy="2" r="1.6" fill="#BC4B36" opacity="0.6" />
+      </g>
+      <text x="62" y="130" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">2 &#160;Perivitelline &#43; transfection reagent</text>
+      <text x="62" y="141" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#BC4B36" font-weight="bold">the hypothesis under test</text>
+      <text x="236" y="130" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Same nucleic acids, complexed</text>
+      <text x="236" y="140" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">with transfection reagent,</text>
+      <text x="236" y="150" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">delivered into the shell</text>
+      <text x="432" y="130" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Nothing &#8212; this is the arm being asked about.</text>
+      <text x="432" y="140" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Everything else exists to make its result, positive</text>
+      <text x="432" y="150" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">or negative, mean something.</text>
+      <path d="M 18,158 L 702,158" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== arm 3 ========== -->
+    <g id="arm-3">
+      <g transform="translate(38,180)">
+        <circle cx="0" cy="0" r="13" fill="#C4B183" stroke="#8A7846" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="12.4" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.5" />
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.7" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <path d="M 6.4,-8.8 L 9.2,-6.8 M 7.4,-6.4 L 10.2,-8.8" fill="none" stroke="#BC4B36" stroke-width="1" />
+      </g>
+      <text x="62" y="174" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">3 &#160;Perivitelline, naked DNA</text>
+      <text x="62" y="185" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">no transfection reagent</text>
+      <text x="236" y="174" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Same nucleic acids, no reagent,</text>
+      <text x="236" y="184" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">into the shell</text>
+      <text x="432" y="174" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Whether the reagent does anything at all, and</text>
+      <text x="432" y="184" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">whether puncturing the chorion by itself lets DNA</text>
+      <text x="432" y="194" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">into the cell.</text>
+      <path d="M 18,202 L 702,202" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== arm 4 ========== -->
+    <g id="arm-4">
+      <g transform="translate(38,224)">
+        <circle cx="0" cy="0" r="13" fill="#C4B183" stroke="#8A7846" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="12.4" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.5" />
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.7" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <circle cx="7.8" cy="-7.8" r="2.4" fill="#BC4B36" opacity="0.55" />
+      </g>
+      <text x="62" y="218" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">4 &#160;Perivitelline, no transposase</text>
+      <text x="62" y="229" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">donor plasmid &#43; reagent only</text>
+      <text x="236" y="218" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Donor plasmid &#43; reagent,</text>
+      <text x="236" y="228" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">transposase mRNA omitted</text>
+      <text x="432" y="218" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Episomal expression versus genuine Tol2</text>
+      <text x="432" y="228" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">integration. Plasmid persists and expresses for</text>
+      <text x="432" y="238" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">days without ever integrating.</text>
+      <path d="M 18,246 L 702,246" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== arm 5 ========== -->
+    <g id="arm-5">
+      <g transform="translate(38,268)">
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.9" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <circle cx="-12" cy="-4" r="1.5" fill="#BC4B36" opacity="0.7" />
+        <circle cx="12" cy="-4" r="1.5" fill="#BC4B36" opacity="0.7" />
+        <circle cx="0" cy="-12.5" r="1.5" fill="#BC4B36" opacity="0.7" />
+        <circle cx="-9" cy="9" r="1.5" fill="#BC4B36" opacity="0.7" />
+        <circle cx="9" cy="9" r="1.5" fill="#BC4B36" opacity="0.7" />
+        <circle cx="0" cy="12.5" r="1.5" fill="#BC4B36" opacity="0.7" />
+      </g>
+      <text x="62" y="262" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">5 &#160;Bath lipofection, dechorionated</text>
+      <text x="62" y="273" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">the published alternative route</text>
+      <text x="236" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Same lipoplex, but soaked</text>
+      <text x="236" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">after removing the chorion</text>
+      <text x="432" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Benchmark. If soaking already works as well, the</text>
+      <text x="432" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">injection step buys only the chorion &#8212; which is a</text>
+      <text x="432" y="282" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">real but smaller claim.</text>
+      <path d="M 18,290 L 702,290" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== arm 6 ========== -->
+    <g id="arm-6">
+      <g transform="translate(38,312)">
+        <circle cx="0" cy="0" r="13" fill="#C4B183" stroke="#8A7846" stroke-width="0.7" />
+        <circle cx="0" cy="0" r="12.4" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.5" />
+        <circle cx="0" cy="0" r="9.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="0.7" />
+        <path d="M -6.67,-6.9 A 9.6,9.6 0 0 1 6.67,-6.9 C 4.7,-5.4 -4.7,-5.4 -6.67,-6.9 Z" fill="#CFE0CB" stroke="#6F9469" stroke-width="0.7" />
+        <circle cx="7.8" cy="-7.8" r="2.2" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+      </g>
+      <text x="62" y="306" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">6 &#160;Perivitelline, buffer only</text>
+      <text x="62" y="317" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">and an uninjected sibling group</text>
+      <text x="236" y="306" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Injection buffer alone,</text>
+      <text x="236" y="316" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">into the shell</text>
+      <text x="432" y="306" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The cost of the puncture itself, and the survival</text>
+      <text x="432" y="316" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">baseline every other arm is scored against.</text>
+      <path d="M 18,330 L 702,330" fill="none" stroke="#1A1A1A" stroke-width="0.8" />
+    </g>
+  </g>
+
+  <!-- ===================== 20 Panel B - readouts ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel B - readouts" id="layer-panelB" style="display:inline">
+
+    <text x="18" y="364" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="38" y="364" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Readouts, ordered so the cheapest failure is found first</text>
+
+    <!-- readout 1 -->
+    <g id="readout-1">
+      <rect x="18" y="378" width="130" height="102" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="26" y="394" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">24 hpf &#38; 5 dpf</text>
+      <text x="26" y="408" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">1 &#160;Survival</text>
+      <text x="26" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">and gross morphology,</text>
+      <text x="26" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">scored blind to arm</text>
+      <text x="26" y="448" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Asks: is it tolerated?</text>
+      <text x="26" y="461" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#A8392B">cationic lipids are</text>
+      <text x="26" y="469" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#A8392B">membrane-disruptive</text>
+    </g>
+    <path d="M 152,424 L 164,424" fill="none" stroke="#6E6E6E" stroke-width="1" /><path d="M 168,424 L 161,427 L 161,421 Z" fill="#6E6E6E" />
+
+    <!-- readout 2 -->
+    <g id="readout-2">
+      <rect x="156" y="378" width="130" height="102" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="164" y="394" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">24&#8211;48 hpf</text>
+      <text x="164" y="408" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">2 &#160;Expression</text>
+      <text x="164" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">% reporter-positive,</text>
+      <text x="164" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">mosaicism on a fixed scale</text>
+      <text x="164" y="448" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Asks: did anything</text>
+      <text x="164" y="458" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">get in at all?</text>
+    </g>
+    <path d="M 290,424 L 302,424" fill="none" stroke="#6E6E6E" stroke-width="1" /><path d="M 306,424 L 299,427 L 299,421 Z" fill="#6E6E6E" />
+
+    <!-- readout 3 - the discriminating one -->
+    <g id="readout-3">
+      <rect x="294" y="378" width="130" height="102" rx="3" fill="#FFF8E8" stroke="#C98A2B" stroke-width="1.4" />
+      <text x="302" y="394" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#C98A2B">THE DECIDING ONE</text>
+      <text x="302" y="408" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">3 &#160;Which tissue</text>
+      <text x="302" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">blastoderm-derived tissue,</text>
+      <text x="302" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">or yolk syncytial layer only?</text>
+      <text x="302" y="448" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Yolk-only expression</text>
+      <text x="302" y="458" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">looks like success and</text>
+      <text x="302" y="468" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">can never give a line.</text>
+    </g>
+    <path d="M 428,424 L 440,424" fill="none" stroke="#6E6E6E" stroke-width="1" /><path d="M 444,424 L 437,427 L 437,421 Z" fill="#6E6E6E" />
+
+    <!-- readout 4 -->
+    <g id="readout-4">
+      <rect x="432" y="378" width="130" height="102" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="440" y="394" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">5 dpf</text>
+      <text x="440" y="408" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">4 &#160;Integration</text>
+      <text x="440" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Tol2 junction PCR and</text>
+      <text x="440" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">copy number per genome</text>
+      <text x="440" y="448" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">Asks: integrated, or</text>
+      <text x="440" y="458" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">just episomal plasmid</text>
+      <text x="440" y="468" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">still hanging around?</text>
+    </g>
+    <path d="M 566,424 L 578,424" fill="none" stroke="#6E6E6E" stroke-width="1" /><path d="M 582,424 L 575,427 L 575,421 Z" fill="#6E6E6E" />
+
+    <!-- readout 5 -->
+    <g id="readout-5">
+      <rect x="570" y="378" width="132" height="102" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.4" />
+      <text x="578" y="394" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">3 months</text>
+      <text x="578" y="408" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">5 &#160;Germline</text>
+      <text x="578" y="422" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">raise F0, outcross,</text>
+      <text x="578" y="432" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">screen F1 clutches</text>
+      <text x="578" y="448" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">% founders transmitting.</text>
+      <text x="578" y="461" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">The only readout that</text>
+      <text x="578" y="469" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">decides the question.</text>
+    </g>
+
+    <text x="18" y="502" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Powering: &#8805; 100 embryos per arm per clutch and &#8805; 3 independent clutches for readouts 1&#8211;3; &#8805; 30 F0 adults per arm raised to adulthood for readout 5. Score 1&#8211;3</text>
+    <text x="18" y="514" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">blind to arm. Compare the proposed route against arm 1 on <tspan font-style="italic">founders per injected embryo per hour of operator time</tspan> &#8212; the quantity the proposal actually claims to improve.</text>
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="540" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 5.</tspan> A design in which a negative result is still informative. (<tspan font-weight="bold">A</tspan>) Each arm isolates exactly one variable; arm 1 is what makes the rest interpretable, and arm 5</text>
+    <text x="18" y="552" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">is the standard the proposal must beat. (<tspan font-weight="bold">B</tspan>) Readouts are ordered by cost, so the experiment can be abandoned early and cheaply. Readout 3 is the one most likely</text>
+    <text x="18" y="564" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">to be skipped and the one most likely to be decisive: a yolk-restricted reporter is the characteristic signature of a payload that reached the egg but not the cell.</text>
+  </g>
+
+</svg>

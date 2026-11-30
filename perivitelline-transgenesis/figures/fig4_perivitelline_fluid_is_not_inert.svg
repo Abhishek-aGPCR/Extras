@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 4 - The perivitelline fluid is not an inert buffer
+  =========================================================
+  Plain SVG 1.1, presentation attributes only. Inkscape / Affinity safe.
+
+  LAYERS
+    00 Background
+    10 Panel A - composition    what shotgun proteomics found in the perivitelline fluid
+    20 Panel B - predicted fate cationic lipoplex in buffer vs in perivitelline fluid
+    30 Panel C - bench test     the experiment that settles it before any fish are injected
+    90 Caption
+
+  EVERYTHING IN PANEL A COMES FROM ONE PAPER
+    De la Paz JF, Anguita-Salinas C, Diaz-Celis C, Chavez FP, Allende ML (2020)
+    "The Zebrafish Perivitelline Fluid Provides Maternally-Inherited Defensive Immunity."
+    Biomolecules 10:1274. doi:10.3390/biom10091274  (open access; PMC7564447)
+      - 0.1-0.3 uL of perivitelline fluid per embryo
+      - 100 uL of pure fluid yielded approximately 150 ug total protein  => ~1.5 mg/mL
+      - 85 proteins constitutively present from blastula to hatching, maternal in origin
+      - lectins: C-reactive protein CRP and CRP2 (pentraxins), several C-type lectins with
+        galactose- and rhamnose-binding domains
+      - 8 alpha-2-macroglobulin isoforms from 6 genes, at every stage
+      - acidic chitinases Chia.3 and Chia.4; other glucosidases; transferrin-a at 2 dpf
+      - strong agglutination of bacterial cells; activity still detectable at 10% dilution
+      - authors' own framing: a second defensive barrier, after the chorion
+
+  PANEL B IS A PREDICTION, NOT A RESULT. It is drawn in outline and labelled as such.
+
+  PALETTE
+    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
+    perivitelline #DCE8EE/#7FA8BC | lectin #2E6B8A | payload #BC4B36
+    ok #4E7A4A | caution #C98A2B | risk #A8392B
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="125mm"
+   viewBox="0 0 720 500"
+   id="fig4">
+
+  <title>The perivitelline fluid is not an inert buffer</title>
+  <desc>Proteomic composition of zebrafish perivitelline fluid, the predicted fate of a cationic lipoplex injected into it, and the bench experiment that would settle the question before any embryos are injected.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="500" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - composition ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - composition" id="layer-panelA" style="display:inline">
+
+    <text x="18" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">What is dissolved in that 100&#8211;300 nL</text>
+    <text x="38" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">85 proteins present at every stage, maternal in origin, already there before the egg is laid</text>
+
+    <rect x="18" y="54" width="330" height="178" rx="3" fill="#F2F7F9" stroke="#7FA8BC" stroke-width="0.9" id="pvf-container" />
+
+    <!-- lectins -->
+    <g id="class-lectins">
+      <g transform="translate(42,78)">
+        <path d="M -5,2 L -5,6 M -8.2,-1.6 L -5,2 L -1.8,-1.6" fill="none" stroke="#2E6B8A" stroke-width="1.5" />
+        <path d="M 5,2 L 5,6 M 1.8,-1.6 L 5,2 L 8.2,-1.6" fill="none" stroke="#2E6B8A" stroke-width="1.5" />
+      </g>
+      <text x="62" y="76" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">Lectins</text>
+      <text x="62" y="87" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">C-reactive protein (2 pentraxins) and C-type lectins</text>
+      <text x="62" y="97" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">with galactose- and rhamnose-binding domains</text>
+      <text x="62" y="108" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#2E6B8A">&#8594; cross-link anything with a sugar on it</text>
+    </g>
+
+    <!-- alpha-2-macroglobulin -->
+    <g id="class-a2m">
+      <g transform="translate(42,128)">
+        <path d="M -6,-5 C -9,0 -9,4 -6,6 L 6,6 C 9,4 9,0 6,-5" fill="none" stroke="#6F5B86" stroke-width="1.5" />
+        <path d="M -6,-5 L -2,-1 M 6,-5 L 2,-1" fill="none" stroke="#6F5B86" stroke-width="1.2" />
+      </g>
+      <text x="62" y="126" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">&#945;-2-macroglobulin</text>
+      <text x="62" y="137" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">8 isoforms from 6 genes, at every stage sampled</text>
+      <text x="62" y="148" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#6F5B86">&#8594; broad-substrate protease trap</text>
+    </g>
+
+    <!-- chitinases and glucosidases -->
+    <g id="class-glycosidases">
+      <g transform="translate(42,172)">
+        <path d="M -7,0 L 7,0" fill="none" stroke="#C98A2B" stroke-width="1.5" />
+        <path d="M -7,-4 L -7,4 M 0,-4 L 0,4 M 7,-4 L 7,4" fill="none" stroke="#C98A2B" stroke-width="1.5" />
+        <path d="M 2.5,-7 L 5.5,-4" fill="none" stroke="#C98A2B" stroke-width="1.2" />
+      </g>
+      <text x="62" y="170" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#1A1A1A">Chitinases and glucosidases</text>
+      <text x="62" y="181" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">acidic chitinases Chia.3 and Chia.4</text>
+      <text x="62" y="192" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#C98A2B">&#8594; enzymatically remodel foreign surfaces</text>
+    </g>
+
+    <path d="M 30,206 L 336,206" fill="none" stroke="#7FA8BC" stroke-width="0.6" />
+    <text x="30" y="220" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">&#8776; 1.5 mg/mL total protein. Agglutinating activity</text>
+    <text x="30" y="230" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">survives a 10-fold dilution.</text>
+
+    <text x="18" y="250" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">This compartment did not evolve to be a delivery</text>
+    <text x="18" y="261" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">medium. It evolved to stop particles reaching the</text>
+    <text x="18" y="272" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">embryo &#8212; which is exactly what a lipoplex is.</text>
+  </g>
+
+  <!-- ===================== 20 Panel B - predicted fate ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel B - predicted fate" id="layer-panelB" style="display:inline">
+
+    <text x="370" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="390" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Predicted fate of a cationic lipoplex</text>
+    <text x="390" y="45" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#A8392B" font-style="italic">a prediction from the composition above, not a measurement</text>
+
+    <text x="520" y="68" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="middle">in buffer</text>
+    <text x="640" y="68" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="middle">in perivitelline fluid</text>
+    <path d="M 580,58 L 580,250" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+
+    <!-- row 1: as injected -->
+    <g id="fate-row-1">
+      <text x="374" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">as injected</text>
+      <text x="374" y="106" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">cationic, &#8776;150 nm</text>
+      <g id="fate-1-buffer">
+        <circle cx="498" cy="96" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="520" cy="104" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="542" cy="94" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="510" cy="82" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="534" cy="112" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+      </g>
+      <g id="fate-1-pvf">
+        <circle cx="618" cy="96" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="640" cy="104" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="662" cy="94" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="630" cy="82" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="654" cy="112" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+      </g>
+    </g>
+
+    <!-- row 2: protein corona -->
+    <g id="fate-row-2">
+      <text x="374" y="160" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">seconds later</text>
+      <text x="374" y="170" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">protein corona;</text>
+      <text x="374" y="180" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">surface charge lost</text>
+      <g id="fate-2-buffer">
+        <circle cx="498" cy="162" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="520" cy="170" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="542" cy="160" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="510" cy="148" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="534" cy="178" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+      </g>
+      <g id="fate-2-pvf">
+        <circle cx="618" cy="162" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="618" cy="162" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="640" cy="170" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="640" cy="170" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="662" cy="160" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="662" cy="160" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+        <circle cx="630" cy="146" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="630" cy="146" r="8" fill="none" stroke="#2E6B8A" stroke-width="0.9" stroke-dasharray="1.6,1.4" />
+      </g>
+    </g>
+
+    <!-- row 3: agglutination -->
+    <g id="fate-row-3">
+      <text x="374" y="224" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">minutes later</text>
+      <text x="374" y="234" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">lectins cross-link;</text>
+      <text x="374" y="244" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">aggregates too big</text>
+      <text x="374" y="254" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">to be endocytosed</text>
+      <g id="fate-3-buffer">
+        <circle cx="498" cy="226" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="520" cy="234" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="542" cy="224" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="510" cy="212" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="534" cy="242" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <text x="520" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#4E7A4A" text-anchor="middle">stays dispersed</text>
+      </g>
+      <g id="fate-3-pvf">
+        <circle cx="630" cy="220" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="639" cy="227" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="628" cy="231" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="640" cy="215" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="650" cy="226" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="636" cy="238" r="5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.9" />
+        <circle cx="637" cy="226" r="18" fill="none" stroke="#2E6B8A" stroke-width="1.2" />
+        <text x="637" y="262" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#A8392B" text-anchor="middle">agglutinates</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===================== 30 Panel C - bench test ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="30 Panel C - bench test" id="layer-panelC" style="display:inline">
+
+    <text x="18" y="312" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">C</text>
+    <text x="38" y="312" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Settle it in a week, in a tube, before a single embryo is injected</text>
+
+    <!-- step 1 -->
+    <g id="step-1">
+      <rect x="18" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="28" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">1 &#160;Harvest the fluid</text>
+      <text x="28" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Cut chorions of 0&#8211;2 hpf</text>
+      <text x="28" y="367" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">embryos, collect the fluid</text>
+      <text x="28" y="377" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">with a micropipette.</text>
+      <text x="28" y="391" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#1A1A1A">&#8776; 300 embryos &#8594; 100 &#181;L</text>
+      <text x="28" y="403" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">one morning's spawning</text>
+    </g>
+    <path d="M 172,369 L 186,369" fill="none" stroke="#6E6E6E" stroke-width="1" />
+    <path d="M 190,369 L 183,372 L 183,366 Z" fill="#6E6E6E" />
+
+    <!-- step 2 -->
+    <g id="step-2">
+      <rect x="192" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="202" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">2 &#160;Challenge</text>
+      <text x="202" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Your lipoplex into:</text>
+      <text x="202" y="369" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; neat perivitelline fluid</text>
+      <text x="202" y="380" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; injection buffer</text>
+      <text x="202" y="391" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; BSA at 1.5 mg/mL</text>
+      <text x="202" y="403" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E">the BSA arm separates protein</text>
+    </g>
+    <path d="M 346,369 L 360,369" fill="none" stroke="#6E6E6E" stroke-width="1" />
+    <path d="M 364,369 L 357,372 L 357,366 Z" fill="#6E6E6E" />
+
+    <!-- step 3 -->
+    <g id="step-3">
+      <rect x="366" y="326" width="150" height="86" rx="3" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.9" />
+      <text x="376" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">3 &#160;Measure</text>
+      <text x="376" y="357" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; particle size, by light</text>
+      <text x="376" y="367" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#160;&#160;scattering</text>
+      <text x="376" y="378" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; surface charge (zeta)</text>
+      <text x="376" y="389" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#8226; confocal of a labelled</text>
+      <text x="376" y="399" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">&#160;&#160;lipoplex, for clumping</text>
+    </g>
+    <path d="M 520,369 L 534,369" fill="none" stroke="#6E6E6E" stroke-width="1" />
+    <path d="M 538,369 L 531,372 L 531,366 Z" fill="#6E6E6E" />
+
+    <!-- step 4: the gate -->
+    <g id="step-4-gate">
+      <rect x="540" y="326" width="162" height="86" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.3" />
+      <text x="550" y="343" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">4 &#160;Go / no-go</text>
+      <circle cx="556" cy="358" r="3.4" fill="#4E7A4A" />
+      <text x="566" y="361" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Size and charge hold</text>
+      <text x="566" y="371" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#4E7A4A">&#8594; inject embryos</text>
+      <circle cx="556" cy="386" r="3.4" fill="#A8392B" />
+      <text x="566" y="389" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">It aggregates</text>
+      <text x="566" y="399" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="bold" fill="#A8392B">&#8594; reformulate first (Fig. 7)</text>
+    </g>
+
+    <text x="18" y="434" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">This costs one spawning and a few hours of instrument time, and it is the single cheapest way to find out whether the whole idea is viable.</text>
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="464" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 4.</tspan> The compartment that makes injection easy is also the one evolved to neutralise particles. (<tspan font-weight="bold">A</tspan>) Proteomic composition of zebrafish perivitelline</text>
+    <text x="18" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">fluid: lectins, &#945;-2-macroglobulins and glycosidases at &#8776; 1.5 mg/mL, with agglutinating activity that survives tenfold dilution. (<tspan font-weight="bold">B</tspan>) The predicted consequence for</text>
+    <text x="18" y="488" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">a cationic lipoplex &#8212; corona formation, charge neutralisation, cross-linking. This is a hypothesis drawn from <tspan font-weight="bold">A</tspan>, not an observation. (<tspan font-weight="bold">C</tspan>) The experiment that tests it.</text>
+  </g>
+
+</svg>

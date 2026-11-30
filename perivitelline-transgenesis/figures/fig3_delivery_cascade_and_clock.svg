@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 3 - The delivery cascade, and the clock that constrains it
+  =================================================================
+  Plain SVG 1.1, presentation attributes only. Inkscape / Affinity safe.
+
+  LAYERS
+    00 Background
+    10 Panel A - cascade    six barriers between the needle tip and a heritable transgene
+    20 Panel B - clock      embryo developmental clock vs lipoplex trafficking kinetics
+    90 Caption
+
+  SOURCES FOR THE STATED NUMBERS
+    Chorion pore canals 0.5-0.7 um, 1.5-3 um apart; chorion 1.5-3.5 um thick, three-layered
+      (Bonsignorio et al. 1996, Zygote 4:101, doi:10.1017/s0967199400002975; FE-SEM studies)
+    Perivitelline fluid: 0.1-0.3 uL per embryo; ~150 ug protein per 100 uL (= ~1.5 mg/mL);
+      lectins (C-reactive protein / pentraxins, C-type lectins with galactose and rhamnose
+      binding domains), 8 alpha-2-macroglobulin protease-inhibitor isoforms from 6 genes,
+      acidic chitinases Chia.3 / Chia.4; strong agglutination of particles retained at 10%
+      dilution (De la Paz et al. 2020, Biomolecules 10:1274, doi:10.3390/biom10091274)
+    Nanoparticles cross the chorion and are taken into the embryo by endocytosis
+      (Chen et al. 2016, Nanotoxicology 10:42, doi:10.3109/17435390.2015.1005032)
+    Staging: 1-cell 0-0.75 hpf, 2-cell 0.75 hpf, 8-cell 1.25 hpf, 64-cell 2 hpf,
+      mid-blastula transition ~3 hpf (Kimmel et al. 1995, Dev Dyn 203:253)
+    Lipoplex trafficking times are typical cultured-cell values, NOT zebrafish measurements.
+      They are drawn as ranges and labelled as such.
+
+  PALETTE
+    ink #1A1A1A | grey #6E6E6E | hairline #D8D8D8 | panel #F7F7F5
+    ok #4E7A4A | caution #C98A2B | risk #A8392B
+    chorion #C4B183 | perivitelline #DCE8EE/#7FA8BC | payload #BC4B36 | embryo #6F9469
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="145mm"
+   viewBox="0 0 720 580"
+   id="fig3">
+
+  <title>The delivery cascade and the developmental clock</title>
+  <desc>Six barriers between the needle tip and a heritable transgene, and a comparison of the zebrafish cleavage clock against typical lipoplex trafficking kinetics.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="580" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - cascade ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - cascade" id="layer-panelA" style="display:inline">
+
+    <text x="18" y="32" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="32" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Six barriers between the needle tip and a heritable transgene</text>
+
+    <!-- column headers -->
+    <g id="cascade-header">
+      <text x="64"  y="52" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">BARRIER</text>
+      <text x="318" y="52" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">STATUS FOR THE PERIVITELLINE ROUTE</text>
+      <text x="492" y="52" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#6E6E6E">WHAT IS ACTUALLY KNOWN</text>
+      <path d="M 18,58 L 702,58" fill="none" stroke="#1A1A1A" stroke-width="0.8" />
+    </g>
+
+    <!-- ========== row 1: chorion ========== -->
+    <g id="row-1-chorion">
+      <g id="icon-1" transform="translate(36,80)">
+        <circle cx="0" cy="0" r="13" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M -8,-5 L 8,-5 M -8,5 L 8,5" fill="none" stroke="#8A7846" stroke-width="2.2" />
+        <path d="M -1.6,-7 L -1.6,7 M 4,-7 L 4,7" fill="none" stroke="#F7F7F5" stroke-width="1.6" />
+        <path d="M -9,0 L 6,0" fill="none" stroke="#BC4B36" stroke-width="1.2" />
+        <path d="M 9,0 L 4,2.2 L 4,-2.2 Z" fill="#BC4B36" />
+      </g>
+      <text x="64" y="76" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">1 &#160;Chorion</text>
+      <text x="64" y="88" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">acellular, 1.5&#8211;3.5 &#181;m, pores 0.5&#8211;0.7 &#181;m</text>
+      <rect x="318" y="68" width="150" height="17" rx="2" fill="#E8F0E6" stroke="#4E7A4A" stroke-width="0.8" />
+      <text x="326" y="80" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#4E7A4A">Bypassed &#8212; a real gain</text>
+      <text x="492" y="76" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The needle delivers past it, so chorion</text>
+      <text x="492" y="86" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">permeability stops mattering. Bath</text>
+      <text x="492" y="96" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">lipofection must dechorionate; this need not.</text>
+      <path d="M 18,106 L 702,106" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== row 2: perivitelline fluid ========== -->
+    <g id="row-2-perivitelline">
+      <g id="icon-2" transform="translate(36,128)">
+        <circle cx="0" cy="0" r="13" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.8" />
+        <path d="M -7,-4 L -7,-1 M -8.6,-6 L -7,-4 L -5.4,-6" fill="none" stroke="#2E6B8A" stroke-width="0.9" />
+        <path d="M 1,-6 L 1,-3 M -0.6,-8 L 1,-6 L 2.6,-8" fill="none" stroke="#2E6B8A" stroke-width="0.9" />
+        <path d="M 6,1 L 6,4 M 4.4,-1 L 6,1 L 7.6,-1" fill="none" stroke="#2E6B8A" stroke-width="0.9" />
+        <path d="M -4,5 L -4,8 M -5.6,3 L -4,5 L -2.4,3" fill="none" stroke="#2E6B8A" stroke-width="0.9" />
+        <circle cx="-2" cy="0" r="2.6" fill="#BC4B36" opacity="0.75" />
+      </g>
+      <text x="64" y="124" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">2 &#160;Perivitelline fluid</text>
+      <text x="64" y="136" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">100&#8211;300 nL, &#8776; 1.5 mg/mL protein</text>
+      <rect x="318" y="116" width="150" height="17" rx="2" fill="#F6E4E1" stroke="#A8392B" stroke-width="0.8" />
+      <text x="326" y="128" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Hostile &#8212; and never tested</text>
+      <text x="492" y="124" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Lectins, 8 &#945;-2-macroglobulin isoforms,</text>
+      <text x="492" y="134" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">chitinases. Agglutinates particles, and still</text>
+      <text x="492" y="144" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">does so at 10% dilution. See Figure 4.</text>
+      <path d="M 18,154 L 702,154" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== row 3: plasma membrane ========== -->
+    <g id="row-3-membrane">
+      <g id="icon-3" transform="translate(36,176)">
+        <circle cx="0" cy="0" r="13" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M -9,3 C -4,-1 4,-1 9,3" fill="none" stroke="#6F9469" stroke-width="2.2" />
+        <circle cx="-1" cy="-5" r="3.4" fill="none" stroke="#BC4B36" stroke-width="1.2" />
+        <path d="M -1,-1 L -1,1.4" fill="none" stroke="#BC4B36" stroke-width="1" />
+        <path d="M -1,3.4 L -3,-0.4 L 1,-0.4 Z" fill="#BC4B36" />
+      </g>
+      <text x="64" y="172" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">3 &#160;Plasma membrane</text>
+      <text x="64" y="184" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">uptake must happen at the blastodisc</text>
+      <rect x="318" y="164" width="150" height="17" rx="2" fill="#FAF0DD" stroke="#C98A2B" stroke-width="0.8" />
+      <text x="326" y="176" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#C98A2B">Plausible</text>
+      <text x="492" y="172" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Nanoparticles are endocytosed by embryos</text>
+      <text x="492" y="182" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">once past the chorion. But only 14% of the</text>
+      <text x="492" y="192" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">egg surface is cell; the rest is yolk.</text>
+      <path d="M 18,202 L 702,202" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== row 4: endosomal escape ========== -->
+    <g id="row-4-endosome">
+      <g id="icon-4" transform="translate(36,224)">
+        <circle cx="0" cy="0" r="13" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.8" />
+        <circle cx="-2" cy="1" r="6.4" fill="none" stroke="#6E6E6E" stroke-width="1.1" stroke-dasharray="2.4,1.8" />
+        <circle cx="-2" cy="1" r="2.4" fill="#BC4B36" opacity="0.8" />
+        <path d="M 3,-3 L 8,-7" fill="none" stroke="#BC4B36" stroke-width="1.1" />
+        <path d="M 9.6,-8.6 L 5.2,-5.4 L 8.2,-4.2 Z" fill="#BC4B36" />
+      </g>
+      <text x="64" y="220" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">4 &#160;Endosomal escape</text>
+      <text x="64" y="232" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">the classic bottleneck of lipofection</text>
+      <rect x="318" y="212" width="150" height="17" rx="2" fill="#FAF0DD" stroke="#C98A2B" stroke-width="0.8" />
+      <text x="326" y="224" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#C98A2B">Inefficient, but routine</text>
+      <text x="492" y="220" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Typically a small percentage of internalised</text>
+      <text x="492" y="230" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">material reaches the cytosol. No zebrafish-</text>
+      <text x="492" y="240" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">specific measurement exists.</text>
+      <path d="M 18,250 L 702,250" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== row 5: nucleus before cleavage ========== -->
+    <g id="row-5-nucleus">
+      <g id="icon-5" transform="translate(36,272)">
+        <circle cx="0" cy="0" r="13" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="7.4" fill="#EDEAF2" stroke="#6F5B86" stroke-width="1.1" />
+        <path d="M -4,3 C -1,-2 1,2 4,-3" fill="none" stroke="#6F5B86" stroke-width="1.1" />
+        <circle cx="-6" cy="-7" r="2.2" fill="#BC4B36" opacity="0.8" />
+      </g>
+      <text x="64" y="268" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">5 &#160;Nucleus, before first cleavage</text>
+      <text x="64" y="280" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">Tol2 must integrate while still one cell</text>
+      <rect x="318" y="260" width="150" height="17" rx="2" fill="#F6E4E1" stroke="#A8392B" stroke-width="0.8" />
+      <text x="326" y="272" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Timing conflict &#8212; see panel B</text>
+      <text x="492" y="268" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">The cell divides at &#8776; 45 min. Lipoplexes</text>
+      <text x="492" y="278" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">typically need hours to reach the nucleus.</text>
+      <text x="492" y="288" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">This is the hardest problem in the proposal.</text>
+      <path d="M 18,298 L 702,298" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+    </g>
+
+    <!-- ========== row 6: germline ========== -->
+    <g id="row-6-germline">
+      <g id="icon-6" transform="translate(36,320)">
+        <circle cx="0" cy="0" r="13" fill="#F7F7F5" stroke="#6E6E6E" stroke-width="0.8" />
+        <circle cx="-4.5" cy="2" r="4" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+        <circle cx="4.5" cy="-2" r="4" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+        <path d="M -7,-6 L 7,-6" fill="none" stroke="#6F9469" stroke-width="0.9" stroke-dasharray="2,1.6" />
+      </g>
+      <text x="64" y="316" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">6 &#160;Germline transmission</text>
+      <text x="64" y="328" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#6E6E6E">the only outcome that makes a line</text>
+      <rect x="318" y="308" width="150" height="17" rx="2" fill="#F6E4E1" stroke="#A8392B" stroke-width="0.8" />
+      <text x="326" y="320" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">Follows from 5</text>
+      <text x="492" y="316" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">Germ plasm segregates during the first few</text>
+      <text x="492" y="326" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">cleavages. Delivery after that labels soma,</text>
+      <text x="492" y="336" font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#1A1A1A">not germline &#8212; bright embryos, no line.</text>
+      <path d="M 18,346 L 702,346" fill="none" stroke="#1A1A1A" stroke-width="0.8" />
+    </g>
+  </g>
+
+  <!-- ===================== 20 Panel B - clock ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel B - clock" id="layer-panelB" style="display:inline">
+
+    <text x="18" y="382" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="38" y="382" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">The embryo will not wait for the chemistry</text>
+
+    <!-- shaded region: the single-cell window -->
+    <rect x="130" y="398" width="67.5" height="104" fill="#E8F0E6" id="single-cell-window" />
+    <text x="163" y="411" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="bold" fill="#4E7A4A" text-anchor="middle">1-cell</text>
+
+    <!-- track 1: the embryo -->
+    <g id="track-embryo">
+      <text x="124" y="432" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Embryo</text>
+      <path d="M 130,428 L 670,428" fill="none" stroke="#6F9469" stroke-width="2.4" />
+      <g id="embryo-marks">
+        <circle cx="130" cy="428" r="3.4" fill="#6F9469" />
+        <text x="130" y="447" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="middle">fertilisation</text>
+        <circle cx="197.5" cy="428" r="3.4" fill="#6F9469" />
+        <text x="197.5" y="447" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="middle">2-cell</text>
+        <circle cx="242.5" cy="428" r="3.4" fill="#6F9469" />
+        <text x="242.5" y="447" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="middle">8-cell</text>
+        <circle cx="310" cy="428" r="3.4" fill="#6F9469" />
+        <text x="310" y="447" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="middle">64-cell</text>
+        <circle cx="400" cy="428" r="3.4" fill="#6F9469" />
+        <text x="400" y="447" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="middle">MBT</text>
+      </g>
+    </g>
+
+    <!-- track 2: the lipoplex -->
+    <g id="track-lipoplex">
+      <text x="124" y="478" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Lipoplex</text>
+      <rect x="152.5" y="459" width="67.5" height="11" rx="1.5" fill="#F0C9C1" stroke="#BC4B36" stroke-width="0.7" />
+      <text x="226" y="468" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A">binding &#43; endocytosis</text>
+      <rect x="220" y="474" width="270" height="11" rx="1.5" fill="#E7B2A7" stroke="#BC4B36" stroke-width="0.7" />
+      <text x="496" y="483" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A">endosomal escape</text>
+      <rect x="310" y="489" width="360" height="11" rx="1.5" fill="#D99A8C" stroke="#BC4B36" stroke-width="0.7" />
+      <text x="676" y="498" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#1A1A1A" text-anchor="end">nuclear entry</text>
+    </g>
+
+    <!-- the deadline -->
+    <g id="deadline">
+      <path d="M 197.5,396 L 197.5,508" fill="none" stroke="#A8392B" stroke-width="1.4" stroke-dasharray="4,3" />
+      <text x="203" y="394" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#A8392B">first cleavage, &#8776; 45 min &#8212; the window shuts here</text>
+    </g>
+
+    <!-- time axis -->
+    <g id="time-axis">
+      <path d="M 130,516 L 670,516" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+      <path d="M 130,516 L 130,521 M 220,516 L 220,521 M 310,516 L 310,521 M 400,516 L 400,521 M 490,516 L 490,521 M 580,516 L 580,521 M 670,516 L 670,521" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+      <text x="130" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">0</text>
+      <text x="220" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">1</text>
+      <text x="310" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">2</text>
+      <text x="400" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">3</text>
+      <text x="490" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">4</text>
+      <text x="580" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">5</text>
+      <text x="670" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">6</text>
+      <text x="400" y="543" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">hours post fertilisation</text>
+    </g>
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="560" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 3.</tspan> Injection buys you barrier 1 and inherits barriers 2&#8211;6. The perivitelline fluid (2) and the cleavage clock (5) are the two untested</text>
+    <text x="18" y="572" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">assumptions the whole proposal rests on. Lipoplex timings in <tspan font-weight="bold">B</tspan> are typical cultured-cell ranges, not zebrafish measurements &#8212; measure them first.</text>
+  </g>
+
+</svg>

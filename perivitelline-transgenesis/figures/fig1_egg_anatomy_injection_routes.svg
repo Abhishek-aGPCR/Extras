@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 1 - Zebrafish egg at the 1-cell stage: anatomy and the two candidate injection routes
+  ============================================================================================
+  Hand-built vector figure. Plain SVG 1.1, presentation attributes only (no CSS classes),
+  so it round-trips through Inkscape and Affinity Designer without loss.
+
+  LAYERS (Inkscape: Layer menu / Objects panel; Affinity: top-level groups)
+    00 Background        white artboard
+    10 Panel A - egg     the egg assembly, grouped by anatomical entity
+    20 Panel A - labels  leader lines, labels, scale bar, dimension
+    30 Panel B - routes  the two injection routes
+    90 Caption           figure caption - hide this layer for slide use
+
+  GEOMETRY / SCALE (Panel A)
+    Drawing scale 0.3657 px per micrometre (1 px = 2.734 um)
+      chorion outer radius 128 px = 350 um  -> 700 um outer diameter
+      egg (yolk+blastodisc) radius 95 px   = 260 um -> 520 um
+      perivitelline space   28 px          = ~75 um
+    The ~75 um perivitelline width is DERIVED so that the shell volume matches the
+    measured perivitelline fluid volume of 0.1 uL (De la Paz et al. 2020, Biomolecules
+    10:1274, doi:10.3390/biom10091274):
+      (4/3)pi(347.5^3 - 260^3) um^3 = 9.3e7 um^3 = 0.093 uL
+    The chorion band is drawn ~5x thicker than life (true 1.5-3.5 um) to stay visible;
+    this is stated on the figure.
+
+  PALETTE (hex - edit here and in the objects)
+    ink          #1A1A1A    text, principal outlines
+    grey         #6E6E6E    leaders, secondary text
+    grey-light   #B4B4B4    ticks, hairlines
+    chorion      #C4B183 fill / #8A7846 stroke
+    perivitelline#DCE8EE fill / #7FA8BC stroke
+    yolk         #F4E2AC fill / #C9AC63 stroke
+    blastodisc   #CFE0CB fill / #6F9469 stroke
+    glass        #E2E2E2 fill / #8A8A8A stroke   (needle)
+    payload      #BC4B36                          (DNA + transfection reagent)
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="165mm"
+   viewBox="0 0 720 660"
+   id="fig1">
+
+  <title>Zebrafish egg at the 1-cell stage: anatomy and the two candidate injection routes</title>
+  <desc>Scale median section of a 1-cell zebrafish egg showing chorion, perivitelline space, plasma membrane, blastodisc and yolk, compared against the conventional intracellular injection route and the proposed perivitelline route.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="660" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - egg ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - egg" id="layer-panelA-egg" style="display:inline">
+
+    <g id="egg-assembly">
+
+      <!-- chorion: the acellular envelope -->
+      <g id="chorion">
+        <circle cx="360" cy="185" r="128" fill="#C4B183" stroke="#8A7846" stroke-width="1.1" id="chorion-outer" />
+        <circle cx="360" cy="185" r="123" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.9" id="chorion-inner-edge" />
+      </g>
+
+      <!-- micropyle: sperm entry funnel at the animal pole, sealed after fertilisation -->
+      <g id="micropyle">
+        <path d="M 353.5,58.4 L 358.4,65.6 L 361.6,65.6 L 366.5,58.4 Z" fill="#8A7846" stroke="#8A7846" stroke-width="0.6" id="micropyle-funnel" />
+      </g>
+
+      <!-- faint stipple marking the perivitelline fluid -->
+      <g id="perivitelline-fluid-stipple">
+        <circle cx="300" cy="128" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="422" cy="132" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="248" cy="212" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="470" cy="206" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="326" cy="296" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="398" cy="298" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="360" cy="302" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="266" cy="258" r="1.5" fill="#7FA8BC" opacity="0.55" />
+        <circle cx="454" cy="256" r="1.5" fill="#7FA8BC" opacity="0.55" />
+      </g>
+
+      <!-- the egg proper: yolk cell bounded by the plasma membrane -->
+      <g id="egg-proper">
+        <circle cx="360" cy="185" r="95" fill="#F4E2AC" stroke="#C9AC63" stroke-width="1.4" id="yolk" />
+        <circle cx="360" cy="185" r="95" fill="none" stroke="#9A7F3C" stroke-width="0.6" id="plasma-membrane" />
+      </g>
+
+      <!-- blastodisc: the single cell, a cytoplasmic cap at the animal pole -->
+      <g id="blastodisc">
+        <path d="M 293.7,117 A 95,95 0 0 1 426.3,117 C 405,130 315,130 293.7,117 Z"
+              fill="#CFE0CB" stroke="#6F9469" stroke-width="1.2" id="blastodisc-cap" />
+        <circle cx="360" cy="99" r="7.5" fill="none" stroke="#6F9469" stroke-width="0.9" id="zygote-nucleus" />
+      </g>
+
+    </g>
+  </g>
+
+  <!-- ===================== 20 Panel A - labels ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel A - labels" id="layer-panelA-labels" style="display:inline">
+
+    <text x="18" y="34" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="34" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Egg at the 1-cell stage (0&#8211;0.75 hpf), median section</text>
+    <text x="38" y="47" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">drawn to scale; chorion thickness exaggerated for visibility</text>
+
+    <!-- micropyle -->
+    <g id="label-micropyle">
+      <path d="M 364,58 L 430,43" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <text x="434" y="46" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">micropyle (sealed after fertilisation)</text>
+    </g>
+
+    <!-- chorion -->
+    <g id="label-chorion">
+      <path d="M 257,113 L 222,101" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <circle cx="257" cy="113" r="1.4" fill="#1A1A1A" />
+      <text x="215" y="86" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">Chorion</text>
+      <text x="215" y="97" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">acellular, 1.5&#8211;3.5 &#181;m thick</text>
+      <text x="215" y="107" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">pierced by 0.5&#8211;0.7 &#181;m pores</text>
+    </g>
+
+    <!-- perivitelline space -->
+    <g id="label-perivitelline">
+      <path d="M 251,185 L 222,185" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <circle cx="251" cy="185" r="1.4" fill="#1A1A1A" />
+      <text x="215" y="172" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">Perivitelline space</text>
+      <text x="215" y="183" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">&#8776; 75 &#181;m shell, holding only</text>
+      <text x="215" y="193" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">0.1&#8211;0.3 &#181;L of perivitelline fluid</text>
+    </g>
+
+    <!-- yolk -->
+    <g id="label-yolk">
+      <path d="M 305,250 L 222,276" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <circle cx="305" cy="250" r="1.4" fill="#1A1A1A" />
+      <text x="215" y="272" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">Yolk</text>
+      <text x="215" y="283" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">cytoplasmically continuous</text>
+      <text x="215" y="293" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="end">with the blastodisc at this stage</text>
+    </g>
+
+    <!-- blastodisc -->
+    <g id="label-blastodisc">
+      <path d="M 403,112 L 498,86" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <circle cx="403" cy="112" r="1.4" fill="#1A1A1A" />
+      <text x="505" y="80" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">Blastodisc</text>
+      <text x="505" y="91" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">the single cell &#8212; the only</text>
+      <text x="505" y="101" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">compartment whose genome</text>
+      <text x="505" y="111" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">can become heritable</text>
+    </g>
+
+    <!-- plasma membrane -->
+    <g id="label-membrane">
+      <path d="M 438,240 L 498,254" fill="none" stroke="#6E6E6E" stroke-width="0.5" />
+      <circle cx="438" cy="240" r="1.4" fill="#1A1A1A" />
+      <text x="505" y="248" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A">Plasma membrane</text>
+      <text x="505" y="259" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">the barrier that actually</text>
+      <text x="505" y="269" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">decides whether delivery works</text>
+    </g>
+
+    <!-- overall diameter dimension -->
+    <g id="dimension-outer-diameter">
+      <path d="M 232,334 L 488,334" fill="none" stroke="#6E6E6E" stroke-width="0.6" />
+      <path d="M 232,329 L 232,339" fill="none" stroke="#6E6E6E" stroke-width="0.6" />
+      <path d="M 488,329 L 488,339" fill="none" stroke="#6E6E6E" stroke-width="0.6" />
+      <rect x="328" y="326" width="64" height="12" fill="#ffffff" />
+      <text x="360" y="336" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle">&#8776; 700 &#181;m</text>
+    </g>
+
+    <!-- scale bar -->
+    <g id="scale-bar">
+      <rect x="232" y="352" width="36.6" height="3.4" fill="#1A1A1A" />
+      <text x="250" y="368" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A" text-anchor="middle">100 &#181;m</text>
+    </g>
+  </g>
+
+  <!-- ===================== 30 Panel B - routes ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="30 Panel B - routes" id="layer-panelB-routes" style="display:inline">
+
+    <text x="18" y="404" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="38" y="404" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Two routes to the same cell</text>
+
+    <!-- ========== route 1: conventional, into the cell ========== -->
+    <g id="route-1-conventional">
+
+      <g id="route1-egg" transform="translate(210,480)">
+        <circle cx="0" cy="0" r="55" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
+        <circle cx="0" cy="0" r="52.7" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="40.8" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="1.1" />
+        <path d="M -28.4,-29.3 A 40.8,40.8 0 0 1 28.4,-29.3 C 20,-23 -20,-23 -28.4,-29.3 Z"
+              fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      </g>
+
+      <!-- needle: tip inside the blastodisc -->
+      <g id="route1-needle" transform="translate(213,450) rotate(-34.4)">
+        <path d="M 0,0 L 80,2.8 L 80,-2.8 L 0,-1 Z" fill="#E2E2E2" stroke="#8A8A8A" stroke-width="0.7" />
+        <path d="M 5,0.1 L 77,0" fill="none" stroke="#B4B4B4" stroke-width="0.4" />
+      </g>
+
+      <!-- payload deposited inside the cell -->
+      <g id="route1-payload">
+        <circle cx="208" cy="453" r="3.2" fill="#BC4B36" opacity="0.9" />
+        <circle cx="200" cy="458" r="2.3" fill="#BC4B36" opacity="0.7" />
+        <circle cx="216" cy="459" r="2" fill="#BC4B36" opacity="0.6" />
+      </g>
+
+      <g id="route1-text">
+        <text x="210" y="558" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">1 &#160;Conventional &#8212; into the cell</text>
+        <text x="210" y="574" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">Tip must cross the chorion and stop inside</text>
+        <text x="210" y="584" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">a &#8776; 250 &#181;m cell at a set depth, before first</text>
+        <text x="210" y="594" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">cleavage. The hard step is the operator's.</text>
+      </g>
+    </g>
+
+    <!-- ========== route 2: proposed, into the perivitelline space ========== -->
+    <g id="route-2-proposed">
+
+      <g id="route2-egg" transform="translate(515,480)">
+        <circle cx="0" cy="0" r="55" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
+        <circle cx="0" cy="0" r="52.7" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="40.8" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="1.1" />
+        <path d="M -28.4,-29.3 A 40.8,40.8 0 0 1 28.4,-29.3 C 20,-23 -20,-23 -28.4,-29.3 Z"
+              fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      </g>
+
+      <!-- needle: tip resting anywhere in the perivitelline shell -->
+      <g id="route2-needle" transform="translate(548,447) rotate(-34.4)">
+        <path d="M 0,0 L 80,2.8 L 80,-2.8 L 0,-1 Z" fill="#E2E2E2" stroke="#8A8A8A" stroke-width="0.7" />
+        <path d="M 5,0.1 L 77,0" fill="none" stroke="#B4B4B4" stroke-width="0.4" />
+      </g>
+
+      <!-- payload dispersing around the perivitelline shell, never entering the cell -->
+      <g id="route2-payload">
+        <circle cx="548" cy="447" r="3.2" fill="#BC4B36" opacity="0.9" />
+        <circle cx="538" cy="440" r="2.4" fill="#BC4B36" opacity="0.65" />
+        <circle cx="527" cy="435" r="2.2" fill="#BC4B36" opacity="0.5" />
+        <circle cx="556" cy="457" r="2.4" fill="#BC4B36" opacity="0.6" />
+        <circle cx="560" cy="468" r="2" fill="#BC4B36" opacity="0.45" />
+        <circle cx="562" cy="480" r="1.8" fill="#BC4B36" opacity="0.35" />
+        <circle cx="511" cy="433" r="1.8" fill="#BC4B36" opacity="0.4" />
+      </g>
+
+      <g id="route2-text">
+        <text x="515" y="558" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">2 &#160;Proposed &#8212; into the perivitelline space</text>
+        <text x="515" y="574" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">Tip need only clear the chorion; any depth in</text>
+        <text x="515" y="584" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">the shell will do. The hard step is handed to</text>
+        <text x="515" y="594" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">chemistry, which must cross the last 75 &#181;m.</text>
+      </g>
+    </g>
+
+    <!-- divider between the two routes -->
+    <path d="M 362,418 L 362,604" fill="none" stroke="#B4B4B4" stroke-width="0.5" stroke-dasharray="3,3" id="route-divider" />
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="616" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 1.</tspan> The perivitelline space is a large, forgiving target; the cell is a small, unforgiving one. (<tspan font-weight="bold">A</tspan>) Median section of a 1-cell zebrafish egg.</text>
+    <text x="18" y="628" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">Outer diameter &#8776; 700 &#181;m; the perivitelline shell is &#8776; 75 &#181;m thick, derived from a measured perivitelline fluid volume of 0.1&#8211;0.3 &#181;L.</text>
+    <text x="18" y="640" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">(<tspan font-weight="bold">B</tspan>) Route 1 deposits DNA inside the cell. Route 2 deposits it outside two barriers, and delegates the last 75 &#181;m to chemistry.</text>
+  </g>
+
+</svg>

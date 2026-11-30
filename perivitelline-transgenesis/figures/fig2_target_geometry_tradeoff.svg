@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!--
+  Figure 2 - Target geometry: the same factor that makes the target easy makes the dose dilute
+  =============================================================================================
+  Plain SVG 1.1, presentation attributes only. Inkscape / Affinity safe.
+
+  LAYERS
+    00 Background
+    10 Panel A - approach directions   two eggs, each ringed by 16 approach vectors
+    20 Panel B - volume and dose       log-scale target volumes + resulting concentration
+    90 Caption
+
+  NUMBERS AND WHERE THEY COME FROM
+    Blastodisc volume. Spherical cap on a sphere of radius R = 260 um, cap height h = 74 um:
+        V = (pi h^2 / 3)(3R - h) = (pi * 5476 / 3)(780 - 74) = 4.0e6 um^3 = 4.0 nL
+    Perivitelline fluid volume. 0.1-0.3 uL = 100-300 nL, measured
+        (De la Paz et al. 2020, Biomolecules 10:1274, doi:10.3390/biom10091274)
+    Volume ratio 100/4 to 300/4 = 25x to 75x
+    Solid angle of the blastodisc cap. Cap half-angle theta = arccos((R-h)/R)
+        = arccos(186/260) = 44.3 deg. Fraction of 4-pi steradians = (1-cos theta)/2 = 0.142
+        In a 2-D median section the equivalent fraction is 2*44.3/360 = 0.246, which is why
+        4 of the 16 drawn vectors hit. Both numbers are stated on the figure.
+    Dose. A 1 nL injection carrying 25 pg of DNA (a standard zebrafish injection dose):
+        into the cell   25 pg / (4+1) nL   = 5.0   pg/nL
+        into the shell  25 pg / (100+1) nL = 0.25  pg/nL
+                        25 pg / (300+1) nL = 0.083 pg/nL
+        ratio 20x to 60x
+
+  PALETTE
+    ink #1A1A1A | grey #6E6E6E | grey-light #B4B4B4 | hairline #D8D8D8
+    chorion #C4B183/#8A7846 | perivitelline #DCE8EE/#7FA8BC | yolk #F4E2AC/#9A7F3C
+    blastodisc #CFE0CB/#6F9469 | hit #2E6B8A | miss #C0C0C0 | payload #BC4B36
+-->
+<svg
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   version="1.1"
+   width="180mm"
+   height="125mm"
+   viewBox="0 0 720 500"
+   id="fig2">
+
+  <title>Target geometry: approach tolerance versus dose dilution</title>
+  <desc>The perivitelline space accepts every approach direction and is 25 to 75 times larger than the blastodisc, but that same volume dilutes the injected payload 20 to 60 fold at the cell surface.</desc>
+
+  <sodipodi:namedview inkscape:document-units="mm" pagecolor="#ffffff" bordercolor="#cccccc" />
+
+  <!-- ===================== 00 Background ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="00 Background" id="layer-background" style="display:inline">
+    <rect x="0" y="0" width="720" height="500" fill="#ffffff" id="artboard" />
+  </g>
+
+  <!-- ===================== 10 Panel A - approach directions ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="10 Panel A - approach directions" id="layer-panelA" style="display:inline">
+
+    <text x="18" y="34" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">A</text>
+    <text x="38" y="34" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">Which approach directions land in the target?</text>
+    <text x="38" y="47" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">16 needle trajectories, median section; a trajectory counts as a hit if the tip can stop in the target compartment</text>
+
+    <!-- ========== target 1: the blastodisc ========== -->
+    <g id="target-1-blastodisc">
+
+      <g id="t1-vectors" transform="translate(200,160)">
+        <!-- misses -->
+        <g transform="rotate(11.25)"  id="t1-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(33.75)"  id="t1-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(56.25)"  id="t1-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(78.75)"  id="t1-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(101.25)" id="t1-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(123.75)" id="t1-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(146.25)" id="t1-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(168.75)" id="t1-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(191.25)" id="t1-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(213.75)" id="t1-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(326.25)" id="t1-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <g transform="rotate(348.75)" id="t1-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#C0C0C0" stroke-width="1" stroke-dasharray="2.5,2" /><path d="M 63,0 L 70,2.8 L 70,-2.8 Z" fill="#C0C0C0" /></g>
+        <!-- hits: the four trajectories that reach the animal-pole cap -->
+        <g transform="rotate(236.25)" id="t1-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(258.75)" id="t1-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(281.25)" id="t1-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(303.75)" id="t1-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+      </g>
+
+      <g id="t1-egg" transform="translate(200,160)">
+        <circle cx="0" cy="0" r="52" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
+        <circle cx="0" cy="0" r="49.8" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="0.8" />
+        <circle cx="0" cy="0" r="38.6" fill="#F4E2AC" stroke="#9A7F3C" stroke-width="1.1" />
+        <path d="M -26.9,-27.7 A 38.6,38.6 0 0 1 26.9,-27.7 C 19,-21.8 -19,-21.8 -26.9,-27.7 Z"
+              fill="#CFE0CB" stroke="#6F9469" stroke-width="1.4" />
+      </g>
+
+      <g id="t1-text">
+        <text x="200" y="266" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Target: the blastodisc</text>
+        <text x="200" y="280" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">a cap of half-angle 44&#176; at the animal pole</text>
+        <text x="200" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#2E6B8A" text-anchor="middle" font-weight="bold">4 of 16 in section &#8212; 14% of all 3-D directions</text>
+        <text x="200" y="307" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">and the egg must first be rolled animal-pole up</text>
+      </g>
+    </g>
+
+    <!-- ========== target 2: the perivitelline space ========== -->
+    <g id="target-2-perivitelline">
+
+      <g id="t2-vectors" transform="translate(520,160)">
+        <g transform="rotate(11.25)"  id="t2-v01"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(33.75)"  id="t2-v02"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(56.25)"  id="t2-v03"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(78.75)"  id="t2-v04"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(101.25)" id="t2-v05"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(123.75)" id="t2-v06"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(146.25)" id="t2-v07"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(168.75)" id="t2-v08"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(191.25)" id="t2-v09"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(213.75)" id="t2-v10"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(236.25)" id="t2-v11"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(258.75)" id="t2-v12"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(281.25)" id="t2-v13"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(303.75)" id="t2-v14"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(326.25)" id="t2-v15"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+        <g transform="rotate(348.75)" id="t2-v16"><path d="M 78,0 L 67,0" fill="none" stroke="#2E6B8A" stroke-width="1.6" /><path d="M 61,0 L 70,3.4 L 70,-3.4 Z" fill="#2E6B8A" /></g>
+      </g>
+
+      <g id="t2-egg" transform="translate(520,160)">
+        <circle cx="0" cy="0" r="52" fill="#C4B183" stroke="#8A7846" stroke-width="1" />
+        <circle cx="0" cy="0" r="49.8" fill="#DCE8EE" stroke="#2E6B8A" stroke-width="1.4" />
+        <circle cx="0" cy="0" r="38.6" fill="#F4E2AC" stroke="#2E6B8A" stroke-width="1.4" />
+        <path d="M -26.9,-27.7 A 38.6,38.6 0 0 1 26.9,-27.7 C 19,-21.8 -19,-21.8 -26.9,-27.7 Z"
+              fill="#CFE0CB" stroke="#6F9469" stroke-width="1" />
+      </g>
+
+      <g id="t2-text">
+        <text x="520" y="266" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Target: the perivitelline space</text>
+        <text x="520" y="280" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">a complete shell enclosing the whole egg</text>
+        <text x="520" y="294" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#2E6B8A" text-anchor="middle" font-weight="bold">16 of 16 &#8212; 100% of all 3-D directions</text>
+        <text x="520" y="307" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E" text-anchor="middle">orientation of the egg does not matter</text>
+      </g>
+    </g>
+
+    <path d="M 360,70 L 360,312" fill="none" stroke="#D8D8D8" stroke-width="0.6" id="panelA-divider" />
+  </g>
+
+  <!-- ===================== 20 Panel B - volume and dose ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="20 Panel B - volume and dose" id="layer-panelB" style="display:inline">
+
+    <text x="18" y="350" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1A1A1A">B</text>
+    <text x="38" y="350" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#1A1A1A">&#8230; and what that costs in concentration</text>
+
+    <!-- ==== left: target volume on a log axis ==== -->
+    <g id="volume-chart">
+
+      <text x="150" y="376" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Blastodisc</text>
+      <rect x="156" y="366" width="50.1" height="13" fill="#CFE0CB" stroke="#6F9469" stroke-width="1" id="bar-blastodisc" />
+      <text x="212" y="376" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">&#8776; 4 nL</text>
+
+      <text x="150" y="400" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A" text-anchor="end">Perivitelline space</text>
+      <rect x="156" y="390" width="166.7" height="13" fill="#DCE8EE" stroke="#7FA8BC" stroke-width="1" id="bar-pvs-min" />
+      <rect x="322.7" y="390" width="39.7" height="13" fill="#F0F5F8" stroke="#7FA8BC" stroke-width="1" stroke-dasharray="2.5,2" id="bar-pvs-range" />
+      <text x="368" y="400" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">100&#8211;300 nL</text>
+
+      <!-- log axis -->
+      <g id="volume-axis">
+        <path d="M 156,412 L 406,412" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M 156,412 L 156,417" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M 239.3,412 L 239.3,417" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M 322.7,412 L 322.7,417" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+        <path d="M 406,412 L 406,417" fill="none" stroke="#6E6E6E" stroke-width="0.8" />
+        <text x="156" y="427" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">1</text>
+        <text x="239.3" y="427" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">10</text>
+        <text x="322.7" y="427" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">100</text>
+        <text x="406" y="427" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">1000</text>
+        <text x="281" y="441" font-family="Arial, Helvetica, sans-serif" font-size="8" fill="#6E6E6E" text-anchor="middle">target volume (nL, log scale)</text>
+      </g>
+
+      <text x="156" y="458" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">The shell is 25&#8211;75&#215; the volume of the cell.</text>
+    </g>
+
+    <!-- ==== right: the dose that reaches the cell surface ==== -->
+    <g id="dose-panel">
+      <path d="M 440,360 L 440,462" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+
+      <text x="462" y="368" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="bold" fill="#1A1A1A">Inject 1 nL carrying 25 pg of DNA</text>
+
+      <g id="dose-row-cell">
+        <circle cx="468" cy="386" r="3.6" fill="#BC4B36" />
+        <text x="480" y="389" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">into the cell (&#8776; 4 nL)</text>
+        <text x="702" y="389" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">&#8776; 5 pg/nL</text>
+      </g>
+
+      <g id="dose-row-shell">
+        <circle cx="468" cy="408" r="2" fill="#BC4B36" opacity="0.45" />
+        <text x="480" y="411" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">into the shell (100&#8211;300 nL)</text>
+        <text x="702" y="411" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#1A1A1A" text-anchor="end">0.08&#8211;0.25 pg/nL</text>
+      </g>
+
+      <path d="M 462,424 L 702,424" fill="none" stroke="#D8D8D8" stroke-width="0.6" />
+      <text x="462" y="442" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="bold" fill="#BC4B36">20&#8211;60&#215; more dilute at the cell surface</text>
+      <text x="462" y="456" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#6E6E6E">before a single molecule has crossed a membrane</text>
+    </g>
+  </g>
+
+  <!-- ===================== 90 Caption ===================== -->
+  <g inkscape:groupmode="layer" inkscape:label="90 Caption" id="layer-caption" style="display:inline">
+    <text x="18" y="482" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A"><tspan font-weight="bold">Figure 2.</tspan> The ease and the cost are the same number. (<tspan font-weight="bold">A</tspan>) The blastodisc occupies a 44&#176; cap, so only 14% of approach directions can reach it and the egg</text>
+    <text x="18" y="494" font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#1A1A1A">must be oriented first; the perivitelline shell accepts all of them. (<tspan font-weight="bold">B</tspan>) That same 25&#8211;75&#215; volume advantage dilutes the payload 20&#8211;60&#215; before uptake begins.</text>
+  </g>
+
+</svg>
