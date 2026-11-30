@@ -1,0 +1,34 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA1257549	33	33	PAIRED	300-300	YES	ok	RNA seq of ventricle, slow, and fast skeletal muscle in zebrafish myoglobin knockouts and 
+PRJNA1511894	20	50	PAIRED	102-302	YES	ok	Paternal cardiac injury elicits an inflammatory signal relay to the gonads with intergener
+PRJEB98567	16	16	PAIRED	318-318	YES	ok	Gpr126 controls distinct cellular mechanisms of heart trabeculation in a domain-specific m
+PRJNA1282718	16	16	PAIRED	300-302	YES	ok	Evolutionary Divergence of Tbx2a and Tbx2b in Zebrafish Heart Development
+PRJNA1441529	12	12	SINGLE	150-150	YES	ok	Dextran-coated Iron Oxide Nanoparticles impairs cardiac function in zebrafish larvae
+PRJNA1470713	12	12	PAIRED	300-300	YES	ok	Beyond Glycogen Storage: AMPKγ2 Regulates Cardiac Hypertrophy and Electrophysiology via My
+PRJNA1331945	12	12	PAIRED	318-318	YES	ok	Multi-omics analysis reveals the protective effect of a novel bioactive peptide (BP1) in c
+PRJNA1332144	12	12	PAIRED	300-300	YES	ok	Trifluoroacetic acid (TFA) exposure induced serious vascular and cardiac deformation in ze
+PRJNA1292978	12	12	SINGLE	300-300	YES	ok	Cardiac toxicity of zebrafish exposed to pollutants after 35 days
+PRJNA1517854	10	10	PAIRED	300-300	YES	ok	Danio rerio Genome sequencing and assembly
+PRJNA1519311	10	10	PAIRED	300-300	YES	ok	Danio rerio Genome sequencing and assembly
+PRJNA1329260	9	9	PAIRED	300-300	YES	ok	Construction of Zebra Model of Cardiac Hypertrophy Caused by ATIC Gene Deletion and Prelim
+PRJNA1310275	8	8	PAIRED	202-202	YES	ok	Zebrafish model of valvular cardiac disease-induced heart failure
+PRJNA1432731	6	6	SINGLE	76-76	YES	ok	A zebrafish stable model of Galectin-3
+PRJNA1439276	6	6	PAIRED	300-300	YES	ok	Mink1 Regulate Cardiac Left-Right Asymmetry by Modulating Cilium Assembly in Zebrafish
+PRJNA1455215	6	6	PAIRED	302-302	YES	ok	Danio rerio heart transcriptome: wild type vs brd4 arrhythmia model
+PRJNA1503596	6	6	PAIRED	300-300	YES	ok	Role of Tnni3k kinase in heart regeneration and heart inflammation in zebrafish
+PRJNA1306034	6	6	SINGLE	99-100	YES	ok	The livebearers platyfish and swordtails partially regenerate their hearts with persistent
+PRJNA1188996	4	4	PAIRED	300-300	YES	ok	Knockout of thyroid hormone receptor alpha a (thraa) enhances cardiac regeneration in zebr
+PRJNA1256282	4	4	PAIRED	197-197	YES	ok	Transcriptome analysis identifies id2b as a blood flow sensitive gene
+PRJNA1256283	4	4	PAIRED	197-198	YES	ok	Effect of depletion of id2b on gene expression during zebrafish heart development
+PRJNA1164445	2	2	PAIRED	300-300	no	only 2 qualifying runs (<3)	Functional and transcriptomic analysis of a zebrafish model of heart failure induced by is
+PRJNA1425136	0	32	PAIRED	148-149	no	only 0 qualifying runs (<3)	Acute Hypoxia Alters Electrocardiology and Transcriptomics  in Adult Zebrafish (Danio reri
+PRJNA1511903	0	8	SINGLE	61-61	no	only 0 qualifying runs (<3)	Paternal cardiac injury elicits an inflammatory signal relay to the gonads with intergener
+PRJEB89227	0	2	SINGLE	70-70	no	only 0 qualifying runs (<3)	Annotation of cis-regulatory elements in adult zebrafish and comparison with embryonic cis
+PRJEB98842	0	16	SINGLE	74-74	no	only 0 qualifying runs (<3)	Gpr126 controls distinct cellular mechanisms of heart trabeculation in a domain-specific m
+PRJNA1248410	0	14	SINGLE	997-1468	no	only 0 qualifying runs (<3)	Advancing functional transcriptomics in zebrafish with high-accuracy full-length RNA seque
+PRJNA1380465	0	16	PAIRED	102-102	no	only 0 qualifying runs (<3)	Transciptional effects of coronary vessel loss on epicaridal cells in juvenile zebrafish
+PRJNA1398261	0	6	SINGLE	70-70	no	only 0 qualifying runs (<3)	Myocardial Hand2 regulates cardiac trabeculation
+PRJNA1304420	0	40	PAIRED	120-150	no	only 0 qualifying runs (<3)	In vivo single-cell RNA metabolic labeling resolves early transcriptional responders in th
+PRJNA1265490	0	20	PAIRED	102-102	no	only 0 qualifying runs (<3)	Fibrin defines tissue stiffness and biomechanical signalling in regenerating zebrafish hea
+PRJNA1254496	0	12	SINGLE	76-76	no	only 0 qualifying runs (<3)	ATF3 Overexpression Induces Cardiac Hypertrophy and Electrical Dysfunction through Enhance
+PRJNA1233465	0	235	PAIRED	130-135	no	only 0 qualifying runs (<3)	An Organ-wide Spatiotemporal Transcriptomic and Cellular Atlas of the Regenerating Zebrafi
