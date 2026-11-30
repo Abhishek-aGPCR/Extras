@@ -2,7 +2,7 @@
 
 Literature-grounded, pre-specified. Executed per species in the order **zebrafish → mouse → human → rat**.
 Sources are cited inline (DOIs). Residue numbers are from the papers/reviews and **must be re-mapped onto each
-species' live UniProt / transcript** before freezing construct boundaries (human AKAP6 Q13685; SYNE1 Q8NF91).
+species' live UniProt / transcript** before freezing construct boundaries (human AKAP6 **Q13023**, 2319 aa; SYNE1 Q8NF91 — note: "Q13685" cited in the first draft is the WRONG protein, AAMP).
 
 ## 1. The interface (what is actually known)
 
@@ -10,7 +10,7 @@ species' live UniProt / transcript** before freezing construct boundaries (human
   spectrin repeat of mAKAP (AKAP6), res ≈ 1074–1187**, binds directly to the **N-terminal spectrin-repeat
   "dimerization domain" of nesprin-1α**, targeting mAKAP to the cardiomyocyte nuclear envelope. Either isolated SR
   displaces mAKAP from nesprin-1α.
-- **mAKAP:** not transmembrane; three spectrin-like repeats span res **≈ 772–1187**; SR3 (1074–1187) is necessary
+- **mAKAP:** not transmembrane; UniProt (Q13023) annotates **Spectrin 1 = 762–848** and **Spectrin 2 = 1036–1150** (only two; the Pare-2005 literature describes three, so the UniProt repeat annotation is incomplete). The nesprin-binding **SR3 ≈ 1074–1187** is necessary
   and sufficient for NE localization and is the nesprin-binding element.
 - **nesprin-1α / -1α2:** homodimerizes **antiparallel** through its N-terminal spectrin region; in giant SYNE1
   numbering this is the last six SRs (SR69–74) + KASH, and the **N-terminal triple SR69–71 is the most conserved,
@@ -25,8 +25,10 @@ species' live UniProt / transcript** before freezing construct boundaries (human
 ## 2. Constructs to model
 
 **Phase A — focused fragment complex (DO THIS FIRST, per user):**
-- **AKAP6 fragment** = the three spectrin domains, **res ≈ 772–1187** (include the flanking repeat so SR3's
-  terminal helices are correctly capped — spectrin repeats share helices with neighbours).
+- **AKAP6 fragment** = the spectrin-repeat region, **res ≈ 585–1187** (start at the **first SR ~585** per the
+  construct decision — N-terminal of UniProt's annotated Spectrin 1 at 762, to capture the full first repeat +
+  helix capping; saved: `complex/constructs/akap6_human_585_1187.fasta`, 603 aa). Spectrin repeats share helices
+  with neighbours, so never truncate mid-repeat.
 - **nesprin-1α2 fragment** = the **first ~450 aa** (unique N-terminus + N-terminal spectrin repeats), modelled as
   an **antiparallel homodimer** (physiological state).
 - Test three stoichiometries: **1 nesprin + 1 AKAP6-SR; 2 nesprin (dimer) + 1 AKAP6-SR; 2 + 2.** Let the metrics
