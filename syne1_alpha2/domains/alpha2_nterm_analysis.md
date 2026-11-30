@@ -16,3 +16,24 @@
 - BLASTp each peptide vs SwissProt/nr on **Galaxy** (short query -> expect mostly nesprin-1 orthologs; any non-nesprin hit is the interesting signal).
 - Motif scan for the acidic-CxC pattern (regex `[DE].{0,2}C.C[DE]`) across reference proteomes; annotate hits' function (candidate shared-function proteins).
 - Check ELM / PROSITE / InterPro for a defined motif over the peptide; disorder (the acidic N-terminal extension is likely intrinsically disordered / a short cap on the first spectrin repeat).
+
+## Discovery result — is the acidic-CxC block shared with other proteins?
+
+Scanned reference proteomes (SwissProt reviewed, UniProt REST) for the motif at three
+specificities: **P1** `[DE]C.C[DE]` (paired-Cys in acidic context), **P2** `DLP[DE]C.C[DE]`
+(the α2 contextual signature), **P3** `D.DLP[DE]C.C[DE]` (full conserved block).
+
+| proteome | proteins | P1 hits (vs chance) | P2 non-nesprin | P3 non-nesprin |
+|---|---|---|---|---|
+| human (9606) | 20,429 | 79 (≈32) | **0** | **0** |
+| zebrafish (7955) | 3,388 | 13 (≈5) | **0** | **0** |
+
+Positive control: the regex matches all four species' α2 peptides at P1/P2/P3 (the α2 N-terminus is
+exon-1α2–encoded, so it is absent from the canonical *giant* nesprin-1 SwissProt entry — scanning the
+reference proteome legitimately returns no nesprin, which is why the peptides are tested directly).
+
+**Conclusion:** a bare acidic CxC (P1) is mildly enriched but common (real disulfide/metal/redox
+motifs); the **DLP-[DE]C-x-C-[DE] context (P2/P3) is carried by no other reviewed protein** in either
+proteome. The α2 N-terminal block is a *bona fide isoform-specific signature*, not a reused generic
+module. Caveats: SwissProt-reviewed only (zebrafish is under-curated there — ~3.4k reviewed); a TrEMBL
+scan and an ELM/PROSITE lookup are optional deepenings. Tool: `domains/motif_scan.py`.
