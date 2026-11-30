@@ -84,6 +84,7 @@ the plus-strand zebrafish locus.
 | Mouse C2C12 **myoblast** | **0 (0)** | 5 | 0 % | undifferentiated — absent |
 | Mouse C2C12 **myotube, day 3** | **47 (48)** | 15 | 76 % | differentiated — induced |
 | Zebrafish **48 hpf dissected heart** (×4) | **2 (2)** | **115** | **1.7 %** | larval heart — α2 **absent**, giant strong (**adult-onset**) |
+| Zebrafish **72 hpf sorted muscle** (mylz2⁺, ×4) | **154 (166)** | **8** | **95 %** | differentiating muscle — **α2 dominant** (strongest signal in the study) |
 | Zebrafish 4 dpf whole larva (×4) | 7 (8) | 91 | 7 % | larval — low but detected, exon covered 7× |
 
 The mouse **myoblast → myotube** step (0 → 47) catches the developmental induction of nesprin-1α2 directly, as
@@ -95,9 +96,16 @@ the giant junction strongly (115 fragments) but essentially no α2 (2; share 1.7
 α2-specific exon 1α2 barely covered (0.8×) while the shared exon is deep (68×). So the early larval heart makes
 giant nesprin-1 but switches on α2 only later — the adult ventricle reaches 45 % share (a ~26× rise). This mirrors
 the mouse myoblast→myotube switch exactly: α2 behaves as a striated-muscle **maturation** marker in both systems,
-not a constitutive cardiac gene. (In whole 4 dpf larvae α2 is low but detected, 7 fragments — active larval
-myogenesis, where the α2-covered skeletal muscle contributes; the adult **skeletal** muscle is then essentially
-null and α2 becomes cardiac-restricted.)
+not a constitutive cardiac gene.
+
+**α2 is the differentiation-associated isoform (confirmed in sorted muscle).** Sorted **mylz2⁺ muscle from 72 hpf
+larvae** (PRJNA1016321, ×4) is almost entirely α2: **154 fragments vs 8 giant — 95 % share (95 % CI 91–97 %)**,
+exon 1α2 covered 63×. That is the *highest* α2 share anywhere in this study, above the adult ventricle (45 %) and
+the mouse myotube (76 %), and the sort is clean fast muscle (mylpfa 22,775, myl7 ≈ 0.2). Yet adult skeletal muscle
+is ≈0. So α2 is switched strongly **on during active myogenesis and off as muscle matures** (consistent with Holt
+et al. 2019's NMJ-restriction in adult muscle), and is maintained long-term only by the heart — which itself turns
+it on only with maturation. This also explains the whole-4 dpf-larva trace (7 fragments): the differentiating-muscle
+α2 signal, diluted across the whole body.
 
 **Human osteoclasts carry both complex partners.** In monocyte-derived human osteoclasts the α2 junction is
 detected at low level (2; exact-24-mer 5; giant 7) alongside **abundant AKAP6** (RPKM 253, ~housekeeping;
@@ -118,21 +126,24 @@ In mammals AKAP6/mAKAP is the nuclear-envelope scaffold that nesprin-1α recruit
 **akap6** (cDNA 25-mer capture, RPKM-like; `scripts/12_akap6_expression.py`) next to the **nesprin-1α2** junction
 across zebrafish tissues:
 
-| | fast muscle | slow muscle | ventricle (heart) | osteoclast (Ctsk⁺) |
-|---|---|---|---|---|
-| **akap6** (RPKM) | 1.1 | 1.7 | **0.1** | 0.6 (noisy) |
-| **nesprin-1α2** (α2 junction) | 0 | 2 | **72** | 0 |
-| *syne1a total* (giant junction) | 40 | 30 | 89 | **2** (≈absent) |
+| | **72 hpf muscle** | fast muscle | slow muscle | ventricle (heart) | osteoclast (Ctsk⁺) |
+|---|---|---|---|---|---|
+| **akap6** (RPKM) | **16.5** | 1.1 | 1.7 | **0.1** | 0.6 (noisy) |
+| **nesprin-1α2** (α2 junction) | **154** | 0 | 2 | **72** | 0 |
+| *syne1a total* (giant junction) | 8 | 40 | 30 | 89 | **2** (≈absent) |
 
-Tissue identities are confirmed by markers (ventricle myl7 = 14,431, mylpfa = 0; osteoclast ctsk = 463). The two
-partners of the mammalian complex sit in **different zebrafish tissues**: **akap6 is skeletal-muscle-biased and
-~14× lower in the heart** (0.1 vs 1.1–1.7, at the neuronal-background level) — i.e. **not expressed in the
-zebrafish heart** — while **nesprin-1α2 is cardiac-specific** (72 in ventricle, ~0 in skeletal muscle). In
-osteoclasts both are low and *syne1a itself is barely expressed*, so α2 there is "not detected, low sensitivity".
-So the mammalian cardiac nesprin-1α–mAKAP signalosome is **not co-assembled in any zebrafish tissue examined**:
-in the heart nesprin-1α2 is **orphaned** (no akap6 partner), and in skeletal muscle akap6 must partner a different
-nesprin-1 isoform. (One library per tissue, first pass; akap6 is a low-abundance scaffold, so the heart≪muscle
-*ratio* is the robust readout. Re-run with `--full` for replicates.)
+Tissue identities are confirmed by markers (ventricle myl7 = 14,431, mylpfa = 0; 72 hpf muscle mylpfa = 22,775,
+myl7 ≈ 0.2; osteoclast ctsk = 463). The headline is **developmental**: both partners are co-expressed in
+**differentiating larval muscle** — akap6 **16.5** (≈10× the adult skeletal muscle, ≈165× the ventricle) alongside
+α2 at 95 % — so the AKAP6–nesprin-1α2 pair **is co-assembled, but as a larval muscle-differentiation module**, not
+the mammalian adult-cardiac one. In the **adult** the two partners **separate**: akap6 stays skeletal-muscle-biased
+and is **~14× lower in the heart** (0.1 vs 1.1–1.7, at neuronal-background level — i.e. not expressed in the
+zebrafish heart), while nesprin-1α2 becomes **cardiac-specific** (72 in ventricle, ~0 in skeletal muscle). So the
+adult zebrafish heart carries nesprin-1α2 **orphaned** (no akap6 partner) and adult skeletal muscle carries akap6
+without α2 — the mammalian **adult-cardiac** signalosome is rewired into a **transient larval-muscle** complex. In
+osteoclasts both are low and *syne1a itself is barely transcribed*, so α2 there is "not detected, low sensitivity".
+(akap6 is a low-abundance scaffold, so the between-tissue *ratios* are the robust readout; re-run `scripts/12` with
+`--full` for replicates.)
 
 Confirm at the bench by RT-PCR with the intron-spanning, cDNA-specific primers in
 `results/zebrafish_alpha2_primer_suggestions.tsv` (check specificity with Primer-BLAST first); 5′RACE from exon

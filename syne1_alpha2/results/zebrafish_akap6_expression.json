@@ -43,35 +43,74 @@
    "smyhc1": 0.13740226372252043,
    "mybpc3": 0.2534257521560593,
    "ctsk": 462.6849672638511
+  },
+  "larval muscle (72hpf)": {
+   "akap6": 16.4565146469443,
+   "myl7": 0.1925623899519782,
+   "mybpc3": 74.80880329456448,
+   "mylpfa": 22775.03312966904,
+   "smyhc1": 2833.638457371245,
+   "actc1a": 57018.64139962558,
+   "ctsk": 1.7478649635848564,
+   "rpl13a": 172.23514054926474,
+   "elavl3": 9.918246036163064
   }
  },
  "reads_scanned": {
   "fast muscle": 11418880,
   "slow muscle": 11312224,
   "ventricle": 9902210,
-  "osteoclast": 8287832
+  "osteoclast": 8287832,
+  "larval muscle (72hpf)": 10123045
  },
  "cdna_len": {
   "akap6": 6525,
   "myl7": 1026,
-  "actc1a": 1320,
-  "rpl13a": 1123,
-  "elavl3": 3227,
+  "mybpc3": 4285,
   "mylpfa": 1471,
   "smyhc1": 6147,
-  "mybpc3": 4285,
-  "ctsk": 1639
+  "actc1a": 1320,
+  "ctsk": 1639,
+  "rpl13a": 1123,
+  "elavl3": 3227
  },
  "genes": {
-  "akap6": "QUERY: nesprin-1alpha / mAKAP partner",
-  "ctsk": "osteoclast marker",
-  "myl7": "cardiac marker",
-  "mybpc3": "cardiac marker",
-  "mylpfa": "fast-muscle marker",
-  "smyhc1": "slow-muscle marker",
-  "actc1a": "cardiac/skeletal actin",
-  "rpl13a": "housekeeping",
-  "elavl3": "neuronal (negative control)"
+  "akap6": [
+   "ENSDART00000180856",
+   "QUERY: nesprin-1alpha / mAKAP partner"
+  ],
+  "myl7": [
+   "ENSDART00000040013",
+   "cardiac marker"
+  ],
+  "mybpc3": [
+   "ENSDART00000174217",
+   "cardiac marker"
+  ],
+  "mylpfa": [
+   "ENSDART00000075465",
+   "fast-muscle marker"
+  ],
+  "smyhc1": [
+   "ENSDART00000171543",
+   "slow-muscle marker"
+  ],
+  "actc1a": [
+   "ENSDART00000114549",
+   "cardiac/skeletal actin"
+  ],
+  "ctsk": [
+   "ENSDART00000011497",
+   "osteoclast marker"
+  ],
+  "rpl13a": [
+   "ENSDART00000064739",
+   "housekeeping"
+  ],
+  "elavl3": [
+   "ENSDART00000028610",
+   "neuronal (negative control)"
+  ]
  },
- "note": "RPKM-like from cDNA 25-mer capture; one library per tissue, mate 1, ~700MB cap (scripts/12_akap6_expression.py)"
+ "note": "RPKM-like (reads/kb/million) from cDNA 25-mer capture; one library/tissue unless --full"
 }

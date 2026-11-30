@@ -1682,6 +1682,7 @@ function renderKeyFindings() {
   const myo = csGroup('mouse_c2c12', 'myotube (day 3)');
   const hbrain = csGroup('human_brain', 'frontal cortex');
   const hosteo = csGroup('human_osteoclast', 'osteoclast (monocyte-derived)');
+  const lmusc = csGroup('zebrafish_larval_muscle', '72 hpf muscle (mylz2+)');
   const AK = (DATA.akap6 && DATA.akap6.rpkm) || {};
   const akV = AK['ventricle'] && AK['ventricle'].akap6, akF = AK['fast muscle'] && AK['fast muscle'].akap6, akS = AK['slow muscle'] && AK['slow muscle'].akap6;
   const cards = [];
@@ -1693,6 +1694,8 @@ function renderKeyFindings() {
     `The identical pipeline detects α2 where it is independently known — human heart and mouse myotubes${myo ? ` (α2 ${myo.alpha2_junction})` : ''} — and reads <b>zero</b> in human brain${hbrain ? ` (giant ${hbrain.giant_junction}, α2 0)` : ''}. The GC-AG donor is recovered in every species.` });
   if (lheart) cards.push({ t: 'Cardiac α2 is an adult-onset program', tab: 'crossspecies', c:
     `The dissected <b>48 hpf larval heart</b> makes giant nesprin-1 (${lheart.giant_junction}) but essentially no α2 (${lheart.alpha2_junction}; ${pctf(lheart.alpha2_fraction)})${ventr ? `, while the adult ventricle reaches ${pctf(ventr.alpha2_fraction)}` : ''} — a maturation switch, mirroring mouse myoblast→myotube.` });
+  if (lmusc) cards.push({ t: 'α2 is the differentiation isoform (muscle peak)', tab: 'crossspecies', c:
+    `Sorted <b>72 hpf differentiating muscle</b> is almost entirely α2 (<b>${lmusc.alpha2_junction}</b> vs giant ${lmusc.giant_junction}; ${pctf(lmusc.alpha2_fraction)}) — the highest α2 share anywhere, above the adult ventricle. Yet adult skeletal muscle is ≈0: α2 marks active myogenesis, then switches off as muscle matures and is kept only by the heart.` });
   cards.push({ t: 'The AKAP6–nesprin-1α2 complex is rewired in fish', tab: 'akap6', c:
     `In zebrafish <b>akap6</b> is skeletal-muscle-biased${(akF != null && akV != null) ? ` (${akF.toFixed(1)}/${akS != null ? akS.toFixed(1) : '–'} in muscle vs ${akV.toFixed(2)} in ventricle)` : ''} while α2 is cardiac — the two partners sit in <b>different tissues</b>, so the mammalian cardiac module is not co-assembled. Human osteoclasts${hosteo ? ` (α2 ${hosteo.alpha2_junction})` : ''} carry both partners.` });
   cards.push({ t: 'SYNE1 c.23560G>T, resolved per isoform', tab: 'variant', c:
