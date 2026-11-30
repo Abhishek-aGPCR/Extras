@@ -613,6 +613,132 @@
    }
   ]
  },
+ "zebrafish_larval_muscle": {
+  "panel": "zebrafish_larval_muscle",
+  "meta": {
+   "source": "PRJNA1016321 (FACS-sorted mylz2+ skeletal muscle, 72 hpf larvae, WT/het controls)",
+   "kind": "larval muscle",
+   "view": "zebrafish_syne1a",
+   "group_order": [
+    "72 hpf muscle (mylz2+)"
+   ]
+  },
+  "view": "zebrafish_syne1a",
+  "strand": 1,
+  "coords": {
+   "assembly": "GRCz11",
+   "chrom": "20",
+   "exon1a2": [
+    26341126,
+    26341308
+   ],
+   "shared": [
+    26342757,
+    26342919
+   ],
+   "alpha2_intron": [
+    26341308,
+    26342757
+   ],
+   "alpha2_motif": "GC-AG",
+   "giant_motif": "GT-AG"
+  },
+  "samples": [
+   {
+    "panel": "zebrafish_larval_muscle",
+    "run": "SRR26050759",
+    "label": "72hpf_mylz2_ctrl_1",
+    "group": "72 hpf muscle (mylz2+)",
+    "mates": 2,
+    "complete": false,
+    "reads_scanned": 33827546,
+    "reads_captured": 797,
+    "reads_mapped": 674,
+    "alpha2_junction": 46,
+    "alpha2_junction_24mer": 50,
+    "giant_junction": 3,
+    "giant_junction_24mer": 3,
+    "junctions_into_exon1a2": 0,
+    "exon1a2_mean_cov": 68.08,
+    "shared_exon_mean_cov": 91.86
+   },
+   {
+    "panel": "zebrafish_larval_muscle",
+    "run": "SRR26050760",
+    "label": "72hpf_mylz2_ctrl_2",
+    "group": "72 hpf muscle (mylz2+)",
+    "mates": 2,
+    "complete": false,
+    "reads_scanned": 33875363,
+    "reads_captured": 813,
+    "reads_mapped": 683,
+    "alpha2_junction": 38,
+    "alpha2_junction_24mer": 43,
+    "giant_junction": 0,
+    "giant_junction_24mer": 0,
+    "junctions_into_exon1a2": 1,
+    "exon1a2_mean_cov": 70.39,
+    "shared_exon_mean_cov": 92.45
+   },
+   {
+    "panel": "zebrafish_larval_muscle",
+    "run": "SRR26050761",
+    "label": "72hpf_mylz2_ctrl_3",
+    "group": "72 hpf muscle (mylz2+)",
+    "mates": 2,
+    "complete": false,
+    "reads_scanned": 34061931,
+    "reads_captured": 686,
+    "reads_mapped": 599,
+    "alpha2_junction": 29,
+    "alpha2_junction_24mer": 27,
+    "giant_junction": 2,
+    "giant_junction_24mer": 2,
+    "junctions_into_exon1a2": 0,
+    "exon1a2_mean_cov": 49.69,
+    "shared_exon_mean_cov": 88.48
+   },
+   {
+    "panel": "zebrafish_larval_muscle",
+    "run": "SRR26050762",
+    "label": "72hpf_mylz2_ctrl_4",
+    "group": "72 hpf muscle (mylz2+)",
+    "mates": 2,
+    "complete": false,
+    "reads_scanned": 34069992,
+    "reads_captured": 860,
+    "reads_mapped": 696,
+    "alpha2_junction": 41,
+    "alpha2_junction_24mer": 46,
+    "giant_junction": 3,
+    "giant_junction_24mer": 3,
+    "junctions_into_exon1a2": 0,
+    "exon1a2_mean_cov": 64.37,
+    "shared_exon_mean_cov": 96.19
+   }
+  ],
+  "groups": [
+   {
+    "group": "72 hpf muscle (mylz2+)",
+    "n_samples": 4,
+    "reads_scanned": 135834832,
+    "alpha2_junction": 154,
+    "alpha2_junction_24mer": 166,
+    "giant_junction": 8,
+    "giant_junction_24mer": 8,
+    "alpha2_fraction": 0.9506,
+    "alpha2_fraction_ci95": [
+     0.9056,
+     0.9748
+    ],
+    "alpha2_per_10M": 11.337,
+    "giant_per_10M": 0.589,
+    "exon1a2_mean_cov": 63.13,
+    "shared_exon_mean_cov": 92.25,
+    "junctions_into_exon1a2": 1
+   }
+  ]
+ },
  "zebrafish_dev": {
   "panel": "zebrafish_dev",
   "meta": {
