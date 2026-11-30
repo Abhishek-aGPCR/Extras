@@ -1,0 +1,33 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA1473616	80	80	PAIRED	197-200	YES	ok	RNA-seq of paired epicardial adipose tissue and left ventricular myocardium from 40 human 
+PRJNA1532774	32	32	PAIRED	211-215	YES	ok	A Heterozygous Mitochondrial Gene Variant Sensitizes Cardiomyocytes to Cytokine Stress and
+PRJNA1526661	30	30	PAIRED	150-150	YES	ok	Placental transcriptomes in severe fetal heart obstruction
+PRJNA1533541	27	27	PAIRED	200-200	YES	ok	Phenotypic screening identifies kenpaullone as a prolymphangiogenic compound to improve he
+PRJNA1559057	25	25	PAIRED	302-302	YES	ok	Desmoplakin Haploinsufficiency Underlies Cell-Cell Adhesion Failure in DSP Cardiomyopathy 
+PRJNA1507597	18	18	PAIRED	289-298	YES	ok	The BMP4/BMPRII-BMPRIA axis drives cardiac hypertrophy and fibrosis by cross-regulating cG
+PRJNA1559071	17	17	PAIRED	302-302	YES	ok	Desmoplakin Haploinsufficiency Underlies Cell-Cell Adhesion Failure in DSP Cardiomyopathy 
+PRJNA1511192	14	14	PAIRED	302-302	YES	ok	Adipocyte Enhancer Binding Protein 1 (AEBP1) inhibition mediates cardiac reverse remodelin
+PRJNA1537832	12	12	PAIRED	300-300	YES	ok	Live-cell monitoring and transcriptomic profiling identify distinct temporal patterns of c
+PRJNA1514756	12	12	PAIRED	300-300	YES	ok	Targeting a calcium-associated mitochondrial vulnerability in TET2-deficient myeloid cells
+PRJNA1478138	12	12	PAIRED	298-299	YES	ok	The effect of acetylated PSAT1 on the osteogenic transition of vascular smooth muscle cell
+PRJNA1503794	12	12	PAIRED	300-300	YES	ok	3D Human iPSC-Derived Cardiac Organoids for Antifibrotic Drug Screening
+PRJNA1525755	10	10	SINGLE	118-118	YES	ok	Fibrotic Rewiring of CD8+ T-cells by Doxorubicin Drives Pathological Remodeling of Cardiac
+PRJNA1449549	9	14	PAIRED	98-297	YES	ok	
+PRJNA1508756	9	9	PAIRED	300-300	YES	ok	Elucidating cancer cachexia-mediated aberrant cardiac wasting signaling in human iPSC-deri
+PRJNA1544851	8	8	PAIRED	302-302	YES	ok	Endoglin inhibits cardiomyocyte proliferation
+PRJNA1538060	8	8	PAIRED	302-302	YES	ok	TSC2-Mutant Yucatan Minipig Cardiac Rhabdomyoma Model Reveals mTORC1 Activation and MITF/T
+PRJNA1568573	6	6	PAIRED	300-300	YES	ok	
+PRJNA1542219	6	6	PAIRED	299-299	YES	ok	RNA-seq and CUT&Tag analyses reveal histone lactylation mediated-epigenetic reprogramming 
+PRJEB107793	6	6	PAIRED	200-200	YES	ok	Transcriptomic profiling of human atrial tissue in heart failure
+PRJEB102413	6	6	PAIRED	300-300	YES	ok	A cardiac-related, promoter-proximal, regulatory element shapes chromatin and JAG1 transcr
+PRJNA1503524	4	4	PAIRED	202-202	YES	ok	MiR-31 regulation of human cardiomyocyte differentiation
+PRJNA556935	2	2	PAIRED	202-202	no	only 2 qualifying runs (<3)	NGS data for mRNAs from adult human testes from normal (N), obstructive azoospermia (OA), 
+PRJNA1543654	0	24	PAIRED	300-300	no	only 0 qualifying runs (<3)	QKI ensures splicing fidelity during cardiogenesis by engaging the U6 tri-snRNP to activat
+PRJNA1556738	0	1	PAIRED	102-102	no	only 0 qualifying runs (<3)	Bulk RNA sequencing of melanoma lymph node metastases associated with distinct subsequent 
+PRJEB123245	0	1	SINGLE	93-93	no	only 0 qualifying runs (<3)	Spatial transcriptomics of human heart development
+PRJNA1537932	0	24	SINGLE	92-92	no	only 0 qualifying runs (<3)	Interpreting variants associated with congenital heart disease with a regulatory map of th
+PRJNA1521412	0	142	PAIRED	300-300	no	only 0 qualifying runs (<3)	Human Adult and Pediatric Multimodal Transcriptomic Atlas of Progression from Pressure-Loa
+PRJNA1521398	0	36	PAIRED	118-300	no	only 0 qualifying runs (<3)	Human Adult and Pediatric Multimodal Transcriptomic Atlas of Progression from Pressure-Loa
+PRJNA1524521	0	6	PAIRED	300-300	no	only 0 qualifying runs (<3)	Derepression of Gene Expression Underlies HDAC Inhibitor-Mediated Reversal of Diastolic Dy
+PRJEB108988	0	8	PAIRED	116-116	no	only 0 qualifying runs (<3)	RNAseq of human heart tissue from healthy and failing hearts
+PRJEB123247	0	12	PAIRED	102-102	no	only 0 qualifying runs (<3)	Age-Associated Loss of Lymphatic Vessels Promotes Cardiac Inflammation (Bulk-RNA-SEQ)

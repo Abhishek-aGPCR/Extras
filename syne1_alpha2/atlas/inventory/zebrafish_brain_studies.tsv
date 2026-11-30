@@ -1,0 +1,48 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA1244314	40	40	PAIRED	300-300	YES	ok	Trascriptome-wide deregulation of gene expression in zebrafish exposed to artificial light
+PRJNA1393358	35	35	PAIRED	202-202	YES	ok	Transcriptomic profiling of zebrafish mutants for orthologs of genes that increase schizop
+PRJNA1221811	27	27	PAIRED	200-200	YES	ok	Targeted selection of experimental replicate groups is the likely driver of differential e
+PRJDB41511	25	25	PAIRED	300-300	YES	ok	chrna5 regulates nicotine and ethanol self-administration and addiction-related behaviors 
+PRJDB40405	24	24	PAIRED	302-302	YES	ok	RNA-seq of left and right brains of fishes
+PRJNA1438185	24	24	PAIRED	256-270	YES	ok	Modelling mental disorders in zebrafish. Neurexins severely modulate anxiety, social behav
+PRJNA1402340	24	24	PAIRED	302-302	YES	ok	Pharmaco-behavioral Profiling Identifies Suppressors of Autism Gene-Associated Phenotypes 
+PRJNA1299261	24	24	PAIRED	200-300	YES	ok	Systems-level investigation of mucopolysaccharidosis IIIA identifies deficient synaptic ac
+PRJNA1279386	18	18	PAIRED	298-299	YES	ok	Aged polystyrene microplastics exacerbate cadmium-induced neurotoxicity in zebrafish throu
+PRJNA1397049	16	16	PAIRED	300-300	YES	ok	Transcriptomics-Guided Outcome Prediction (T-GOP) for Ecotoxicity Assessment:  A Proof-of-
+PRJNA1365898	16	16	PAIRED	300-300	YES	ok	Photoperiod perturbations impact PFNA induced developmental toxicity [PFNA-5day]
+PRJNA1233661	16	16	PAIRED	279-295	YES	ok	Transcriptome analysis of Ngb-Knockout in Zebrafish (Danio rerio)
+PRJNA1473748	15	15	PAIRED	302-302	YES	ok	Determination of brain tissue in AD zebrafish
+PRJNA1313898	15	15	PAIRED	296-298	YES	ok	Dibromoacetonitrile exposure induces neurobehavioral toxicity in adult zebrafish via disru
+PRJNA1256832	15	15	PAIRED	300-300	YES	ok	Danio rerio Raw sequence reads
+PRJNA1479611	12	12	PAIRED	302-302	YES	ok	RNA-seq analysis of bone and brain tissues in wildtype and mutant zebrafish
+PRJNA1445373	12	12	PAIRED	300-300	YES	ok	Gut microbiota-retinoid-circadian axis disruption mediates 2,6-dichloro-1,4-benzoquinone-i
+PRJNA1423616	12	12	PAIRED	300-300	YES	ok	SLC38A9-mTORC1 regulates anxiety-like behavior by maintaining neurotransmitter homeostasis
+PRJNA1429083	12	12	PAIRED	296-297	YES	ok	28-day DBDPE exposure in the brains of zebrafish
+PRJNA1394189	12	12	PAIRED	300-300	YES	ok	Multi‑omics analysis of anxiolytic gut–brain pathways induced by heat‑killed Lactobacillus
+PRJEB83711	12	12	PAIRED	302-302	YES	ok	From injury to recovery: Transcriptomic dynamics in Zebrafish brain regeneration
+PRJNA1187491	11	11	PAIRED	302-302	YES	ok	CCSER1 transcriptomic analysis reveals a role in neurodevelopmental phenotypes and alcohol
+PRJNA1233470	9	9	PAIRED	300-300	YES	ok	Permethrin treated zebrafish brain sequencing
+PRJNA1180208	9	9	PAIRED	302-302	YES	ok	RNA Sequencing of NPs in zebrafish brain
+PRJNA1437422	8	8	PAIRED	252-252	YES	ok	The circular RNA circmglur5b modulates symptoms of fragile X syndrome
+PRJNA1381292	8	8	PAIRED	302-302	YES	ok	Transcriptome sequencing of zebrafish brain
+PRJNA1248236	8	8	PAIRED	200-200	YES	ok	Genetic ablation of Pth4 disrupts calcium-phosphate balance, bone development, and kidney 
+?	6	6	PAIRED	300-300	YES	ok	
+PRJDB43936	6	6	PAIRED	300-300	YES	ok	Role and mechanism of synpo through regulating cdh2 in intracerebral hemorrhage using a ze
+PRJNA1412538	6	6	PAIRED	300-300	YES	ok	3,5-Dibromo-4-hydroxybenzaldehyde Induced Neurodevelopmental defects via endoplasmic retic
+PRJNA1372900	6	6	PAIRED	300-300	YES	ok	Bcl3 Deficiency Leads to Hyperinflammation in Zebrafish
+PRJNA1289345	6	6	PAIRED	300-300	YES	ok	mice; zebrafish Transcriptome
+PRJNA1175041	6	6	PAIRED	296-296	YES	ok	6PPD induces cerebrovascular defects by triggering oxidative stress and ferroptosis in zeb
+PRJNA1181552	6	6	PAIRED	300-300	YES	ok	chrna3 modulates alcohol response in zebrafish
+PRJDB38551	4	4	PAIRED	298-299	YES	ok	The regulatory role of zebrafish circadian clock in metabolism and homeostasis of tissues 
+PRJNA1467752	3	3	PAIRED	284-285	YES	ok	Integrated Behavioral Phenomics Identifies Neurotoxic Metals and Effective Rescue Strategi
+PRJNA1332114	1	1	PAIRED	300-300	no	only 1 qualifying runs (<3)	NSCLC cells in zebrafish xenografted sequences
+PRJEB89227	0	2	SINGLE	70-70	no	only 0 qualifying runs (<3)	Annotation of cis-regulatory elements in adult zebrafish and comparison with embryonic cis
+PRJDB41298	0	12	PAIRED	300-300	no	only 0 qualifying runs (<3)	brain pericytes of 6-dpf zebrafish (PRJCA046518)
+PRJNA1248410	0	1	SINGLE	1218-1218	no	only 0 qualifying runs (<3)	Advancing functional transcriptomics in zebrafish with high-accuracy full-length RNA seque
+PRJDB34666	0	15	PAIRED	300-300	no	only 0 qualifying runs (<3)	zebrafish brain cells at three developmental stages (PRJCA036665)
+PRJNA1304420	0	3	PAIRED	120-120	no	only 0 qualifying runs (<3)	In vivo single-cell RNA metabolic labeling resolves early transcriptional responders in th
+PRJNA1214751	0	6	SINGLE	50-100	no	only 0 qualifying runs (<3)	Reactivation of an Embryonic Cardiac Neural Crest Transcriptional Subcircuit During Zebraf
+PRJNA1232602	0	2	SINGLE	1777-2174	no	only 0 qualifying runs (<3)	complete de novo assembly and re-annotation of the zebrafish genome
+PRJNA1195359	0	25	SINGLE	55-55	no	only 0 qualifying runs (<3)	Inter-individual gene expression variability across multiple organs in zebrafish, Northern
+PRJNA1212333	0	9	PAIRED	302-302	no	only 0 qualifying runs (<3)	vitamin C mitigated hexavalent chromium toxicity by  microbiota-gut-brain axis in zebrafis
+PRJNA1160211	0	37	PAIRED	300-300	no	only 0 qualifying runs (<3)	Patch-Seq of seven 5-HT neuronal subpopulations in zebrafish whole brain

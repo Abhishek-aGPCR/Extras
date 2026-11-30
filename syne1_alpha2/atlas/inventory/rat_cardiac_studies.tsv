@@ -1,0 +1,45 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA1462833	92	92	PAIRED	300-300	YES	ok	Identification of novel candidate neural genes for diet-induced obesity in outbred heterog
+PRJEB124508	60	60	SINGLE	102-112	YES	ok	Deep RNA-seq of left ventricular, liver and adipose tissue of adult, male Wistar rats foll
+PRJEB113868	40	40	PAIRED	159-159	YES	ok	Left ventricular myocardial transcriptomic profiling for target discovery in a rat model o
+?	28	28	PAIRED	285-302	YES	ok	
+PRJNA1490595	24	24	PAIRED	300-300	YES	ok	Transcriptome analysis of cardiac and vascular tissues in bear bile powder-treated hyperte
+PRJEB89457	22	22	PAIRED	191-202	YES	ok	[SUPPRESSED]
+PRJEB115002	20	20	SINGLE	113-114	YES	ok	RNA-seq of non-diabetic rat hearts treated with rosiglitazone against vehicle-treated cont
+PRJNA1512740	18	18	PAIRED	197-198	YES	ok	Transciptomics analysis: the effects of chronic ethanol feeding on rat left ventricles
+PRJNA1562256	16	16	PAIRED	300-300	YES	ok	Dapagliflozin Attenuates Diabetic Myocardial Fibrosis by Targeting VSIG4 and Inhibiting th
+PRJEB102576	15	15	PAIRED	200-200	YES	ok	Impact of dual SGLT1/2 inhibitor Sotagliflozin on the cardiac genetic profile in cardioren
+PRJNA1503044	15	15	PAIRED	300-300	YES	ok	Network Modeling Predicts How DYRK1A Inhibition Promotes Cardiomyocyte Cycling After Ische
+PRJDB45468	12	12	PAIRED	300-300	YES	ok	Mechanistic study of BMAL1 regulation of fibroblast activation in sleep deprivation-relate
+PRJEB123389	12	12	PAIRED	300-300	YES	ok	RNA-seq of rat myocardial tissue to investigate the cardioprotective mechanism of baicalin
+PRJNA1514614	12	12	PAIRED	300-300	YES	ok	Nobiletin targets USP5 to inhibit ferroptosis and alleviate doxorubicin-induced cardiotoxi
+PRJNA1514792	12	12	PAIRED	300-300	YES	ok	Transcriptomic profiling of neonatal rat cardiomyocytes after OGD/R injury and endothelial
+PRJEB102531	12	12	PAIRED	300-300	YES	ok	Total RNA-seq of rat living myocardial slices (LMS) treated with aloxistiatin (E64d)
+PRJNA1528924	10	10	PAIRED	302-302	YES	ok	Fospropofol Disodium and Myocardial Ischemia/Reperfusion Injury
+PRJNA1521705	10	10	PAIRED	300-300	YES	ok	Effect of wine drinking on mRNA expression in rat heart
+PRJDB45266	9	9	PAIRED	300-300	YES	ok	Protective Mechanism of Nicorandil on Myocardial Ischemia-Reperfusion Injury: A Multi-Omic
+PRJNA1531278	9	9	PAIRED	300-300	YES	ok	Kaixuan Qibi Granules in the Treatment of Myocardial Ischemia in Rats
+PRJNA1520847	9	9	PAIRED	300-300	YES	ok	Isoquercitrin-mediated protection against subchronic high-altitude hypoxia-induced myocard
+PRJNA1516096	9	9	PAIRED	300-300	YES	ok	transcriptome sequencing on CSTPP knockdown Neonatal rat ventricular myocytes
+PRJDB45217	8	8	PAIRED	296-296	YES	ok	Study on the Mechanisms of Mitochondrial Metabolic Dysfunction in HFpEF Rats (PRJCA061984)
+PRJNA1526262	8	8	PAIRED	302-302	YES	ok	ENO1-Related Signaling in Hypertension-Associated Atrial Re-2 modeling: Evidence Implicati
+PRJNA1532773	8	8	PAIRED	302-302	YES	ok	ENO1-Related Signaling in Hypertension-Associated Atrial Re-2 modeling: Evidence Implicati
+PRJNA1514732	8	8	PAIRED	297-298	YES	ok	1-Methylhistidine Attenuates Early Myocardial Inflammation in Type 3 Cardiorenal Syndrome 
+PRJNA1381723	8	8	PAIRED	295-296	YES	ok	Transcriptomic response to PE-induced hypertrophy upon RBP1 knockdown in neonatal rat card
+PRJNA1562105	6	6	PAIRED	263-275	YES	ok	Rhein attenuates myocardial ischemia–reperfusion injury by suppressing NF-κB–driven inflam
+PRJNA1542545	6	6	PAIRED	302-302	YES	ok	Eukaryotic reference transcriptome analysis of rat cardiac fibroblasts after Runx1 knockdo
+PRJNA1544729	6	6	PAIRED	296-296	YES	ok	Cholesterol 25-hydroxylase drives ferroptosis-mediated myocardial infarction through the A
+PRJNA1524511	6	6	PAIRED	300-300	YES	ok	Tau overexpression causes cardiac hypertrophy by disrupting mitochondrial homeostasis
+PRJEB83340	6	6	PAIRED	284-292	YES	ok	Transcriptomic measurement of PVN after CNO treatment of AVP-hM3Dq-mCherry transgenic rats
+PRJNA1515865	6	6	PAIRED	300-300	YES	ok	transcriptome sequencing on Neonatal rat ventricular myocytes with CSTPP overexpression
+PRJNA1478819	6	6	PAIRED	298-298	YES	ok	AQP9 Promotes Myocardial Ferroptosis through TRIM25-Mediated GPX4 Ubiquitination and PI3K/
+PRJNA1465560	6	6	PAIRED	300-300	YES	ok	Ultrasonically controlled hydrogen therapy for myocardial infarction via heterojunction-en
+PRJNA1557761	5	5	PAIRED	302-302	YES	ok	Paintable Mechanoelectric Hydrogel Integrating Conductivity and Piezoelectricity for Myoca
+PRJNA1542181	4	4	PAIRED	297-297	YES	ok	Cardiac lncRNA expression changes for early postmortem interval estimation in a rat model 
+PRJNA1489702	4	4	PAIRED	298-299	YES	ok	Transcriptomics data from the hsa_PHACTR4_0009 overexpressing H9C2 cells vs control H9C2 c
+PRJNA1322557	2	2	PAIRED	200-200	no	only 2 qualifying runs (<3)	Effect of isoprenaline induced cardiac hypertrophy on the rat heart transcriptome
+PRJNA1365194	0	23	SINGLE	65-72	no	only 0 qualifying runs (<3)	Maternal Ozone Exposure and Differential Cardiometabolic Outcomes in Aging Male and Female
+PRJNA1550954	0	16	PAIRED	300-300	no	only 0 qualifying runs (<3)	Time-course RNA sequencing of rat myocardium in a norepinephrine-induced Takotsubo-like ca
+PRJNA1465655	0	72	PAIRED	102-102	no	only 0 qualifying runs (<3)	Na-dependent gene regulation in kidney and heart
+PRJNA1186738	0	1	SINGLE	1564-1564	no	only 0 qualifying runs (<3)	Rattus norvegicus isolate:RGD_10755352 Genome sequencing
+PRJNA1482423	0	12	PAIRED	300-300	no	only 0 qualifying runs (<3)	Mast cell St8sia1-GD3 axis as a glyco-epigenetic checkpoint driving maladaptive cardiac re

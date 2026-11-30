@@ -1,0 +1,30 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA1260976	300	300	PAIRED	150-302	YES	ok	Lysosomal RNA profiling reveals targeting of specific RNAs for degradation
+?	225	225	PAIRED	288-302	YES	ok	
+PRJNA1398946	20	20	PAIRED	195-199	YES	ok	Impact of aging on catecholaminergic ventricular arrhythmia and cardiac transcriptome of c
+PRJNA1541286	20	20	PAIRED	300-300	YES	ok	Gestational co-exposure to PM2.5 and heat impaired cardiac development in offspring
+PRJDB19048	16	16	PAIRED	300-300	YES	ok	Mutant RBM20 and atrial arrhythmia
+PRJNA1555099	10	10	PAIRED	150-150	YES	ok	RNA binding by Muscle LIM Protein is critical for ist cytoskeletal association and impaire
+PRJNA1568044	9	9	PAIRED	300-300	YES	ok	Macrophage Mimetic NIR-II AIEgen-Functionalized Carbon Dots with Mild Photothermia-Induced
+PRJNA1544477	8	8	PAIRED	302-302	YES	ok	Transcriptomic profiling of higenamine-treated diabetic cardiomyopathy mouse hearts
+PRJNA1564199	6	6	PAIRED	300-300	YES	ok	IL-17A is involved in PS-MP-induced cardiac fibrosis via NF-κB signal
+PRJNA1565205	6	6	PAIRED	295-296	YES	ok	The role of PNPT1 in heart failure
+PRJNA1565826	6	6	PAIRED	300-300	YES	ok	ERp44 Alleviates Diabetic Cardiomyopathy Through SIRT3-Mediated Mitochondrial Protective E
+PRJDB45221	6	6	PAIRED	295-296	YES	ok	Bclaf1 Drives Heart Failure by Recruiting Srsf2 to Enhance Hand2 Pre-mRNA Splicing and Pat
+PRJNA1552027	6	6	PAIRED	253-265	YES	ok	PARP1 deficiency induces aging-associated cardiac failure via activation of Akt signalling
+PRJNA1552169	6	6	PAIRED	300-300	YES	ok	Prevention and Treatment of Diabetic Cardiomyopathy
+PRJNA1554823	6	6	PAIRED	288-290	YES	ok	Rab32 exacerbates myocardial ischemia/reperfusion injury via PKA/P300/H3K18la-dependent gl
+PRJNA1547880	6	6	PAIRED	300-300	YES	ok	Transcriptomic profiling of cardiac macrophages following pharmacological FKBP5 inhibition
+PRJDB44842	5	5	PAIRED	300-300	YES	ok	Transcriptome sequencing of mouse intervertebral disc and multiple organs during aging and
+PRJNA1563819	4	4	PAIRED	200-200	YES	ok	
+PRJNA1557309	3	18	SINGLE	51-75	YES	ok	Ribosomal Remodeling and Translational Suppression in the Post-Arrest Heart Mouse Data
+PRJNA892721	2	2	SINGLE	75-75	no	only 2 qualifying runs (<3)	Transcriptome profiling of control and Zmynd8-cKO mouse cardiomyocytes
+PRJNA1528403	1	1	PAIRED	299-299	no	only 1 qualifying runs (<3)	Transcriptomic profiling of left ventricular tissues from TAC mice with or without SenA tr
+PRJNA1555961	0	15	PAIRED	141-143	no	only 0 qualifying runs (<3)	Engineered Small Extracellular Vesicles Loaded with Angiotensin Receptor Neprilysin Inhibi
+PRJDB45117	0	10	PAIRED	300-300	no	only 0 qualifying runs (<3)	Single cell sequencing data of mice with irAEs after PD1 antibody treatment (PRJCA035557)
+PRJDB43497	0	3	PAIRED	300-300	no	only 0 qualifying runs (<3)	scRNA-Seq and ST-Seq of anti-IgG antibody- and anti-CTLA-4 m2a antibody-treated EAM mouse 
+PRJDB45118	0	6	SINGLE	50-50	no	only 0 qualifying runs (<3)	RNA sequencing of PRDX3 OE mice in heart failure (PRJCA060985)
+PRJDB45112	0	6	PAIRED	300-300	no	only 0 qualifying runs (<3)	Transcriptomic analysis of diphtheria toxin-induced injured atria during murine cardiac de
+PRJNA1548741	0	6	PAIRED	202-202	no	only 0 qualifying runs (<3)	Distinct chromatin landscapes dictate resident cardiac macrophage lifecycles and functions
+PRJNA1544852	0	10	PAIRED	122-122	no	only 0 qualifying runs (<3)	Identification of transcriptional changes in mouse cardiomyocyte at E14.5 after depletion 
+PRJNA1544849	0	8	PAIRED	122-122	no	only 0 qualifying runs (<3)	Identification of transcriptional changes in mouse cardiac endocardial cells at E14.5 afte

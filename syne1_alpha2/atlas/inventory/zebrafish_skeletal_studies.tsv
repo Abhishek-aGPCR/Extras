@@ -1,0 +1,54 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA474826	192	192	PAIRED	240-247	YES	ok	PGC1a and Exercise Adaptations in Zebrafish
+PRJNA1257549	33	33	PAIRED	300-300	YES	ok	RNA seq of ventricle, slow, and fast skeletal muscle in zebrafish myoglobin knockouts and 
+PRJNA606583	24	24	PAIRED	152-152	YES	ok	mbnl mutant zebrafish RNA-Seq experiments
+PRJNA848822	17	37	PAIRED	102-202	YES	ok	VGLL2-NCOA2 leverages developmental programs for pediatric sarcomagenesis
+PRJNA1162497	16	16	PAIRED	302-302	YES	ok	Identifying downstream targets of ankrd1a in skeletal muscle injury repair in adult zebraf
+PRJNA1011838	16	16	PAIRED	302-302	YES	ok	fhl2b expression ameliorates muscular dystrophy [5dpf trunk]
+PRJEB97466	12	12	PAIRED	300-300	YES	ok	RNA-seq of 5dpf zebrafish tert F2 larvae with/without injury
+PRJEB65099	12	12	PAIRED	302-302	YES	ok	Transcriptomic profiling of TLR-7-mediated immune-challenge in zebrafish embryos in the pr
+PRJNA1011841	12	12	PAIRED	302-302	YES	ok	fhl2b expression ameliorates muscular dystrophy [5 months EOM and trunk]
+PRJNA1011839	12	12	PAIRED	302-302	YES	ok	fhl2b expression ameliorates muscular dystrophy [20 months EOM and trunk]
+PRJNA194542	12	12	SINGLE	99-99	YES	ok	Pbx and Prdm1a transcription factors differentially regulate subsets of the fast skeletal 
+PRJNA953151	10	10	PAIRED	200-200	YES	ok	To investigate gene expression differences between wild-type and tpcn2 mutant zebrafish em
+PRJNA1541411	10	10	SINGLE	92-92	YES	ok	Effect of Hippo signaling on etv2 expression in developing zebrafish embryo
+PRJNA1439177	9	9	PAIRED	302-302	YES	ok	Regular aerobic exercise can effectively ameliorate the skeletal muscle and mitochondrial 
+PRJNA1031674	9	9	PAIRED	300-300	YES	ok	Longitudinal gene expression profiling in Nodal-induced and control zebrafish embryonic ex
+PRJNA1070616	8	8	SINGLE	100-100	YES	ok	Cox7a1 mediated CIV dimerization impacts skeletal muscle physiology and cardiac injury res
+PRJNA861969	8	8	PAIRED	300-300	YES	ok	RNA-seq in KLHL40 KO zebrafish muscle
+PRJNA918606	8	8	PAIRED	302-302	YES	ok	Transcriptome analysis of CCN6 morpholino treated skeletal muscle tissues.
+PRJNA1281523	6	6	PAIRED	300-300	YES	ok	Danio rerio strain:AB strain Raw sequence reads
+PRJNA1195833	6	6	PAIRED	302-302	YES	ok	Zebrafish sall1a and sall4 contribute to posterior body elongation
+PRJNA882122	6	6	PAIRED	302-302	YES	ok	Mutations in cdon and boc affect trunk neural crest cell migration and slow-twitch muscle 
+PRJNA792056	6	6	PAIRED	300-300	YES	ok	Danio rerio strain:AB Transcriptome or Gene expression
+PRJNA562549	6	6	PAIRED	252-252	YES	ok	The effect of Kctd15 expression during early development in zebrafish [Dr_dev]
+PRJNA578399	6	6	PAIRED	300-300	YES	ok	RNA-seq of etv2 mutant knock-in heterozygous and homozygous zebrafish embryos
+PRJNA589032	6	6	PAIRED	152-152	YES	ok	mRNA profile of zebrafish periderm at 4-somite stage
+PRJNA1423789	4	4	PAIRED	300-300	YES	ok	Transcriptome profiling of adult zebrafish skeletal muscle at 7 days post-cryoinjury
+PRJNA1262902	2	2	PAIRED	300-300	no	only 2 qualifying runs (<3)	BCAS2 promotes primitive hematopoiesis by sequestering β-catenin within the nucleus
+PRJNA553572	2	4	PAIRED	102-302	no	only 2 qualifying runs (<3)	A map of cis-regulatory elements and 3D genome structures in zebrafish
+PRJNA751418	2	2	PAIRED	150-150	no	only 2 qualifying runs (<3)	Epigenetic dynamics shaping melanophore and iridophore cell fate in zebrafish
+PRJNA1537923	0	12	PAIRED	300-300	no	only 0 qualifying runs (<3)	Buc/Igf2bp3/GP-RNA condensate functions in PGC specification in zebrafish embryo.
+PRJNA1214751	0	9	SINGLE	50-100	no	only 0 qualifying runs (<3)	Reactivation of an Embryonic Cardiac Neural Crest Transcriptional Subcircuit During Zebraf
+PRJNA1015262	0	6	SINGLE	49-52	no	only 0 qualifying runs (<3)	Rtf1-dependent transcriptional pausing regulates cardiogenesis
+PRJNA684129	0	21	PAIRED	85-150	no	only 0 qualifying runs (<3)	Skeletal muscle injury-responsive macrophage subsets in larval zebrafish
+PRJNA772011	0	2	PAIRED	118-118	no	only 0 qualifying runs (<3)	Spatial transcriptome of zebrafish trunk section
+PRJNA832312	0	24	SINGLE	72-73	no	only 0 qualifying runs (<3)	Endocardial identity is established during early somitogenesis by Bmp signalling acting up
+PRJNA492308	0	28	SINGLE	51-51	no	only 0 qualifying runs (<3)	Cortisol acting through the glucocorticoid receptor is not responsible for exercise-enhanc
+PRJNA534271	0	4	SINGLE	71-72	no	only 0 qualifying runs (<3)	Genome-wide strategies reveal downstream target genes of Npas4l associated with cardiovasc
+PRJNA534270	0	4	SINGLE	74-74	no	only 0 qualifying runs (<3)	Genome-wide strategies reveal downstream target genes of Npas4l associated with cardiovasc
+PRJNA551601	0	15	SINGLE	51-51	no	only 0 qualifying runs (<3)	Respiratory supercomplexes provide metabolic efficiency in zebrafish
+PRJNA597148	0	96	PAIRED	150-150	no	only 0 qualifying runs (<3)	Single-cell transcriptomic analysis of embryonic vasculogenesis identifies the conversion 
+PRJNA601476	0	4	PAIRED	182-182	no	only 0 qualifying runs (<3)	Single-cell transcriptomic analysis of embryonic vasculogenesis identifies the conversion 
+PRJNA601746	0	9	PAIRED	75-75	no	only 0 qualifying runs (<3)	Zebrafish chemical compound screen uncovers inducers of skeletal muscle engraftment across
+PRJNA299318	0	21	PAIRED	100-100	no	only 0 qualifying runs (<3)	Loss of function of myosin chaperones triggers Hsf1-mediated transcriptional response in s
+PRJNA315314	0	4	SINGLE	50-50	no	only 0 qualifying runs (<3)	The functions of m6A and Ythdf2 during zebrafish early development
+PRJNA347637	0	3	SINGLE	107-111	no	only 0 qualifying runs (<3)	Danio rerio and Xenopus laevis Raw sequence reads
+PRJNA357566	0	12	PAIRED	102-102	no	only 0 qualifying runs (<3)	Identification of Transcripts Involved in Neural Tube Closure Using RNA-sequencing
+PRJNA362849	0	2	SINGLE	49-49	no	only 0 qualifying runs (<3)	Transcriptomics analysis of gene expressions and DNA 5mC enrichment levels in control and 
+PRJNA417290	0	3	PAIRED	56-56	no	only 0 qualifying runs (<3)	Drop-seq analysis of wild-type (TLAB) zebrafish embryos from high to 6-somite stage (12 ti
+PRJNA449093	0	2	PAIRED	58-58	no	only 0 qualifying runs (<3)	10x analysis of wild-type (TLAB) and MZoep zebrafish embryos at 6-somite stage
+PRJNA195909	0	1	SINGLE	50-50	no	only 0 qualifying runs (<3)	RNA-sequencing project for zebrafish embryo and larva development
+PRJNA214896	0	1	SINGLE	49-49	no	only 0 qualifying runs (<3)	Danio rerio Transcriptome or Gene expression
+PRJNA256975	0	21	PAIRED	102-501	no	only 0 qualifying runs (<3)	Genome-wide RNA tomography in the zebrafish embryo
+PRJNA289199	0	10	PAIRED	202-202	no	only 0 qualifying runs (<3)	Transcriptome-wide profiling of Spadetail-regulated genes in early somite progenitors

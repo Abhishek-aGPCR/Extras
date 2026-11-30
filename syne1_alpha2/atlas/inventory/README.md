@@ -29,7 +29,18 @@ python3 atlas/inventory/screen.py --species zebrafish --taxid 7955 \
 - esearch pagination beyond `--retmax` for exhaustive coverage.
 - ≥3 **independent** studies per (species × tissue × stage) cell before a claim is non-provisional.
 
-## Status
-| species | tissue | screened | studies passing | notes |
-|---|---|---|---|---|
-| zebrafish | cardiac | ✓ | 21 | v1 (study-level); WT-arm + stage binning pending |
+## Status (v1 study-level screen; WT-arm + stage binning pending)
+| species | tissue | studies passing / total |
+|---|---|---|
+| zebrafish | cardiac | 21 / 33 |
+| zebrafish | skeletal | 26 / 53 |
+| zebrafish | brain | 36 / 47 |
+| human | cardiac | 22 / 32 |
+| mouse | cardiac | 19 / 29 |
+| rat | cardiac | 38 / 44 |
+
+Mammalian cardiac hit the `--retmax 600` esearch cap (first slice, not exhaustive — pagination is a
+v2 item). A few loose tissue matches (placenta/epicardial fat under "heart") remain; the
+tissue-identity marker QC (post-quantification, strategy §8) is the backstop, plus tighter tissue
+terms in v2. Remaining grid to screen: skeletal + brain + osteoclast for human/mouse/rat; osteoclast
+for zebrafish (likely none); hiPSC-CM (part 3).
