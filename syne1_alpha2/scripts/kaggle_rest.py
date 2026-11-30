@@ -48,10 +48,10 @@ class KaggleREST:
         return self._req("GET", "/datasets/list", params=p)
 
     def kernel_status(self, owner: str, slug: str):
-        return self._req("GET", f"/kernels/status/{owner}/{slug}")
+        return self._req("GET", "/kernels/status", params={"userName": owner, "kernelSlug": slug})
 
     def kernel_output(self, owner: str, slug: str):
-        return self._req("GET", f"/kernels/output/{owner}/{slug}")
+        return self._req("GET", "/kernels/output", params={"userName": owner, "kernelSlug": slug})
 
     def auth_check(self):
         """Prove authentication without creating anything: an empty create/new returns a field
