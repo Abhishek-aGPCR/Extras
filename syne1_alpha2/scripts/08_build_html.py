@@ -130,6 +130,12 @@ def main() -> None:
     rnaseq = load_json(rs_path) if rs_path.exists() else None
     rsc_path = RESULTS / "rnaseq" / "crossspecies_summary.json"
     rnaseq_cross = load_json(rsc_path) if rsc_path.exists() else None
+    akap6_path = RESULTS / "zebrafish_akap6_expression.json"
+    akap6 = load_json(akap6_path) if akap6_path.exists() else None
+    mam_a2_path = RESULTS / "mammalian_alpha2_primers.json"
+    mam_giant_path = RESULTS / "mammalian_giant_primers.json"
+    mammalian_primers = dict(alpha2=load_json(mam_a2_path) if mam_a2_path.exists() else None,
+                             giant=load_json(mam_giant_path) if mam_giant_path.exists() else None)
     if rnaseq:
         ex_path = RESULTS / "rnaseq" / "alpha2_junction_examples.txt"
         rnaseq["examples_text"] = ex_path.read_text() if ex_path.exists() else ""
@@ -345,7 +351,8 @@ def main() -> None:
         built_text=f"Built {dt.date.today().isoformat()} · Ensembl {sources['ensembl_release']} · NCBI RefSeq · UCSC",
         views=views, result=result, analysis=analysis, alignments=alns, primers=primers,
         methods=METHODS + ([RNASEQ_METHOD] if rnaseq else []), sources_text=sources_text, references=REFERENCES,
-        giant_msa_views=GIANT_MSA_VIEWS, domains_source=domains["source"], variant_check=vcheck, rnaseq=rnaseq, rnaseq_cross=rnaseq_cross)
+        giant_msa_views=GIANT_MSA_VIEWS, domains_source=domains["source"], variant_check=vcheck, rnaseq=rnaseq, rnaseq_cross=rnaseq_cross,
+        akap6=akap6, mammalian_primers=mammalian_primers)
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     (DATA / "viewer_data.json").write_text(raw)
     js = raw.replace("</", "<\\/")
