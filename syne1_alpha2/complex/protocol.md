@@ -73,19 +73,21 @@ anchor.
 
 ## 5. Compute + access
 
-| Step | Tool (free/academic) | Where | Rough cost |
+| Step | Tool (free/academic) | Where | Notes |
 |---|---|---|---|
-| MSA + AF-Multimer | LocalColabFold (Apache-2.0) | **Kaggle GPU** (internet+GPU now enabled) | focused job: minutes–~1 GPU-h; 25 models ~1–3 GPU-h |
-| AF3 (best models) | AlphaFold3 weights **or** AlphaFold Server | server free (non-commercial, ~20 jobs/day) | <1 GPU-h focused; **weights need academic request to Google (~2–3 d)** |
+| MSA + structure prediction | **AlphaFold2** (`galaxy-australia/alphafold2`, ≤2.3.x — multimer from 2.3) | **usegalaxy.eu GPU** | focused complex (~1.5k aa) queued + run on Galaxy's GPU; **no local GPU needed** |
+| AF3 (optional) | AlphaFold3 weights **or** AlphaFold Server | server free (non-commercial) | optional; AF2-multimer suffices for the minimal pipeline (AF3 weights need a Google academic request) |
 | Docking cross-check | HADDOCK3 / ClusPro (web) | CPU / web | hours |
-| MD | GROMACS / OpenMM | GPU | **minimal 3×100 ns ≈ 2–3 GPU-days**; gold ≈ GPU-weeks |
-| Binding energy | gmx_MMPBSA / FEP | GPU/CPU | minutes–GPU-days |
+| System setup + MD | **GROMACS** suite (`chemteam/gmx_setup`, `gmx_solvate`, `gmx_md`, …) | **usegalaxy.eu** | 3×100 ns **offloaded to Galaxy**; trajectories on scratch |
+| Binding energy | gmx_MMPBSA / FEP | Galaxy / CPU-GPU | ranking + per-residue decomposition |
 
-**Compute reality to flag:** Kaggle GPU (T4/P100, 12 h/session, 30 h/week) is **fine for the AF prediction** (and
-short MD), but the **full MD (GPU-days to GPU-weeks) exceeds Kaggle's per-session + weekly limits.** Options for
-the MD: checkpoint/restart in ≤12 h chunks on Kaggle (slow, fits the quota awkwardly), or request a **dedicated
-GPU cloud environment**. I will send a specific request once Phase-A AF prediction is in hand. AF3 academic
-weights are optional (AF-Multimer suffices for the minimal pipeline).
+**Compute routing (resolved):** all heavy compute **offloads to usegalaxy.eu**, which hosts both AlphaFold2 and the
+full GROMACS MD suite — so the earlier Kaggle free-GPU **queue is no longer on the critical path** (Kaggle stays a
+fallback for bespoke GPU work). Galaxy runs each AF/MD job on its own GPU/compute and we poll via BioBlend
+(`scripts/galaxy_client.py`). **Storage discipline (per user):** FASTQ/BAM/trajectories and all large intermediates
+live on **`s3_scratch_netapp01`** (temporary ~2 TB); only final useful outputs — accepted models, representative
+frames, interface/energy tables — are copied to **`files38`** (permanent) and committed here. AF3 academic weights
+remain optional.
 
 ## 6. Pitfalls (be critical)
 
