@@ -1,0 +1,13 @@
+{
+  "srr": "SRR5855252",
+  "species": "zebrafish",
+  "layout": "paired",
+  "history_id": "11ac94870d0bb33a508898a48aa17ffa",
+  "steps": {
+    "fasterq": {
+      "job": "4838ba20a6d867659f1bc8d98292ca0c",
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+    }
+  },
+  "created": "2026-12-01T19:13:19Z"
+}

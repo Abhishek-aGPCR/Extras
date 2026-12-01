@@ -1738,13 +1738,33 @@ function renderAkap6() {
   const akLM = A.rpkm['larval muscle (72hpf)'] && A.rpkm['larval muscle (72hpf)'].akap6;
   const n1 = v => v == null ? '–' : v.toFixed(v < 10 ? 1 : 0);
   const rows = genes.map(g => `<tr${g === 'akap6' ? ' style="background:rgba(127,127,127,.12);font-weight:600"' : ''}><td class="mono">${esc(g)}</td>${tissues.map(t => { const v = A.rpkm[t][g]; return `<td class="r">${v != null ? v.toFixed(v < 10 ? 2 : 1) : '–'}</td>`; }).join('')}<td class="small muted">${esc(role(g))}</td></tr>`).join('');
+  // α/β isoform usage sub-section
+  const IS = DATA.akap6_isoforms;
+  let isoHTML = '';
+  if (IS && IS.tissues) {
+    const isoOrder = ['brain', 'larval muscle', 'larval heart', 'adult ventricle'];
+    const isoLabel = { 'brain': 'brain (neuronal)', 'larval muscle': 'skeletal muscle (larval)', 'larval heart': 'larval heart', 'adult ventricle': 'adult ventricle' };
+    const isoRows = isoOrder.filter(t => IS.tissues[t]).map(t => {
+      const d = IS.tissues[t], n = d.n || (d.samples ? d.samples.length : 1);
+      if (d.alpha_frac == null) return `<tr><td>${esc(isoLabel[t])}</td><td colspan="3" class="muted small">akap6 not expressed (locus off; n=${n})</td></tr>`;
+      const af = Math.round(d.alpha_frac * 100), bf = 100 - af;
+      return `<tr><td>${esc(isoLabel[t])}</td>
+        <td style="min-width:150px"><div style="display:flex;height:15px;border-radius:3px;overflow:hidden;border:1px solid rgba(127,127,127,.3)">
+          <div style="width:${af}%;background:#4e79a7" title="α ${af}%"></div><div style="width:${bf}%;background:#e15759" title="β ${bf}%"></div></div></td>
+        <td class="r mono">${af}%&nbsp;α / ${bf}%&nbsp;β</td><td class="r small muted">${d.alpha}&nbsp;α, ${d.beta}&nbsp;β (n=${n})</td></tr>`;
+    }).join('');
+    isoHTML = `<div class="prose" style="margin-top:20px"><h2 class="section-title">AKAP6 α vs β isoform usage — neuronal vs muscle</h2>
+      <p>AKAP6/mAKAP itself has two isoforms from alternative transcription initiation: <b>mAKAPα</b> (longer, N-terminal extension, <b>neuronal</b>) and <b>mAKAPβ</b> (shorter, internal start, <b>striated muscle + heart</b> — the isoform that binds nesprin-1α at the nuclear envelope). <b>Zebrafish conserves this</b>: the human mAKAPβ start (residue 245) maps to zebrafish α residue 268, and the internal-start isoform <span class="mono">ENSDART00000181846</span> is the β ortholog. We read α vs β usage from the full-length-specific <span class="mono">e2→e3</span> splice junction in full-depth RNA-seq (<span style="color:#4e79a7">■</span> α, <span style="color:#e15759">■</span> β).</p></div>
+      <div class="tablewrap"><table><thead><tr><th>Tissue</th><th>α / β</th><th class="r">split</th><th class="r">junction reads</th></tr></thead><tbody>${isoRows}</tbody></table></div>
+      <p class="small muted prose"><b>Brain is α-dominant and skeletal muscle is β-only</b> — the same neuron-α / muscle-β split as mammals. Larval heart is mixed: the <b>β half is cardiomyocyte-intrinsic</b> akap6 (the nesprin-1α partner), the α half is consistent with the neuronal contamination (elavl3 high in that 48 hpf prep); adult ventricle has akap6 off. So even the correct partner isoform, <b>akap6-β, is skeletal-muscle-biased</b> while nesprin-1α2 is cardiac — the mammalian cardiac mAKAPβ–nesprin-1α2 module is rewired in fish down to the isoform level. ${esc(IS.caveats || '')}</p>`;
+  }
   $('#akap6box').innerHTML = `
   <div class="prose"><h2 class="section-title" style="margin-top:2px">AKAP6 &amp; nesprin-1α2 — a rewiring from mammals</h2>
   <p>In mammals, AKAP6 (mAKAP) is the nuclear-envelope scaffold that binds nesprin-1α at the striated-muscle and cardiomyocyte nuclear envelope, and the AKAP6–nesprin-1α2 module also occurs in osteoclasts. We measured <b>akap6</b> (RPKM-like, from gene-specific cDNA 25-mers) across zebrafish tissues, next to where the α2 junction is used.</p>
   <p><b>The two partners sit in different zebrafish tissues.</b> akap6 is skeletal-muscle-biased and markedly lower in the ventricle, whereas nesprin-1α2 is cardiac-specific (strong in ventricle, ≈0 in skeletal muscle — see the Cross-species tab). So in the zebrafish heart α2 is <b>orphaned</b> (no akap6 partner), and in skeletal muscle akap6 must partner a different nesprin-1 isoform: the mammalian cardiac mAKAP–nesprin module is not conserved. By contrast, <b>human osteoclasts express abundant AKAP6 (RPKM ≈ 250) and detectable α2</b>, so there the mammalian complex has both partners.</p>
   <p><b>And in the heart the two partners are anti-phased in time.</b> akap6 is present in the <b>larval</b> heart (48 hpf, ${n1(akLH)}) yet switched off in the <b>adult</b> ventricle (${n1(akVen)}) — the mirror image of nesprin-1α2, which is absent at 48 hpf and strong in the adult ventricle. So within the cardiac lineage the two partners are <b>never co-expressed at the same stage</b>; the one place both coincide is <b>larval skeletal muscle</b> (akap6 ${n1(akLM)} alongside α2 ≈ 95 %), a transient developmental window. <span class="muted">Caveat: the 48 hpf dissected-heart library carries some neuronal signal (elavl3), and AKAP6/mAKAPα is itself neuronally expressed, so the larval-heart value is an upper bound pending a purer cardiomyocyte prep; the cardiac markers myl7/mybpc3 confirm the sample is heart-enriched.</span></p></div>
   <div class="tablewrap"><table><thead><tr><th>Gene</th>${tissues.map(t => `<th class="r">${esc(t)}</th>`).join('')}<th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>`;
+  <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>${isoHTML}`;
 }
 
 function primerTableHTML(pairs, revLabel) {
