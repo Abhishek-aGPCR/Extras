@@ -71,33 +71,58 @@ def _is_fastq(ext):
 
 
 def get_reads(gx, history_id, job_id, layout):
-    """Return the STAR-ready reads ref from a fasterq-dump job.
-    paired -> the `list_paired` collection {'src':'hdca','id':...} (STAR paired_collection);
-    single -> the single fastq dataset {'src':'hda','id':...} (STAR single)."""
+    """Return STAR-ready reads from a fasterq-dump job, as
+    {'mode':'paired','input1':{hda fwd},'input2':{hda rev}} or {'mode':'single','input1':{hda}}.
+    fasterq emits a `list:paired` (a LIST of one pair per run); STAR wants the forward/reverse
+    datasets, so we descend list:paired -> element -> paired -> forward/reverse."""
     job = gx.gi.jobs.show_job(job_id, full_details=True)
     colls = job.get("output_collections") or {}
-    if layout == "paired":
+
+    def find_coll(ctype):
         for name in ("list_paired", "output_collection"):
             if name in colls:
-                return {"src": "hdca", "id": colls[name]["id"]}
+                return colls[name]["id"]
         for d in gx.gi.histories.show_history(history_id, contents=True):
-            if d.get("history_content_type") == "dataset_collection" and "pair" in (d.get("name", "").lower()):
-                return {"src": "hdca", "id": d["id"]}
+            if d.get("history_content_type") == "dataset_collection" and d.get("collection_type") == ctype:
+                return d["id"]
         return None
+
+    if layout == "paired":
+        cid = find_coll("list:paired")
+        if not cid:
+            return None
+        c = gx.gi.dataset_collections.show_dataset_collection(cid)
+        pair = c["elements"][0]["object"]  # list:paired -> first element is a `paired` collection
+        if pair.get("collection_type") != "paired":
+            pair = c["elements"][0]["object"]
+        fwd = rev = None
+        for sub in pair.get("elements", []):
+            eid, dsid = sub.get("element_identifier"), (sub.get("object") or {}).get("id")
+            if eid == "forward":
+                fwd = dsid
+            elif eid == "reverse":
+                rev = dsid
+        if fwd and rev:
+            return {"mode": "paired", "input1": {"src": "hda", "id": fwd}, "input2": {"src": "hda", "id": rev}}
+        return None
+
     # single-end: a plain fastq dataset
     for name, ref in (job.get("outputs") or {}).items():
         try:
             if _is_fastq(gx.gi.datasets.show_dataset(ref["id"]).get("extension")):
-                return {"src": "hda", "id": ref["id"]}
+                return {"mode": "single", "input1": {"src": "hda", "id": ref["id"]}}
         except Exception:
             pass
     for d in reversed(gx.gi.histories.show_history(history_id, contents=True)):
         if d.get("history_content_type") == "dataset" and _is_fastq(d.get("extension")):
-            return {"src": "hda", "id": d["id"]}
-    # SE sometimes arrives as a 1-element list collection
-    for name in ("output_collection", "list_paired"):
-        if name in colls:
-            return {"src": "hdca", "id": colls[name]["id"]}
+            return {"mode": "single", "input1": {"src": "hda", "id": d["id"]}}
+    # SE sometimes arrives as a 1-element list collection of single fastqs
+    cid = find_coll("list")
+    if cid:
+        c = gx.gi.dataset_collections.show_dataset_collection(cid)
+        dsid = (c["elements"][0].get("object") or {}).get("id")
+        if dsid:
+            return {"mode": "single", "input1": {"src": "hda", "id": dsid}}
     return None
 
 
@@ -180,9 +205,10 @@ def advance(srr, species=None, layout=None):
         gd = resolve_genomedir(gx, species)
         tool = gx.latest_tool("rgrnastar/rna_star")
         ref = steps["fasterq"]["fastq_ref"]
-        reads_in = ({"singlePaired|sPaired": "paired_collection", "singlePaired|input": ref}
-                    if ref["src"] == "hdca" else
-                    {"singlePaired|sPaired": "single", "singlePaired|input1": ref})
+        reads_in = ({"singlePaired|sPaired": "paired",
+                     "singlePaired|input1": ref["input1"], "singlePaired|input2": ref["input2"]}
+                    if ref.get("mode") == "paired" else
+                    {"singlePaired|sPaired": "single", "singlePaired|input1": ref["input1"]})
         res = gx.run_tool(st["history_id"], tool, {
             **reads_in,
             "refGenomeSource|geneSource": "indexed",
