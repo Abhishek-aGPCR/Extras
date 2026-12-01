@@ -1,0 +1,107 @@
+{
+  "tissues": {
+    "brain": {
+      "reads_scanned": 4909145,
+      "alpha_reads": 0,
+      "beta_reads": 7,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.06363636363636363,
+      "alpha_fraction": 0.0,
+      "markers": {
+        "elavl3": 1020,
+        "mylpfa": 28,
+        "smyhc1": 36,
+        "myl7": 0,
+        "rpl13a": 1477
+      }
+    },
+    "fast muscle": {
+      "reads_scanned": 14315703,
+      "alpha_reads": 0,
+      "beta_reads": 0,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.0,
+      "alpha_fraction": null,
+      "markers": {
+        "elavl3": 8,
+        "mylpfa": 102384,
+        "smyhc1": 43496,
+        "myl7": 0,
+        "rpl13a": 16269
+      }
+    },
+    "slow muscle": {
+      "reads_scanned": 0,
+      "alpha_reads": 0,
+      "beta_reads": 0,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.0,
+      "alpha_fraction": null,
+      "markers": {
+        "elavl3": 0,
+        "mylpfa": 0,
+        "smyhc1": 0,
+        "myl7": 0,
+        "rpl13a": 0
+      }
+    },
+    "larval muscle (72hpf)": {
+      "reads_scanned": 0,
+      "alpha_reads": 0,
+      "beta_reads": 0,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.0,
+      "alpha_fraction": null,
+      "markers": {
+        "elavl3": 0,
+        "mylpfa": 0,
+        "smyhc1": 0,
+        "myl7": 0,
+        "rpl13a": 0
+      }
+    },
+    "ventricle": {
+      "reads_scanned": 0,
+      "alpha_reads": 0,
+      "beta_reads": 0,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.0,
+      "alpha_fraction": null,
+      "markers": {
+        "elavl3": 0,
+        "mylpfa": 0,
+        "smyhc1": 0,
+        "myl7": 0,
+        "rpl13a": 0
+      }
+    },
+    "larval heart (48hpf)": {
+      "reads_scanned": 0,
+      "alpha_reads": 0,
+      "beta_reads": 0,
+      "alpha_cov": 0.0,
+      "beta_cov": 0.0,
+      "alpha_fraction": null,
+      "markers": {
+        "elavl3": 0,
+        "mylpfa": 0,
+        "smyhc1": 0,
+        "myl7": 0,
+        "rpl13a": 0
+      }
+    }
+  },
+  "alpha_tx": "ENSDART00000180856",
+  "beta_tx": "ENSDART00000109573",
+  "alpha_unique_nt": 51,
+  "beta_unique_nt": 110,
+  "markers": {
+    "elavl3": "ENSDART00000028610",
+    "mylpfa": "ENSDART00000075465",
+    "smyhc1": "ENSDART00000171543",
+    "myl7": "ENSDART00000040013",
+    "rpl13a": "ENSDART00000064739"
+  },
+  "note": "alpha=neuronal-predicted (N-terminal extension), beta=muscle/cardiac-predicted (internal start, nesprin-1alpha partner). alpha_fraction is length-normalised.",
+  "SUPERSEDED": "k-mer 5-prime capture was underpowered (akap6 low-expressed, tiny discriminating regions, ENA throttling) AND used a micro-variant distinction (180856 vs 109573, both \u03b1-like). The correct \u03b1/\u03b2 discriminator is the e2\u2192e3 junction (full-length/\u03b1) vs internal-start/\u03b2, measured from full-depth STAR alignments. See atlas/runs/*.json akap6 extraction."
+}
