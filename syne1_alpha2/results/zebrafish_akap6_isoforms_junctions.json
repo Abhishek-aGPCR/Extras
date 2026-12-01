@@ -38,7 +38,7 @@
       "beta_frac": 0.28888888888888886
     },
     "larval muscle": {
-      "n": 1,
+      "n": 3,
       "samples": [
         {
           "sample": "SRR26050759",
@@ -47,18 +47,20 @@
         },
         {
           "sample": "SRR26050760",
-          "state": "pending"
+          "alpha_e2e3": 6,
+          "total_e3e4": 221
         },
         {
           "sample": "SRR26050761",
-          "state": "pending"
+          "alpha_e2e3": 0,
+          "total_e3e4": 157
         }
       ],
-      "alpha": 0,
-      "beta": 230,
-      "total": 230,
-      "alpha_frac": 0.0,
-      "beta_frac": 1.0
+      "alpha": 6,
+      "beta": 602,
+      "total": 608,
+      "alpha_frac": 0.009868421052631578,
+      "beta_frac": 0.9901315789473685
     },
     "larval heart": {
       "n": 4,
