@@ -70,28 +70,34 @@ def _is_fastq(ext):
     return "fastq" in (ext or "")
 
 
-def first_fastq(gx, history_id, job_id):
-    """Find the single-end fastq produced by fasterq-dump — as a dataset or inside a collection.
-    Returns {'src':'hda','id':...} for a dataset or {'src':'hdca','id':...} for a collection."""
+def get_reads(gx, history_id, job_id, layout):
+    """Return the STAR-ready reads ref from a fasterq-dump job.
+    paired -> the `list_paired` collection {'src':'hdca','id':...} (STAR paired_collection);
+    single -> the single fastq dataset {'src':'hda','id':...} (STAR single)."""
     job = gx.gi.jobs.show_job(job_id, full_details=True)
-    # 1) direct dataset outputs
+    colls = job.get("output_collections") or {}
+    if layout == "paired":
+        for name in ("list_paired", "output_collection"):
+            if name in colls:
+                return {"src": "hdca", "id": colls[name]["id"]}
+        for d in gx.gi.histories.show_history(history_id, contents=True):
+            if d.get("history_content_type") == "dataset_collection" and "pair" in (d.get("name", "").lower()):
+                return {"src": "hdca", "id": d["id"]}
+        return None
+    # single-end: a plain fastq dataset
     for name, ref in (job.get("outputs") or {}).items():
         try:
             if _is_fastq(gx.gi.datasets.show_dataset(ref["id"]).get("extension")):
                 return {"src": "hda", "id": ref["id"]}
         except Exception:
             pass
-    # 2) output collections (list of fastq) — STAR accepts a collection as input1
-    for name, ref in (job.get("output_collections") or {}).items():
-        return {"src": "hdca", "id": ref["id"]}
-    # 3) history scan: newest fastq dataset, else newest fastq collection
-    contents = gx.gi.histories.show_history(history_id, contents=True)
-    for d in reversed(contents):
+    for d in reversed(gx.gi.histories.show_history(history_id, contents=True)):
         if d.get("history_content_type") == "dataset" and _is_fastq(d.get("extension")):
             return {"src": "hda", "id": d["id"]}
-    for d in reversed(contents):
-        if d.get("history_content_type") == "dataset_collection":
-            return {"src": "hdca", "id": d["id"]}
+    # SE sometimes arrives as a 1-element list collection
+    for name in ("output_collection", "list_paired"):
+        if name in colls:
+            return {"src": "hdca", "id": colls[name]["id"]}
     return None
 
 
@@ -129,14 +135,15 @@ def extract_junctions(sj_text, species):
             "alpha2_share_unique": share, "junction_reads_total": tot}
 
 
-def advance(srr, species=None):
+def advance(srr, species=None, layout=None):
     gx = GX()
     st = load(srr)
     if st is None:
         assert species, "first call needs --species"
         h = gx.new_history(f"atlas_{species}_{srr}")
         gx.set_history_objectstore(h["id"], gx.scratch_object_store_id())
-        st = {"srr": srr, "species": species, "history_id": h["id"], "steps": {},
+        st = {"srr": srr, "species": species, "layout": layout or "single",
+              "history_id": h["id"], "steps": {},
               "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         save(st)
         print(f"[init] history={h['id']} (scratch)")
@@ -163,8 +170,8 @@ def advance(srr, species=None):
     if fs != "ok":
         print(f"[fasterq] state={fs}"); return st
     if "fastq_ref" not in steps["fasterq"]:
-        fq = first_fastq(gx, st["history_id"], steps["fasterq"]["job"])
-        steps["fasterq"]["fastq_ref"] = fq; save(st); print(f"[fasterq] ok, fastq={fq}")
+        fq = get_reads(gx, st["history_id"], steps["fasterq"]["job"], st.get("layout", "single"))
+        steps["fasterq"]["fastq_ref"] = fq; save(st); print(f"[fasterq] ok, reads={fq}")
     if not steps["fasterq"].get("fastq_ref"):
         print("[fasterq] ok but no fastq output found"); return st
 
@@ -172,9 +179,12 @@ def advance(srr, species=None):
     if "star" not in steps:
         gd = resolve_genomedir(gx, species)
         tool = gx.latest_tool("rgrnastar/rna_star")
+        ref = steps["fasterq"]["fastq_ref"]
+        reads_in = ({"singlePaired|sPaired": "paired_collection", "singlePaired|input": ref}
+                    if ref["src"] == "hdca" else
+                    {"singlePaired|sPaired": "single", "singlePaired|input1": ref})
         res = gx.run_tool(st["history_id"], tool, {
-            "singlePaired|sPaired": "single",
-            "singlePaired|input1": steps["fasterq"]["fastq_ref"],
+            **reads_in,
             "refGenomeSource|geneSource": "indexed",
             "refGenomeSource|GTFconditional|GTFselect": "without-gtf",
             "refGenomeSource|GTFconditional|genomeDir": gd,
@@ -208,8 +218,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--srr", required=True)
     ap.add_argument("--species", default=None)
+    ap.add_argument("--layout", choices=["single", "paired"], default=None)
     args = ap.parse_args()
-    advance(args.srr, args.species)
+    advance(args.srr, args.species, args.layout)
 
 
 if __name__ == "__main__":
