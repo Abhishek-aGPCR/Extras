@@ -5,8 +5,33 @@
   "steps": {
     "fasterq": {
       "job": "4838ba20a6d867657f3f51c7fca5e404",
-      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "src": "hda",
+        "id": "40160950115d555ea258a2dab6a852f4"
+      }
+    },
+    "star": {
+      "job": "4838ba20a6d867653f01770902ecd2ac",
+      "genomeDir": "danRer11",
+      "outputs": [
+        "40160950115d555ee95b0ba11bc8d23e",
+        "40160950115d555e2d1b981699fd6e72",
+        "40160950115d555eeebc6789fe81f556"
+      ],
+      "sj_id": "40160950115d555e2d1b981699fd6e72"
     }
   },
-  "created": "2026-12-01T08:24:04Z"
+  "created": "2026-12-01T08:24:04Z",
+  "result": {
+    "alpha2_unique": 1,
+    "alpha2_multi": 0,
+    "alpha2_motif": 3,
+    "giant_unique": 0,
+    "giant_multi": 0,
+    "giant_motif": null,
+    "alpha2_share_unique": 1.0,
+    "junction_reads_total": 1
+  },
+  "completed": "2026-12-01T08:53:58Z"
 }

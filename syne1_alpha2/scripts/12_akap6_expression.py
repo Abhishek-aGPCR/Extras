@@ -50,6 +50,7 @@ TISSUE_RUNS = {
     "fast muscle": ["SRR33394562", "SRR33394560"],   # PRJNA1257549 adult WT
     "slow muscle": ["SRR33394549", "SRR33394546"],
     "larval muscle (72hpf)": ["SRR26050759", "SRR26050760", "SRR26050761", "SRR26050762"],  # PRJNA1016321 mylz2+ sorted
+    "larval heart (48hpf)": ["SRR5855250", "SRR5855251", "SRR5855252", "SRR5855253"],  # PRJNA395216 dissected 48hpf larval heart, WT siblings
     "ventricle":   ["SRR33394541", "SRR33394540"],
     "osteoclast":  ["SRR35522660", "SRR35522659"],   # PRJNA1331843 Ctsk+ WT sorted cells
 }
