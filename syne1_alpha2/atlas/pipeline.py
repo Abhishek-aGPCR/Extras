@@ -66,22 +66,32 @@ def job_state(gx, job_id):
     return gx.gi.jobs.show_job(job_id).get("state")
 
 
+def _is_fastq(ext):
+    return "fastq" in (ext or "")
+
+
 def first_fastq(gx, history_id, job_id):
-    """Find the fastq output dataset of the fasterq-dump job (single-end)."""
+    """Find the single-end fastq produced by fasterq-dump — as a dataset or inside a collection.
+    Returns {'src':'hda','id':...} for a dataset or {'src':'hdca','id':...} for a collection."""
     job = gx.gi.jobs.show_job(job_id, full_details=True)
-    outs = job.get("outputs", {}) or {}
-    # outputs maps name->{id,src}; pick a dataset whose ext is fastq
-    for name, ref in outs.items():
+    # 1) direct dataset outputs
+    for name, ref in (job.get("outputs") or {}).items():
         try:
-            ds = gx.gi.datasets.show_dataset(ref["id"])
-            if "fastq" in (ds.get("file_ext") or "") or "fastq" in (ds.get("extension") or ""):
-                return ref["id"]
+            if _is_fastq(gx.gi.datasets.show_dataset(ref["id"]).get("extension")):
+                return {"src": "hda", "id": ref["id"]}
         except Exception:
-            continue
-    # fall back: scan history for fastqsanger datasets created by this job
-    for d in gx.gi.histories.show_history(history_id, contents=True):
-        if d.get("extension", "").startswith("fastq") or "fastq" in d.get("extension", ""):
-            return d["id"]
+            pass
+    # 2) output collections (list of fastq) — STAR accepts a collection as input1
+    for name, ref in (job.get("output_collections") or {}).items():
+        return {"src": "hdca", "id": ref["id"]}
+    # 3) history scan: newest fastq dataset, else newest fastq collection
+    contents = gx.gi.histories.show_history(history_id, contents=True)
+    for d in reversed(contents):
+        if d.get("history_content_type") == "dataset" and _is_fastq(d.get("extension")):
+            return {"src": "hda", "id": d["id"]}
+    for d in reversed(contents):
+        if d.get("history_content_type") == "dataset_collection":
+            return {"src": "hdca", "id": d["id"]}
     return None
 
 
@@ -152,9 +162,11 @@ def advance(srr, species=None):
     fs = job_state(gx, steps["fasterq"]["job"])
     if fs != "ok":
         print(f"[fasterq] state={fs}"); return st
-    if "fastq_id" not in steps["fasterq"]:
+    if "fastq_ref" not in steps["fasterq"]:
         fq = first_fastq(gx, st["history_id"], steps["fasterq"]["job"])
-        steps["fasterq"]["fastq_id"] = fq; save(st); print(f"[fasterq] ok, fastq={fq}")
+        steps["fasterq"]["fastq_ref"] = fq; save(st); print(f"[fasterq] ok, fastq={fq}")
+    if not steps["fasterq"].get("fastq_ref"):
+        print("[fasterq] ok but no fastq output found"); return st
 
     # ---- step 2: RNA STAR ----
     if "star" not in steps:
@@ -162,7 +174,7 @@ def advance(srr, species=None):
         tool = gx.latest_tool("rgrnastar/rna_star")
         res = gx.run_tool(st["history_id"], tool, {
             "singlePaired|sPaired": "single",
-            "singlePaired|input1": {"src": "hda", "id": steps["fasterq"]["fastq_id"]},
+            "singlePaired|input1": steps["fasterq"]["fastq_ref"],
             "refGenomeSource|geneSource": "indexed",
             "refGenomeSource|GTFconditional|GTFselect": "without-gtf",
             "refGenomeSource|GTFconditional|genomeDir": gd,
