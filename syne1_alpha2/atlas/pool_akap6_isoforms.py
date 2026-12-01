@@ -71,10 +71,14 @@ def main():
                             "start MQDDSNFG = res 343. mAKAPα neuronal; mAKAPβ striated muscle/heart (nesprin-1α partner).",
         "tissues": tissues,
         "conclusion": "Zebrafish conserves the mammalian mAKAPα(neuronal)/β(muscle) split: brain α-dominant, "
-                      "skeletal muscle β-only, larval heart mixed (β cardiomyocyte-intrinsic; α consistent with "
-                      "neuronal contamination), adult ventricle akap6 off.",
-        "caveats": "Specific 5' junctions in a lowly-expressed gene, pooled across replicates; direction is "
-                   "robust, absolute fractions still modest-coverage.",
+                      "skeletal muscle β-only (the nesprin-1α partner isoform). In the heart the muscle-β "
+                      "program is NOT detected: pooled larval heart is low and α-biased with no β excess above "
+                      "the noise floor (most consistent with neuronal mAKAPα carryover in the dissected 48hpf "
+                      "prep, where elavl3 is high), and adult ventricle akap6 is off entirely.",
+        "caveats": "Specific 5' junctions in a lowly-expressed gene, pooled across replicates. β = e3->e4 - "
+                   "e2->e3 is noisy at low counts (per-sample values scatter around zero), so the direction is "
+                   "robust but absolute fractions are modest-coverage; larval heart in particular shows no β "
+                   "excess above that noise floor.",
     }
     (HERE.parent / "results" / "zebrafish_akap6_isoforms_junctions.json").write_text(json.dumps(out, indent=2) + "\n")
     print("\nwrote results/zebrafish_akap6_isoforms_junctions.json")

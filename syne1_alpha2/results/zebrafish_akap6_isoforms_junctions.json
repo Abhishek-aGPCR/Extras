@@ -1,37 +1,116 @@
 {
-  "method": "\u03b1 vs \u03b2 akap6 isoform usage from full-depth STAR SJ.out.tab (danRer11/GRCz11, chr17). \u03b1/full-length isoforms carry the e2\u2192e3 junction (donor 9018211 \u2192 acceptor 9040165, GT-AG); the \u03b2/internal-start isoform (ENSDART00000181846, MQDDSNFG, orthologous to mammalian mAKAP\u03b2 start) begins at the internal exon 9040165 and lacks e2\u2192e3. e3\u2192e4 (9040417-9041316) counts both. \u03b2 = e3\u2192e4 \u2212 e2\u2192e3.",
-  "ortholog_mapping": "human mAKAP\u03b2 start (Q13023 residue 245) aligns to zebrafish \u03b1 residue 268; internal start MQDDSNFG = residue 343 (\u03b2-equivalent). mAKAP\u03b1=neuronal, mAKAP\u03b2=striated muscle/heart (the nesprin-1\u03b1 partner).",
+  "method": "\u03b1 vs \u03b2 akap6 isoform usage from full-depth STAR SJ.out.tab (danRer11/GRCz11, chr17), pooled across replicates. \u03b1/full-length carries e2->e3 (9018212-9040164, GT-AG); \u03b2/internal-start (ENSDART00000181846, mAKAP\u03b2 ortholog) lacks it. \u03b2 = e3->e4 - e2->e3.",
+  "ortholog_mapping": "human mAKAP\u03b2 start (Q13023 res 245) aligns to zebrafish \u03b1 res 268; internal start MQDDSNFG = res 343. mAKAP\u03b1 neuronal; mAKAP\u03b2 striated muscle/heart (nesprin-1\u03b1 partner).",
   "tissues": {
     "brain": {
-      "sample": "DRR909780",
-      "alpha_e2e3": 5,
-      "total_e3e4": 6,
-      "alpha_frac": 0.83,
-      "beta_frac": 0.17
+      "n": 5,
+      "samples": [
+        {
+          "sample": "DRR909780",
+          "alpha_e2e3": 5,
+          "total_e3e4": 6
+        },
+        {
+          "sample": "DRR909781",
+          "alpha_e2e3": 9,
+          "total_e3e4": 8
+        },
+        {
+          "sample": "DRR909782",
+          "alpha_e2e3": 3,
+          "total_e3e4": 4
+        },
+        {
+          "sample": "DRR909783",
+          "alpha_e2e3": 9,
+          "total_e3e4": 12
+        },
+        {
+          "sample": "DRR909784",
+          "alpha_e2e3": 6,
+          "total_e3e4": 15
+        }
+      ],
+      "alpha": 32,
+      "beta": 13,
+      "total": 45,
+      "alpha_frac": 0.7111111111111111,
+      "beta_frac": 0.28888888888888886
     },
     "larval muscle": {
-      "sample": "SRR26050759",
-      "alpha_e2e3": 0,
-      "total_e3e4": 230,
+      "n": 1,
+      "samples": [
+        {
+          "sample": "SRR26050759",
+          "alpha_e2e3": 0,
+          "total_e3e4": 230
+        },
+        {
+          "sample": "SRR26050760",
+          "state": "pending"
+        },
+        {
+          "sample": "SRR26050761",
+          "state": "pending"
+        }
+      ],
+      "alpha": 0,
+      "beta": 230,
+      "total": 230,
       "alpha_frac": 0.0,
       "beta_frac": 1.0
     },
     "larval heart": {
-      "sample": "SRR5855250",
-      "alpha_e2e3": 10,
-      "total_e3e4": 20,
-      "alpha_frac": 0.5,
-      "beta_frac": 0.5
+      "n": 4,
+      "samples": [
+        {
+          "sample": "SRR5855250",
+          "alpha_e2e3": 10,
+          "total_e3e4": 20
+        },
+        {
+          "sample": "SRR5855251",
+          "alpha_e2e3": 5,
+          "total_e3e4": 0
+        },
+        {
+          "sample": "SRR5855252",
+          "alpha_e2e3": 7,
+          "total_e3e4": 4
+        },
+        {
+          "sample": "SRR5855253",
+          "alpha_e2e3": 10,
+          "total_e3e4": 8
+        }
+      ],
+      "alpha": 32,
+      "beta": 0,
+      "total": 32,
+      "alpha_frac": 1.0,
+      "beta_frac": 0.0
     },
     "adult ventricle": {
-      "sample": "SRR33394541",
-      "alpha_e2e3": 0,
-      "total_e3e4": 0,
+      "n": 2,
+      "samples": [
+        {
+          "sample": "SRR33394541",
+          "alpha_e2e3": 0,
+          "total_e3e4": 0
+        },
+        {
+          "sample": "SRR33394540",
+          "alpha_e2e3": 0,
+          "total_e3e4": 0
+        }
+      ],
+      "alpha": 0,
+      "beta": 0,
+      "total": 0,
       "alpha_frac": null,
-      "beta_frac": null,
-      "note": "akap6 off (RPKM 0.09)"
+      "beta_frac": null
     }
   },
-  "conclusion": "Zebrafish conserves the mammalian mAKAP\u03b1(neuronal)/\u03b2(muscle) split: brain is \u03b1-dominant, skeletal muscle is \u03b2-only, larval heart is mixed (\u03b2 = cardiomyocyte-intrinsic nesprin partner; \u03b1 likely includes the neuronal contamination flagged by elavl3 in this 48hpf prep).",
-  "caveats": "Counts are low for brain (n=6) and heart (n=20) because these are specific 5' junctions in a lowly-expressed gene; the direction is consistent and matches mammals, but pooling replicates / deeper libraries would tighten the fractions. Single library per tissue."
+  "conclusion": "Zebrafish conserves the mammalian mAKAP\u03b1(neuronal)/\u03b2(muscle) split: brain \u03b1-dominant, skeletal muscle \u03b2-only (the nesprin-1\u03b1 partner isoform). In the heart the muscle-\u03b2 program is NOT detected: pooled larval heart is low and \u03b1-biased with no \u03b2 excess above the noise floor (most consistent with neuronal mAKAP\u03b1 carryover in the dissected 48hpf prep, where elavl3 is high), and adult ventricle akap6 is off entirely.",
+  "caveats": "Specific 5' junctions in a lowly-expressed gene, pooled across replicates. \u03b2 = e3->e4 - e2->e3 is noisy at low counts (per-sample values scatter around zero), so the direction is robust but absolute fractions are modest-coverage; larval heart in particular shows no \u03b2 excess above that noise floor."
 }

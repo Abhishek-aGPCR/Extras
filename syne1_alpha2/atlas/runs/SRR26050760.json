@@ -6,7 +6,28 @@
   "steps": {
     "fasterq": {
       "job": "4838ba20a6d867652c09473f90d994b4",
-      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555e346f1f829da50687"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e0f5deed9c451b089"
+        }
+      }
+    },
+    "star": {
+      "job": "4838ba20a6d86765a99cfbdfd79de851",
+      "genomeDir": "danRer11",
+      "outputs": [
+        "40160950115d555e5238c17fa7e2ef2d",
+        "40160950115d555ec2d913272b8eb889",
+        "40160950115d555ef28d8029d8d38ee4"
+      ],
+      "sj_id": "40160950115d555ec2d913272b8eb889"
     }
   },
   "created": "2026-12-01T19:14:25Z"
