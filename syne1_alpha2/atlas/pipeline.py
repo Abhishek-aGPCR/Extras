@@ -24,9 +24,13 @@ from galaxy_client import GX  # noqa: E402
 
 RUNS = HERE / "runs"
 JUNCTIONS = json.loads((HERE / "junctions.json").read_text())
-# STAR built-in index: match the genomeDir option whose label contains one of these per species
-INDEX_HINT = {"zebrafish": ["danRer11", "GRCz11"], "human": ["hg38", "GRCh38"],
-              "mouse": ["mm39", "GRCm39", "mm10"], "rat": ["rn7", "rn6"]}
+# STAR built-in index: match the genomeDir option whose label contains one of these per species.
+# The built-in index assembly MUST equal the assembly the junction coords were derived on
+# (junctions.json), else SJ.out.tab coordinates won't line up. zebrafish/human/mouse match;
+# rat does NOT (Galaxy has only rn6/Rnor_6.0, our model is GRCr8) -> needs a history genome or
+# a coordinate remap before rat can run. Guarded in advance().
+INDEX_HINT = {"zebrafish": ["danRer11"], "human": ["hg38"], "mouse": ["mm39"], "rat": ["rn6"]}
+BUILTIN_ASSEMBLY = {"zebrafish": "GRCz11", "human": "GRCh38", "mouse": "GRCm39", "rat": "Rnor_6.0"}
 TERMINAL = ("ok", "error", "deleted", "discarded", "failed", "paused")
 
 
@@ -128,6 +132,14 @@ def advance(srr, species=None):
         print(f"[init] history={h['id']} (scratch)")
     species = st["species"]
     steps = st["steps"]
+
+    # guard: junction-coord assembly must equal the built-in STAR index assembly
+    model_asm = JUNCTIONS[species]["assembly"]
+    if model_asm != BUILTIN_ASSEMBLY.get(species):
+        raise SystemExit(
+            f"ASSEMBLY MISMATCH for {species}: junctions.json is {model_asm} but Galaxy's built-in "
+            f"index is {BUILTIN_ASSEMBLY.get(species)}. Provide a history genome (GRCr8 FASTA) or "
+            f"remap the junctions to the built-in assembly before running {species}.")
 
     # ---- step 1: fasterq-dump ----
     if "fasterq" not in steps:
