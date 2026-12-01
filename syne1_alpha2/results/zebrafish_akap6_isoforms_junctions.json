@@ -1,0 +1,37 @@
+{
+  "method": "\u03b1 vs \u03b2 akap6 isoform usage from full-depth STAR SJ.out.tab (danRer11/GRCz11, chr17). \u03b1/full-length isoforms carry the e2\u2192e3 junction (donor 9018211 \u2192 acceptor 9040165, GT-AG); the \u03b2/internal-start isoform (ENSDART00000181846, MQDDSNFG, orthologous to mammalian mAKAP\u03b2 start) begins at the internal exon 9040165 and lacks e2\u2192e3. e3\u2192e4 (9040417-9041316) counts both. \u03b2 = e3\u2192e4 \u2212 e2\u2192e3.",
+  "ortholog_mapping": "human mAKAP\u03b2 start (Q13023 residue 245) aligns to zebrafish \u03b1 residue 268; internal start MQDDSNFG = residue 343 (\u03b2-equivalent). mAKAP\u03b1=neuronal, mAKAP\u03b2=striated muscle/heart (the nesprin-1\u03b1 partner).",
+  "tissues": {
+    "brain": {
+      "sample": "DRR909780",
+      "alpha_e2e3": 5,
+      "total_e3e4": 6,
+      "alpha_frac": 0.83,
+      "beta_frac": 0.17
+    },
+    "larval muscle": {
+      "sample": "SRR26050759",
+      "alpha_e2e3": 0,
+      "total_e3e4": 230,
+      "alpha_frac": 0.0,
+      "beta_frac": 1.0
+    },
+    "larval heart": {
+      "sample": "SRR5855250",
+      "alpha_e2e3": 10,
+      "total_e3e4": 20,
+      "alpha_frac": 0.5,
+      "beta_frac": 0.5
+    },
+    "adult ventricle": {
+      "sample": "SRR33394541",
+      "alpha_e2e3": 0,
+      "total_e3e4": 0,
+      "alpha_frac": null,
+      "beta_frac": null,
+      "note": "akap6 off (RPKM 0.09)"
+    }
+  },
+  "conclusion": "Zebrafish conserves the mammalian mAKAP\u03b1(neuronal)/\u03b2(muscle) split: brain is \u03b1-dominant, skeletal muscle is \u03b2-only, larval heart is mixed (\u03b2 = cardiomyocyte-intrinsic nesprin partner; \u03b1 likely includes the neuronal contamination flagged by elavl3 in this 48hpf prep).",
+  "caveats": "Counts are low for brain (n=6) and heart (n=20) because these are specific 5' junctions in a lowly-expressed gene; the direction is consistent and matches mammals, but pooling replicates / deeper libraries would tighten the fractions. Single library per tissue."
+}
