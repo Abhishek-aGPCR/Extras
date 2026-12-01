@@ -1,0 +1,78 @@
+{
+  "zebrafish": {
+    "model": "zebrafish_syne1a",
+    "assembly": "GRCz11",
+    "chrom": "20",
+    "strand": "+",
+    "star_strand": 1,
+    "alpha2_tx": "syne1a-alpha2-pred-plusDV23-GRCz11",
+    "giant_tx": "XM_021468628.1",
+    "giant_shared_exon_idx": 129,
+    "alpha2_intron": [
+      26341309,
+      26342756
+    ],
+    "giant_intron": [
+      26339512,
+      26342756
+    ],
+    "shared_acceptor_last_intron_base": 26342756
+  },
+  "human": {
+    "model": "human_SYNE1",
+    "assembly": "GRCh38",
+    "chrom": "6",
+    "strand": "-",
+    "star_strand": 2,
+    "alpha2_tx": "NM_001347702.2",
+    "giant_tx": "XM_017010608.2",
+    "giant_shared_exon_idx": 17,
+    "alpha2_intron": [
+      152164326,
+      152168112
+    ],
+    "giant_intron": [
+      152164326,
+      152176393
+    ],
+    "shared_acceptor_last_intron_base": 152164326
+  },
+  "mouse": {
+    "model": "mouse_Syne1",
+    "assembly": "GRCm39",
+    "chrom": "10",
+    "strand": "-",
+    "star_strand": 2,
+    "alpha2_tx": "NM_022027.3",
+    "giant_tx": "XM_036155912.1",
+    "giant_shared_exon_idx": 16,
+    "alpha2_intron": [
+      5011552,
+      5018806
+    ],
+    "giant_intron": [
+      5011552,
+      5022036
+    ],
+    "shared_acceptor_last_intron_base": 5011552
+  },
+  "rat": {
+    "model": "rat_Syne1",
+    "assembly": "GRCr8",
+    "chrom": "1",
+    "strand": "-",
+    "star_strand": 2,
+    "alpha2_tx": "XM_006227852.6",
+    "giant_tx": "XM_039101492.3",
+    "giant_shared_exon_idx": 16,
+    "alpha2_intron": [
+      43957029,
+      43963047
+    ],
+    "giant_intron": [
+      43957029,
+      43967946
+    ],
+    "shared_acceptor_last_intron_base": 43957029
+  }
+}
