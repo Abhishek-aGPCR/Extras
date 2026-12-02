@@ -29,7 +29,7 @@ JUNCTIONS = json.loads((HERE / "junctions.json").read_text())
 # (junctions.json), else SJ.out.tab coordinates won't line up. zebrafish/human/mouse match;
 # rat does NOT (Galaxy has only rn6/Rnor_6.0, our model is GRCr8) -> needs a history genome or
 # a coordinate remap before rat can run. Guarded in advance().
-INDEX_HINT = {"zebrafish": ["danRer11"], "human": ["hg38"], "mouse": ["mm39"], "rat": ["rn6"]}
+INDEX_HINT = {"zebrafish": ["danRer11"], "human": ["hg38canon", "hg38"], "mouse": ["mm39"], "rat": ["rn6"]}
 BUILTIN_ASSEMBLY = {"zebrafish": "GRCz11", "human": "GRCh38", "mouse": "GRCm39", "rat": "Rnor_6.0"}
 TERMINAL = ("ok", "error", "deleted", "discarded", "failed", "paused")
 
@@ -56,10 +56,24 @@ def resolve_genomedir(gx, species):
                     if isinstance(c, dict) and c.get("inputs"):
                         find(c["inputs"])
     find(det["inputs"])
-    for label, value, *_ in opts:
-        if any(h.lower() in (label + value).lower() for h in INDEX_HINT[species]):
-            return value
+    for h in INDEX_HINT[species]:                       # prefer hints in order (hg38canon before hg38full)
+        for label, value, *_ in opts:
+            if h.lower() in (label + value).lower():
+                return value
     raise LookupError(f"no built-in STAR index for {species}; options sample={[o[0] for o in opts[:3]]}")
+
+
+def known_sj_text(species):
+    """α2 + giant introns as a STAR --sjdbFileChrStartEnd file (Chr Start End Strand).
+    The α2 donor is non-canonical GC-AG in every species, so STAR under-calls it in deep
+    libraries; inserting both junctions as *known* forces detection regardless of motif.
+    Built-in indexes (danRer11/hg38/mm39) are UCSC, hence the 'chr' prefix."""
+    j = JUNCTIONS[species]
+    chrom = "chr" + str(j["chrom"]).lstrip("chr")
+    strand = "-" if str(j.get("strand", "+")).startswith("-") else "+"
+    a2, gi = j["alpha2_intron"], j["giant_intron"]
+    return (f"{chrom}\t{a2[0]}\t{a2[1]}\t{strand}\n"
+            f"{chrom}\t{gi[0]}\t{gi[1]}\t{strand}\n")
 
 
 def job_state(gx, job_id):
@@ -160,7 +174,7 @@ def extract_junctions(sj_text, species):
             "alpha2_share_unique": share, "junction_reads_total": tot}
 
 
-def advance(srr, species=None, layout=None):
+def advance(srr, species=None, layout=None, known=True):
     gx = GX()
     st = load(srr)
     if st is None:
@@ -168,10 +182,11 @@ def advance(srr, species=None, layout=None):
         h = gx.new_history(f"atlas_{species}_{srr}")
         gx.set_history_objectstore(h["id"], gx.scratch_object_store_id())
         st = {"srr": srr, "species": species, "layout": layout or "single",
+              "known": bool(known),
               "history_id": h["id"], "steps": {},
               "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
         save(st)
-        print(f"[init] history={h['id']} (scratch)")
+        print(f"[init] history={h['id']} (scratch) known_junctions={bool(known)}")
     species = st["species"]
     steps = st["steps"]
 
@@ -200,6 +215,12 @@ def advance(srr, species=None, layout=None):
     if not steps["fasterq"].get("fastq_ref"):
         print("[fasterq] ok but no fastq output found"); return st
 
+    # ---- step 1b: upload known α2/giant junctions (non-canonical GC-AG needs forcing) ----
+    if st.get("known") and "known_sj" not in steps:
+        up = gx.gi.tools.paste_content(known_sj_text(species), st["history_id"], file_type="tabular")
+        steps["known_sj"] = {"id": up["outputs"][0]["id"]}
+        save(st); print(f"[known_sj] uploaded {up['outputs'][0]['id']}")
+
     # ---- step 2: RNA STAR ----
     if "star" not in steps:
         gd = resolve_genomedir(gx, species)
@@ -209,17 +230,21 @@ def advance(srr, species=None, layout=None):
                      "singlePaired|input1": ref["input1"], "singlePaired|input2": ref["input2"]}
                     if ref.get("mode") == "paired" else
                     {"singlePaired|sPaired": "single", "singlePaired|input1": ref["input1"]})
+        twopass = ({"twopass|twopassMode": "None --sjdbFileChrStartEnd",
+                    "twopass|sj_precalculated": {"src": "hda", "id": steps["known_sj"]["id"]}}
+                   if st.get("known") else
+                   {"twopass|twopassMode": "Basic"})
         res = gx.run_tool(st["history_id"], tool, {
             **reads_in,
             "refGenomeSource|geneSource": "indexed",
             "refGenomeSource|GTFconditional|GTFselect": "without-gtf",
             "refGenomeSource|GTFconditional|genomeDir": gd,
-            "twopass|twopassMode": "Basic",
+            **twopass,
         })
-        steps["star"] = {"job": res["jobs"][0]["id"], "genomeDir": gd,
+        steps["star"] = {"job": res["jobs"][0]["id"], "genomeDir": gd, "known": bool(st.get("known")),
                          "outputs": [d["id"] for d in res.get("outputs", [])],
                          "sj_id": star_sj_output(gx, res)}
-        save(st); print(f"[star] launched job={steps['star']['job']} genomeDir={gd} sj={steps['star']['sj_id']}"); return st
+        save(st); print(f"[star] launched job={steps['star']['job']} genomeDir={gd} known={bool(st.get('known'))} sj={steps['star']['sj_id']}"); return st
     ss = job_state(gx, steps["star"]["job"])
     if ss != "ok":
         print(f"[star] state={ss}"); return st
@@ -245,8 +270,11 @@ def main():
     ap.add_argument("--srr", required=True)
     ap.add_argument("--species", default=None)
     ap.add_argument("--layout", choices=["single", "paired"], default=None)
+    ap.add_argument("--no-known", dest="known", action="store_false",
+                    help="do NOT force α2/giant via --sjdbFileChrStartEnd (legacy Basic 2-pass)")
+    ap.set_defaults(known=True)
     args = ap.parse_args()
-    advance(args.srr, args.species, args.layout)
+    advance(args.srr, args.species, args.layout, known=args.known)
 
 
 if __name__ == "__main__":

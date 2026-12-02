@@ -1,0 +1,115 @@
+{
+  "study": "PRJNA1537832",
+  "title": "hiPSC-CM maturation time course (Control, Day20-50, triplicate)",
+  "species": "human",
+  "samples": [
+    {
+      "srr": "SRR40963934",
+      "biosample": "SAMN63711232",
+      "day": "d20",
+      "rep": 1,
+      "layout": "paired",
+      "spots": 24762586,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963933",
+      "biosample": "SAMN63711231",
+      "day": "d20",
+      "rep": 2,
+      "layout": "paired",
+      "spots": 24495366,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963932",
+      "biosample": "SAMN63711230",
+      "day": "d20",
+      "rep": 3,
+      "layout": "paired",
+      "spots": 24019629,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963931",
+      "biosample": "SAMN63711229",
+      "day": "d30",
+      "rep": 1,
+      "layout": "paired",
+      "spots": 24331409,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963930",
+      "biosample": "SAMN63711228",
+      "day": "d30",
+      "rep": 2,
+      "layout": "paired",
+      "spots": 26355587,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963929",
+      "biosample": "SAMN63711227",
+      "day": "d30",
+      "rep": 3,
+      "layout": "paired",
+      "spots": 32661703,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963928",
+      "biosample": "SAMN63711226",
+      "day": "d40",
+      "rep": 1,
+      "layout": "paired",
+      "spots": 27960836,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963927",
+      "biosample": "SAMN63711225",
+      "day": "d40",
+      "rep": 2,
+      "layout": "paired",
+      "spots": 28477876,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963926",
+      "biosample": "SAMN63711224",
+      "day": "d40",
+      "rep": 3,
+      "layout": "paired",
+      "spots": 25513980,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963925",
+      "biosample": "SAMN63711223",
+      "day": "d50",
+      "rep": 1,
+      "layout": "paired",
+      "spots": 22884747,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963924",
+      "biosample": "SAMN63711222",
+      "day": "d50",
+      "rep": 2,
+      "layout": "paired",
+      "spots": 26102231,
+      "avgLen": "300"
+    },
+    {
+      "srr": "SRR40963923",
+      "biosample": "SAMN63711221",
+      "day": "d50",
+      "rep": 3,
+      "layout": "paired",
+      "spots": 29086355,
+      "avgLen": "300"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+BioProject	n_pass	n_total	layouts	avgLen_range	include	reason	title
+PRJNA886404	29	29	PAIRED	201-202	YES	ok	Advanced physiological maturation of iPSC-derived human cardiomyocytes using an algorithm-
+PRJNA1026529	26	26	PAIRED	300-300	YES	ok	Independent compartmentalization of functional, metabolic, and transcriptional maturation 
+PRJNA1479005	20	20	PAIRED	300-300	YES	ok	RBFOX2 autoregulation promotes cardiomyocyte transcriptome maturation and differentiation
+PRJNA1011335	16	16	PAIRED	300-300	YES	ok	Modeling Radiation-induced Cardiovascular Dysfunction with Human iPSC-Derived Engineered H
+PRJNA1365176	13	13	PAIRED	300-300	YES	ok	Dosage-sensitive self-splicing by RBFOX2 promotes cardiomyocyte differentiation through tr
+PRJNA893618	13	13	PAIRED	302-302	YES	ok	Increased length-dependent activation of human engineered heart tissue after chronic α1A-a
+PRJNA1537832	12	12	PAIRED	300-300	YES	ok	Live-cell monitoring and transcriptomic profiling identify distinct temporal patterns of c
+PRJNA980189	12	12	PAIRED	200-200	YES	ok	Titin truncating variant associated with atrial fibrillation leads to cell type-specific e
+PRJNA1093459	12	12	PAIRED	300-300	YES	ok	ELMSAN1 Regulates Differentiation and Maturation of Cardiomyocytes Derived from Human Indu
+PRJNA1481535	11	11	PAIRED	300-300	YES	ok	Multi-omic analysis reveals maturation programs in human pluripotent stem cell-derived car
+PRJNA1227485	9	9	PAIRED	202-202	YES	ok	Advanced iPSC-CMs maturation by integrating maturation medium, nanopatterning, and electri
+PRJNA1056285	9	9	PAIRED	202-202	YES	ok	Gene Expression Analysis of Hypertrophic and Dilated Cardiomyopathy Associated TPM1 mutati
+PRJNA950177	9	9	PAIRED	152-152	YES	ok	Histone demethylase KDM5 regulates cardiomyocyte maturation by promoting fatty acid oxidat
+PRJNA1119548	8	8	PAIRED	302-302	YES	ok	Graphene-polymer nanofibers enable optically induced electrical maturation in stem cell-de
+PRJNA840926	6	6	PAIRED	300-300	YES	ok	AMPK activator-treated human cardiac spheres have enhanced maturation and enable pathologi
+PRJNA846342	6	6	PAIRED	300-300	YES	ok	NRF2 activator-treated human cardiac spheres have enhanced maturation and enable disease m
+PRJNA1175386	3	3	SINGLE	100-100	YES	ok	Glycaemic variability underlies myocyte dysfunction and myocardial injury risk in diabetes
+PRJNA831794	2	2	PAIRED	202-202	no	only 2 qualifying runs (<3)	Physiological Calcium Combined with Electrical Pacing accelerates Maturation of Human Engi
+PRJNA1439167	0	11	SINGLE	82-82	no	only 0 qualifying runs (<3)	Engineering epicardium-integrated human iPSC-derived heart tissue for modelling Hutchinson
+PRJNA1468540	0	15	PAIRED	116-116	no	only 0 qualifying runs (<3)	Engineered heart tissues facilitate functional characterization of noncoding variants impl
+PRJNA1168058	0	12	SINGLE	69-71	no	only 0 qualifying runs (<3)	Glycogen Synthase Kinase-3 Inhibition and Insulin Synergistically Enhance Proliferation an
+PRJNA1311074	0	10	SINGLE	72-72	no	only 0 qualifying runs (<3)	High rate triggers increased atrial release of BMP10, a biomarker for atrial fibrillation 
+PRJNA1375789	0	6	SINGLE	75-75	no	only 0 qualifying runs (<3)	Simtuzumab Attenuates Loxl2-Mediated Extracellular Matrix Remodeling and Preserves Cardiac
+PRJNA819019	0	12	PAIRED	100-100	no	only 0 qualifying runs (<3)	RNA sequencing of control and dystrophin-mutant engineered heart tissues from human induce
+PRJNA971626	0	12	PAIRED	84-84	no	only 0 qualifying runs (<3)	A safety screening platform for individualized cardiotoxicity assessment
+PRJEB52787	0	6	SINGLE	149-149	no	only 0 qualifying runs (<3)	Competitive regulation of HOPX transcription governs cardiomyocyte maturation
