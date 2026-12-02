@@ -1,0 +1,27 @@
+[
+ {
+  "part": "5",
+  "engine": "colabfold-localcolabfold",
+  "host": "kaggle-gpu",
+  "owner": "silviaver",
+  "slug": "akap6-nesprin-colabfold",
+  "url": "https://www.kaggle.com/code/silviaver/akap6-nesprin-colabfold",
+  "version": 1,
+  "chains": [
+   {
+    "header": "nesprin1a2_human_1_450",
+    "len": 450,
+    "chain": "A"
+   },
+   {
+    "header": "akap6_human_585_1187",
+    "len": 603,
+    "chain": "B"
+   }
+  ],
+  "enable_gpu": true,
+  "enable_internet": true,
+  "pushed_at": "2026-12-02T09:06:12Z",
+  "note": "Pivot off usegalaxy.eu (AF reference data broken). localcolabfold self-contained conda."
+ }
+]
