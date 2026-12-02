@@ -1,0 +1,94 @@
+{
+  "study": "PRJNA863293",
+  "geo": "GSE209997",
+  "title": "hiPSC-CM 2D monolayer vs 3D organotypic microtissue (hOCMT), D30 & D50, matched",
+  "species": "human",
+  "layout": "single",
+  "citation": "Generation and Maturation of Human iPSC-derived 3D Organotypic Cardiac Microtissues in Long-Term Culture (GSE209997).",
+  "samples": [
+    {
+      "srr": "SRR20697539",
+      "title": "D30-U_rep1",
+      "arm": "2D",
+      "day": "d30",
+      "spots": 14126506
+    },
+    {
+      "srr": "SRR20697538",
+      "title": "D30-U_rep2",
+      "arm": "2D",
+      "day": "d30",
+      "spots": 11941665
+    },
+    {
+      "srr": "SRR20697537",
+      "title": "D30-U_rep3",
+      "arm": "2D",
+      "day": "d30",
+      "spots": 14989030
+    },
+    {
+      "srr": "SRR20697536",
+      "title": "D50-U_rep1",
+      "arm": "2D",
+      "day": "d50",
+      "spots": 9384374
+    },
+    {
+      "srr": "SRR20697535",
+      "title": "D50-U_rep2",
+      "arm": "2D",
+      "day": "d50",
+      "spots": 12093525
+    },
+    {
+      "srr": "SRR20697534",
+      "title": "D50-U_rep3",
+      "arm": "2D",
+      "day": "d50",
+      "spots": 17857186
+    },
+    {
+      "srr": "SRR20697542",
+      "title": "D30_3D_rep1",
+      "arm": "3D",
+      "day": "d30",
+      "spots": 14425092
+    },
+    {
+      "srr": "SRR20697541",
+      "title": "D30_3D_rep2",
+      "arm": "3D",
+      "day": "d30",
+      "spots": 10798040
+    },
+    {
+      "srr": "SRR20697540",
+      "title": "D30_3D_rep3",
+      "arm": "3D",
+      "day": "d30",
+      "spots": 16612518
+    },
+    {
+      "srr": "SRR20697545",
+      "title": "D50_3D_rep1",
+      "arm": "3D",
+      "day": "d50",
+      "spots": 12252311
+    },
+    {
+      "srr": "SRR20697544",
+      "title": "D50_3D_rep2",
+      "arm": "3D",
+      "day": "d50",
+      "spots": 9105765
+    },
+    {
+      "srr": "SRR20697543",
+      "title": "D50_3D_rep3",
+      "arm": "3D",
+      "day": "d50",
+      "spots": 12638297
+    }
+  ]
+}
