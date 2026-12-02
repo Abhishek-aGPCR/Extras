@@ -1,0 +1,62 @@
+{
+  "WT dimer": {
+    "iptm": 0.26,
+    "ptm": 0.34,
+    "rank": 0.42,
+    "nes_akap_iptm": 0.34,
+    "nes_akap_minPAE": 6.95,
+    "dimer_iptm": 0.11,
+    "iptm_all": [
+      0.26,
+      0.26,
+      0.26,
+      0.26,
+      0.25
+    ]
+  },
+  "\u0394(1-29) dimer": {
+    "iptm": 0.27,
+    "ptm": 0.34,
+    "rank": 0.4,
+    "nes_akap_iptm": 0.35,
+    "nes_akap_minPAE": 6.4,
+    "dimer_iptm": 0.11,
+    "iptm_all": [
+      0.27,
+      0.27,
+      0.26,
+      0.27,
+      0.25
+    ]
+  },
+  "CxCD\u2192Ala dimer": {
+    "iptm": 0.26,
+    "ptm": 0.34,
+    "rank": 0.41,
+    "nes_akap_iptm": 0.34,
+    "nes_akap_minPAE": 6.88,
+    "dimer_iptm": 0.11,
+    "iptm_all": [
+      0.26,
+      0.26,
+      0.26,
+      0.26,
+      0.26
+    ]
+  },
+  "WT monomer (ctrl)": {
+    "iptm": 0.47,
+    "ptm": 0.46,
+    "rank": 0.6,
+    "nes_akap_iptm": 0.47,
+    "nes_akap_minPAE": 2.68,
+    "dimer_iptm": null,
+    "iptm_all": [
+      0.47,
+      0.46,
+      0.46,
+      0.45,
+      0.44
+    ]
+  }
+}
