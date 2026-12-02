@@ -331,6 +331,7 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
       <button role="tab" id="t-evidence" aria-controls="tab-evidence" aria-selected="false" data-tab="evidence">Zebrafish α2 evidence</button>
       <button role="tab" id="t-crossspecies" aria-controls="tab-crossspecies" aria-selected="false" data-tab="crossspecies">Cross-species &amp; development</button>
       <button role="tab" id="t-akap6" aria-controls="tab-akap6" aria-selected="false" data-tab="akap6">AKAP6 rewiring</button>
+      <button role="tab" id="t-hipsc" aria-controls="tab-hipsc" aria-selected="false" data-tab="hipsc">hiPSC-CM maturation</button>
       <button role="tab" id="t-primers" aria-controls="tab-primers" aria-selected="false" data-tab="primers">Primers</button>
     </nav>
 
@@ -481,6 +482,11 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
     <!-- AKAP6 rewiring -->
     <section class="tabpanel" id="tab-akap6" role="tabpanel" aria-labelledby="t-akap6" hidden>
       <div id="akap6box"></div>
+    </section>
+
+    <!-- hiPSC-CM maturation -->
+    <section class="tabpanel" id="tab-hipsc" role="tabpanel" aria-labelledby="t-hipsc" hidden>
+      <div id="hipscbox"></div>
     </section>
 
     <!-- Primers -->
@@ -667,6 +673,7 @@ function setTab(name, push = true) {
   if (name === 'keyfindings' && !kfDone) renderKeyFindings();
   if (name === 'crossspecies' && !csDone) renderCrossSpeciesTab();
   if (name === 'akap6' && !akDone) renderAkap6();
+  if (name === 'hipsc' && !hipscDone) renderHipsc();
   if (name === 'primers' && !prDone) renderPrimersTab();
 }
 $$('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -1666,7 +1673,7 @@ function litBlock(V) {
 /* =====================================================================
    findings tabs: key findings · cross-species · akap6 · primers
    ===================================================================== */
-let kfDone = false, csDone = false, akDone = false, prDone = false;
+let kfDone = false, csDone = false, akDone = false, prDone = false, hipscDone = false;
 function csGroup(panel, name) {
   const P = (DATA.rnaseq_cross || {})[panel];
   if (!P || !P.groups || !P.groups.length) return null;
@@ -1765,6 +1772,73 @@ function renderAkap6() {
   <p><b>And in the heart the two partners are anti-phased in time.</b> akap6 is present in the <b>larval</b> heart (48 hpf, ${n1(akLH)}) yet switched off in the <b>adult</b> ventricle (${n1(akVen)}) — the mirror image of nesprin-1α2, which is absent at 48 hpf and strong in the adult ventricle. So within the cardiac lineage the two partners are <b>never co-expressed at the same stage</b>; the one place both coincide is <b>larval skeletal muscle</b> (akap6 ${n1(akLM)} alongside α2 ≈ 95 %), a transient developmental window. <span class="muted">Caveat: the 48 hpf dissected-heart library carries some neuronal signal (elavl3), and AKAP6/mAKAPα is itself neuronally expressed, so the larval-heart value is an upper bound pending a purer cardiomyocyte prep; the cardiac markers myl7/mybpc3 confirm the sample is heart-enriched.</span></p></div>
   <div class="tablewrap"><table><thead><tr><th>Gene</th>${tissues.map(t => `<th class="r">${esc(t)}</th>`).join('')}<th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>${isoHTML}`;
+}
+
+function hipscCondLabel(key) {
+  const p = key.split('|'); const plat = p[0], media = p[1], stim = p[2];
+  const pl = plat === 'biowire-tissue' ? 'Biowire' : (plat.charAt(0).toUpperCase() + plat.slice(1));
+  const s = stim === 'stim' ? ' · paced' : (stim === 'unstim' ? ' · unpaced' : '');
+  return pl + ' · ' + media + s;
+}
+function renderHipsc() {
+  hipscDone = true;
+  const H = DATA.hipsc;
+  if (!H || (!H.timecourse && !H.conditions)) { $('#hipscbox').innerHTML = '<div class="prose"><h2 class="section-title">hiPSC-CM maturation</h2><p class="muted">hiPSC-CM data not available in this build.</p></div>'; return; }
+  const TEAL = '#4e79a7', RED = '#e15759';
+  const pct = v => v == null ? '–' : (v * 100).toFixed(1) + '%';
+  // horizontal bar scaled so the largest share in a panel fills the track
+  const barCell = (share, axisMax, color) => `<td style="min-width:150px;width:46%"><div style="height:15px;border-radius:3px;background:rgba(127,127,127,.12);overflow:hidden"><div style="width:${axisMax ? Math.max(1.5, share / axisMax * 100).toFixed(1) : 0}%;height:100%;background:${color}"></div></div></td>`;
+
+  // ---- maturation time course ----
+  let tcHTML = '';
+  const TC = H.timecourse;
+  if (TC && TC.groups) {
+    const days = Object.keys(TC.groups).filter(d => (TC.groups[d].n || 0) > 0)
+      .sort((a, b) => parseInt(a.replace(/\D/g, '')) - parseInt(b.replace(/\D/g, '')));
+    const axisMax = Math.max(...days.map(d => TC.groups[d].alpha2_share || 0));
+    const first = TC.groups[days[0]], last = TC.groups[days[days.length - 1]];
+    const fold = (first.alpha2_share && last.alpha2_share) ? (last.alpha2_share / first.alpha2_share) : null;
+    const rows = days.map(d => { const g = TC.groups[d];
+      return `<tr><td class="mono">${esc(d.toUpperCase())}</td>${barCell(g.alpha2_share, axisMax, TEAL)}<td class="r mono" style="font-weight:600">${pct(g.alpha2_share)}</td><td class="r small muted">${g.alpha2}/${g.giant} α2/giant · n=${g.n}</td><td class="r small">${g.akap6_beta_share != null ? pct(g.akap6_beta_share) : '–'}</td></tr>`; }).join('');
+    tcHTML = `<div class="prose" style="margin-top:4px"><h2 class="section-title">Maturation time course — the α2 switch turns on with age</h2>
+      <p>Directed-differentiation hiPSC-cardiomyocytes sampled across a <b>Day 20 → Day 50</b> maturation window (study <span class="mono">${esc(TC.study || '')}</span>, 3 replicates/day, STAR with the GC-AG α2 junction forced). The nesprin-1α2 <b>share of SYNE1 N-terminal transcripts</b> (α2 ÷ [α2 + giant]) rises monotonically, ${fold ? `<b>${fold.toFixed(1)}×</b> from d20 to d50` : 'steadily'} — the human in-vitro counterpart of the zebrafish developmental α2 switch. (α2-share is a <b>same-acceptor ratio</b> — α2 and the giant isoform share the splice acceptor — so it is depth-unbiased and the cleanest readout here.)</p></div>
+      <div class="tablewrap"><table><thead><tr><th>Day</th><th>α2-share</th><th class="r">α2-share</th><th class="r">reads</th><th class="r">akap6 β-share*</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  // ---- condition screen ----
+  let cdHTML = '';
+  const CD = H.conditions;
+  if (CD && CD.groups) {
+    const gs = Object.entries(CD.groups).filter(([, d]) => (d.n || 0) > 0)
+      .sort((a, b) => (b[1].alpha2_share || 0) - (a[1].alpha2_share || 0));
+    const pend = Object.entries(CD.groups).filter(([, d]) => !d.n || d.n === 0);
+    const pendN = pend.reduce((s, [, d]) => s + (d.pending || 0), 0);
+    const axisMax = Math.max(...gs.map(([, d]) => d.alpha2_share || 0));
+    const rows = gs.map(([k, d]) => {
+      const akTot = d.akap6_total && d.n ? Math.round(d.akap6_total / d.n) : null;
+      const bsh = d.akap6_beta_share != null ? pct(d.akap6_beta_share) : '–';
+      return `<tr><td>${esc(hipscCondLabel(k))}</td>${barCell(d.alpha2_share, axisMax, TEAL)}<td class="r mono" style="font-weight:600">${pct(d.alpha2_share)}</td><td class="r small muted">${d.alpha2}/${d.giant} · n=${d.n}</td><td class="r small">${akTot != null ? akTot + '/smpl · β ' + bsh : '–'}</td></tr>`; }).join('');
+    const pendList = pend.map(([k]) => hipscCondLabel(k)).filter((v, i, a) => a.indexOf(v) === i);
+    cdHTML = `<div class="prose" style="margin-top:22px"><h2 class="section-title">Condition screen — which protocol pushes α2 highest</h2>
+      <p>A second study (<span class="mono">${esc(CD.study || '')}</span>, Biowire platform) compares culture formats and media. Ranking every condition by α2-share asks: <b>which protocol most drives the nesprin-1α2 isoform switch</b> — the nuclear-envelope anchor of the NE-MTOC? (<span style="color:${TEAL}">■</span> α2-share, bars scaled to the top condition.)</p></div>
+      <div class="tablewrap"><table><thead><tr><th>Condition</th><th>α2-share</th><th class="r">α2-share</th><th class="r">reads</th><th class="r">akap6 total · β*</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${pendN ? `<p class="small muted">+ ${pendN} runs still processing: ${esc(pendList.join(', '))}. The <b>Biowire RPMI+B27</b> arm is the predicted NE-MTOC sweet spot (3D-tissue maturation → mAKAPβ, under the RPMI+B27 signalling that maximises α2) — this table refreshes when it lands.</p>` : ''}`;
+  }
+
+  // ---- synthesis ----
+  const synth = `<div class="prose" style="margin-top:22px"><h2 class="section-title">What this says about pushing the NE-MTOC</h2>
+    <p>The NE-MTOC needs <b>two</b> parts: nesprin-1α2 (the nuclear-envelope anchor) and <b>mAKAPβ</b> (the scaffold that docks the MTOC machinery onto it). In these hiPSC-CM data the two parts peak under <b>different</b> conditions:</p>
+    <ul>
+      <li><b>nesprin-1α2</b> rises with differentiation age (time course) and is <b>highest in monolayer RPMI+B27</b> (~52%), the standard long-term maintenance medium.</li>
+      <li><b>akap6/mAKAP</b> total expression is <b>3–7× higher in 3D Biowire tissue</b> than monolayer, and the muscle <b>β isoform is detectable only in the 3D tissue</b> — mAKAPβ is induced by structural/mechanical maturation, not by monolayer medium alone.</li>
+    </ul>
+    <p>So no single screened condition maximises both. The actionable prediction: to drive NE-MTOC formation, combine <b>3D engineered-tissue maturation</b> (for mAKAPβ) with <b>RPMI+B27 signalling</b> (for α2) — i.e. the Biowire RPMI+B27 arm now finishing. More broadly, <b>α2-share is a cheap RNA-seq maturation marker</b> that tracks the NE-anchor half of the program, and can be read from any hiPSC-CM dataset without new antibodies.</p>
+    <p class="small muted">*akap6 β-share = total(exon7–8) − α-marker(exon3–4) junction reads; the two junctions differ in mappability, so when akap6 is low (monolayer) the subtraction floors to 0 — read as "low akap6 / no detectable β", not literally 0%. α2-share (same-acceptor ratio) and akap6 <i>total</i> expression are the robust metrics; β-share is directional. Values are splice-junction read counts, not absolute transcript quantification.</p></div>`;
+
+  const intro = `<div class="prose"><h2 class="section-title" style="margin-top:2px">hiPSC-CM maturation — does the α2 / mAKAPβ NE-MTOC program switch on?</h2>
+    <p>Human iPSC-derived cardiomyocytes start immature (centrosomal MTOC) and acquire a <b>nuclear-envelope MTOC</b> as they mature — the step that needs nesprin-1α2 and mAKAPβ. We test this directly in two public RNA-seq studies: a <b>maturation time course</b> and a <b>condition screen</b>, reading α2-share and akap6 α/β from forced splice junctions (same method as the zebrafish and cross-species tabs).</p></div>`;
+
+  $('#hipscbox').innerHTML = intro + tcHTML + cdHTML + synth;
 }
 
 function primerTableHTML(pairs, revLabel) {

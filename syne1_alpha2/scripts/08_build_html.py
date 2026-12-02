@@ -134,6 +134,12 @@ def main() -> None:
     akap6 = load_json(akap6_path) if akap6_path.exists() else None
     akap6_iso_path = RESULTS / "zebrafish_akap6_isoforms_junctions.json"
     akap6_isoforms = load_json(akap6_iso_path) if akap6_iso_path.exists() else None
+    hipsc_tc_path = RESULTS / "human_hipsc_timecourse_alpha2.json"
+    hipsc_cond_path = RESULTS / "human_hipsc_conditions_alpha2.json"
+    hipsc = dict(timecourse=load_json(hipsc_tc_path) if hipsc_tc_path.exists() else None,
+                 conditions=load_json(hipsc_cond_path) if hipsc_cond_path.exists() else None)
+    if not (hipsc["timecourse"] or hipsc["conditions"]):
+        hipsc = None
     mam_a2_path = RESULTS / "mammalian_alpha2_primers.json"
     mam_giant_path = RESULTS / "mammalian_giant_primers.json"
     mammalian_primers = dict(alpha2=load_json(mam_a2_path) if mam_a2_path.exists() else None,
@@ -354,7 +360,7 @@ def main() -> None:
         views=views, result=result, analysis=analysis, alignments=alns, primers=primers,
         methods=METHODS + ([RNASEQ_METHOD] if rnaseq else []), sources_text=sources_text, references=REFERENCES,
         giant_msa_views=GIANT_MSA_VIEWS, domains_source=domains["source"], variant_check=vcheck, rnaseq=rnaseq, rnaseq_cross=rnaseq_cross,
-        akap6=akap6, akap6_isoforms=akap6_isoforms, mammalian_primers=mammalian_primers)
+        akap6=akap6, akap6_isoforms=akap6_isoforms, hipsc=hipsc, mammalian_primers=mammalian_primers)
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     (DATA / "viewer_data.json").write_text(raw)
     js = raw.replace("</", "<\\/")
