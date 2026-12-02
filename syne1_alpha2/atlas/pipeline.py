@@ -24,6 +24,7 @@ from galaxy_client import GX  # noqa: E402
 
 RUNS = HERE / "runs"
 JUNCTIONS = json.loads((HERE / "junctions.json").read_text())
+AKAP6 = json.loads((HERE / "akap6_junctions.json").read_text())
 # STAR built-in index: match the genomeDir option whose label contains one of these per species.
 # The built-in index assembly MUST equal the assembly the junction coords were derived on
 # (junctions.json), else SJ.out.tab coordinates won't line up. zebrafish/human/mouse match;
@@ -174,6 +175,30 @@ def extract_junctions(sj_text, species):
             "alpha2_share_unique": share, "junction_reads_total": tot}
 
 
+def extract_akap6(sj_text, species):
+    """akap6 mAKAPα vs mAKAPβ from SJ.out.tab: α_marker is an α-only (upstream-of-β-start)
+    junction, total is a shared downstream junction, β = total − α_marker (same subtraction as
+    the zebrafish analysis). Coords in atlas/akap6_junctions.json. Returns None where undefined."""
+    j = AKAP6.get(species)
+    if not j:
+        return None
+    chrom = str(j["chrom"]).lstrip("chr")
+    am = tuple(j["alpha_marker"]); tot_i = tuple(j["total"])
+    amq = tuple(j["alpha_marker_qc"]) if j.get("alpha_marker_qc") else None
+    counts = {}
+    for line in sj_text.splitlines():
+        c = line.split("\t")
+        if len(c) < 9 or c[0].lstrip("chr") != chrom:
+            continue
+        counts[(int(c[1]), int(c[2]))] = int(c[6])  # unique-mapping reads
+    alpha = counts.get(am, 0); total = counts.get(tot_i, 0)
+    beta = max(total - alpha, 0)
+    return {"alpha_marker": alpha, "alpha_marker_qc": (counts.get(amq, 0) if amq else None),
+            "total": total, "beta": beta,
+            "alpha_share": (alpha / total if total else None),
+            "beta_share": (beta / total if total else None)}
+
+
 def advance(srr, species=None, layout=None, known=True):
     gx = GX()
     st = load(srr)
@@ -257,6 +282,9 @@ def advance(srr, species=None, layout=None, known=True):
     sj_text = raw.decode("utf-8", "replace") if isinstance(raw, (bytes, bytearray)) else str(raw)
     res = extract_junctions(sj_text, species)
     st["result"] = res
+    ak = extract_akap6(sj_text, species)      # mAKAPα/β usage from the same alignment (canonical junctions)
+    if ak is not None:
+        st["akap6"] = ak
     st["completed"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     save(st)
     print(f"[done] {srr} α2={res['alpha2_unique']} (motif {res['alpha2_motif']}) "
