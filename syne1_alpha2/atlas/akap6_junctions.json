@@ -1,0 +1,27 @@
+{
+  "_doc": "akap6 mAKAPalpha (neuronal, full-length) vs mAKAPbeta (muscle/heart, internal start) splice discriminators, per species. alpha_marker = a junction upstream of the beta start (alpha-only); total = a shared downstream junction (both isoforms). beta = total - alpha_marker (same subtraction as the zebrafish analysis). STAR SJ.out.tab intron coords (1-based first/last intron base), UCSC-named contigs. All junctions GT-AG canonical (STAR detects without forcing).",
+  "human": {
+    "gene": "AKAP6",
+    "tx_alpha": "ENST00000280979",
+    "assembly": "GRCh38",
+    "chrom": "14",
+    "strand": "+",
+    "beta_start_codon_in_alpha": 245,
+    "beta_start_genomic": 32545386,
+    "alpha_marker": [32535806, 32545229],
+    "alpha_marker_qc": [32433818, 32535553],
+    "total": [32547000, 32577119],
+    "note": "alpha_marker = exon3->exon4 (ends just 5' of the beta start, which is 157 bp into exon4); alpha_marker_qc = exon2->exon3 (further upstream, also alpha-only); total = exon4->exon5 (shared). beta start = human Q13023 residue 245."
+  },
+  "zebrafish": {
+    "gene": "akap6",
+    "tx_alpha": "ENSDART00000180856",
+    "tx_beta": "ENSDART00000181846",
+    "assembly": "GRCz11",
+    "chrom": "17",
+    "strand": "+",
+    "alpha_marker": [9018212, 9040164],
+    "total": [9040417, 9041316],
+    "note": "alpha_marker = e2->e3 (alpha-only); total = e3->e4 (shared). From the zebrafish akap6 isoform analysis (pool_akap6_isoforms.py); beta internal start MQDDSNFG."
+  }
+}
