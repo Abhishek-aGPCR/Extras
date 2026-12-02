@@ -1,0 +1,137 @@
+{
+  "study": "PRJNA478596",
+  "geo": "GSE116464",
+  "species": "human",
+  "layout": "paired",
+  "title": "hiPSC 2D cardiomyocytes vs 3D cardiac microtissues (Giacomelli/Mummery 2020)",
+  "citation": "Giacomelli E, et al. Human-iPSC-Derived Cardiac Stromal Cells Enhance Maturation in 3D Cardiac Microtissues. Cell Stem Cell 2020 (GSE116464).",
+  "note": "3D microtissues are multicellular (all contain EC; some + fibroblasts). 2D CM is pure cardiomyocytes; 2D EC/CF monocultures are dilution references (non-CM \u03b12-share baseline). No pure-CM 3D arm exists in this study.",
+  "samples": [
+    {
+      "srr": "SRR7457032",
+      "title": "Primary_CF",
+      "arm": "2D_CF",
+      "mix": "primary_CF"
+    },
+    {
+      "srr": "SRR7457033",
+      "title": "Primary_SF",
+      "arm": "2D_CF",
+      "mix": "primary_SF"
+    },
+    {
+      "srr": "SRR7457031",
+      "title": "hiPSC_CF",
+      "arm": "2D_CF",
+      "mix": "hiPSC_CF"
+    },
+    {
+      "srr": "SRR7457025",
+      "title": "CM_1",
+      "arm": "2D_CM",
+      "mix": "CM"
+    },
+    {
+      "srr": "SRR7457026",
+      "title": "CM_2",
+      "arm": "2D_CM",
+      "mix": "CM"
+    },
+    {
+      "srr": "SRR7457027",
+      "title": "CM_3",
+      "arm": "2D_CM",
+      "mix": "CM"
+    },
+    {
+      "srr": "SRR7457028",
+      "title": "EC_1",
+      "arm": "2D_EC",
+      "mix": "EC"
+    },
+    {
+      "srr": "SRR7457029",
+      "title": "EC_2",
+      "arm": "2D_EC",
+      "mix": "EC"
+    },
+    {
+      "srr": "SRR7457030",
+      "title": "EC_3",
+      "arm": "2D_EC",
+      "mix": "EC"
+    },
+    {
+      "srr": "SRR7457016",
+      "title": "MT.CMECF_1",
+      "arm": "3D_MT",
+      "mix": "CM+EC+F"
+    },
+    {
+      "srr": "SRR7457017",
+      "title": "MT.CMECF_3",
+      "arm": "3D_MT",
+      "mix": "CM+EC+F"
+    },
+    {
+      "srr": "SRR7457018",
+      "title": "MT.CMECF_4",
+      "arm": "3D_MT",
+      "mix": "CM+EC+F"
+    },
+    {
+      "srr": "SRR7457013",
+      "title": "MT.CMEC_1",
+      "arm": "3D_MT",
+      "mix": "CM+EC"
+    },
+    {
+      "srr": "SRR7457014",
+      "title": "MT.CMEC_2",
+      "arm": "3D_MT",
+      "mix": "CM+EC"
+    },
+    {
+      "srr": "SRR7457015",
+      "title": "MT.CMEC_3",
+      "arm": "3D_MT",
+      "mix": "CM+EC"
+    },
+    {
+      "srr": "SRR7457019",
+      "title": "MT.CMEC_ACF_1",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aCF"
+    },
+    {
+      "srr": "SRR7457020",
+      "title": "MT.CMEC_ACF_2",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aCF"
+    },
+    {
+      "srr": "SRR7457021",
+      "title": "MT.CMEC_ACF_3",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aCF"
+    },
+    {
+      "srr": "SRR7457022",
+      "title": "MT.CMEC_ASF_1",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aSF"
+    },
+    {
+      "srr": "SRR7457023",
+      "title": "MT.CMEC_ASF_2",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aSF"
+    },
+    {
+      "srr": "SRR7457024",
+      "title": "MT.CMEC_ASF_3",
+      "arm": "3D_MT",
+      "mix": "CM+EC+aSF"
+    }
+  ]
+}
