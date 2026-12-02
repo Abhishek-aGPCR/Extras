@@ -1,0 +1,157 @@
+{
+  "study": "PRJNA1537832",
+  "title": "hiPSC-CM maturation time course (Control, Day20-50, triplicate)",
+  "grouped_by": "day",
+  "ranked_by": "alpha2_share",
+  "groups": {
+    "d20": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 2,
+      "giant": 57,
+      "alpha2_share": 0.03389830508474576,
+      "akap6_alpha": 187,
+      "akap6_beta": 70,
+      "akap6_total": 257,
+      "akap6_beta_share": 0.2723735408560311,
+      "samples": [
+        {
+          "srr": "SRR40963934",
+          "alpha2": 1,
+          "giant": 29,
+          "alpha2_share": 0.03333333333333333,
+          "akap6_alpha": 49,
+          "akap6_total": 42
+        },
+        {
+          "srr": "SRR40963933",
+          "alpha2": 0,
+          "giant": 15,
+          "alpha2_share": 0.0,
+          "akap6_alpha": 99,
+          "akap6_total": 142
+        },
+        {
+          "srr": "SRR40963932",
+          "alpha2": 1,
+          "giant": 13,
+          "alpha2_share": 0.07142857142857142,
+          "akap6_alpha": 39,
+          "akap6_total": 73
+        }
+      ]
+    },
+    "d30": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 10,
+      "giant": 169,
+      "alpha2_share": 0.055865921787709494,
+      "akap6_alpha": 332,
+      "akap6_beta": 109,
+      "akap6_total": 441,
+      "akap6_beta_share": 0.2471655328798186,
+      "samples": [
+        {
+          "srr": "SRR40963931",
+          "alpha2": 0,
+          "giant": 69,
+          "alpha2_share": 0.0,
+          "akap6_alpha": 73,
+          "akap6_total": 103
+        },
+        {
+          "srr": "SRR40963930",
+          "alpha2": 7,
+          "giant": 45,
+          "alpha2_share": 0.1346153846153846,
+          "akap6_alpha": 177,
+          "akap6_total": 227
+        },
+        {
+          "srr": "SRR40963929",
+          "alpha2": 3,
+          "giant": 55,
+          "alpha2_share": 0.05172413793103448,
+          "akap6_alpha": 82,
+          "akap6_total": 111
+        }
+      ]
+    },
+    "d40": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 27,
+      "giant": 219,
+      "alpha2_share": 0.10975609756097561,
+      "akap6_alpha": 550,
+      "akap6_beta": 124,
+      "akap6_total": 674,
+      "akap6_beta_share": 0.18397626112759644,
+      "samples": [
+        {
+          "srr": "SRR40963928",
+          "alpha2": 5,
+          "giant": 44,
+          "alpha2_share": 0.10204081632653061,
+          "akap6_alpha": 156,
+          "akap6_total": 167
+        },
+        {
+          "srr": "SRR40963927",
+          "alpha2": 12,
+          "giant": 103,
+          "alpha2_share": 0.10434782608695652,
+          "akap6_alpha": 206,
+          "akap6_total": 280
+        },
+        {
+          "srr": "SRR40963926",
+          "alpha2": 10,
+          "giant": 72,
+          "alpha2_share": 0.12195121951219512,
+          "akap6_alpha": 188,
+          "akap6_total": 227
+        }
+      ]
+    },
+    "d50": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 22,
+      "giant": 142,
+      "alpha2_share": 0.13414634146341464,
+      "akap6_alpha": 354,
+      "akap6_beta": 112,
+      "akap6_total": 466,
+      "akap6_beta_share": 0.24034334763948498,
+      "samples": [
+        {
+          "srr": "SRR40963925",
+          "alpha2": 4,
+          "giant": 32,
+          "alpha2_share": 0.1111111111111111,
+          "akap6_alpha": 91,
+          "akap6_total": 129
+        },
+        {
+          "srr": "SRR40963924",
+          "alpha2": 9,
+          "giant": 54,
+          "alpha2_share": 0.14285714285714285,
+          "akap6_alpha": 133,
+          "akap6_total": 159
+        },
+        {
+          "srr": "SRR40963923",
+          "alpha2": 9,
+          "giant": 56,
+          "alpha2_share": 0.13846153846153847,
+          "akap6_alpha": 130,
+          "akap6_total": 178
+        }
+      ]
+    }
+  },
+  "interpretation": "\u03b12-share (and akap6-\u03b2 share) as a molecular proxy for NE-MTOC maturation; the top-ranked condition is the candidate NE-MTOC maturation driver."
+}

@@ -10,8 +10,9 @@
     "beta_start_genomic": 32545386,
     "alpha_marker": [32535806, 32545229],
     "alpha_marker_qc": [32433818, 32535553],
-    "total": [32547000, 32577119],
-    "note": "alpha_marker = exon3->exon4 (ends just 5' of the beta start, which is 157 bp into exon4); alpha_marker_qc = exon2->exon3 (further upstream, also alpha-only); total = exon4->exon5 (shared). beta start = human Q13023 residue 245."
+    "total": [32600793, 32678310],
+    "total_rejected_exon4_5": [32547000, 32577119],
+    "note": "alpha_marker = exon3->exon4 (alpha-only, upstream of the beta start which is 157 bp into exon4). total = exon7->exon8 (shared by alpha+beta, well-covered ~130 reads). The original exon4->exon5 junction (total_rejected_exon4_5) is anomalously under-captured (~0.5x other shared junctions), giving alpha_marker > total and negative beta, so it was replaced. beta = total - alpha_marker; cross-junction mappability differences mean absolute beta-share is approximate — the maturation TREND (same junctions across samples) is the robust readout. beta start = human Q13023 residue 245."
   },
   "zebrafish": {
     "gene": "akap6",
