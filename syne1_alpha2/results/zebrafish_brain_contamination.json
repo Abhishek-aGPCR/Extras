@@ -1,0 +1,93 @@
+{
+ "libraries": {
+  "brain:DRR909780": {
+   "run": "DRR909780",
+   "reads": 4909145,
+   "counts": {
+    "elavl3": 1020,
+    "mylpfa": 28,
+    "smyhc1": 36,
+    "myl7": 0,
+    "rpl13a": 1477
+   },
+   "per_rpl13a": {
+    "elavl3": 0.691,
+    "mylpfa": 0.019,
+    "smyhc1": 0.024,
+    "myl7": 0.0,
+    "rpl13a": 1.0
+   },
+   "akap6_alpha": 0,
+   "akap6_beta": 7
+  },
+  "brain:DRR909781": {
+   "run": "DRR909781",
+   "reads": 3328527,
+   "counts": {
+    "elavl3": 699,
+    "mylpfa": 38,
+    "smyhc1": 7,
+    "myl7": 5,
+    "rpl13a": 951
+   },
+   "per_rpl13a": {
+    "elavl3": 0.735,
+    "mylpfa": 0.04,
+    "smyhc1": 0.007,
+    "myl7": 0.005,
+    "rpl13a": 1.0
+   },
+   "akap6_alpha": 0,
+   "akap6_beta": 7
+  },
+  "brain:DRR909782": {
+   "run": "DRR909782",
+   "reads": 2867471,
+   "counts": {
+    "elavl3": 499,
+    "mylpfa": 3,
+    "smyhc1": 1,
+    "myl7": 0,
+    "rpl13a": 711
+   },
+   "per_rpl13a": {
+    "elavl3": 0.702,
+    "mylpfa": 0.004,
+    "smyhc1": 0.001,
+    "myl7": 0.0,
+    "rpl13a": 1.0
+   },
+   "akap6_alpha": 0,
+   "akap6_beta": 1
+  },
+  "brain:DRR909783": {
+   "run": "DRR909783",
+   "reads": 4773847,
+   "counts": {
+    "elavl3": 1375,
+    "mylpfa": 1,
+    "smyhc1": 4,
+    "myl7": 0,
+    "rpl13a": 1178
+   },
+   "per_rpl13a": {
+    "elavl3": 1.167,
+    "mylpfa": 0.001,
+    "smyhc1": 0.003,
+    "myl7": 0.0,
+    "rpl13a": 1.0
+   },
+   "akap6_alpha": 0,
+   "akap6_beta": 3
+  }
+ },
+ "markers": [
+  "elavl3",
+  "mylpfa",
+  "smyhc1",
+  "myl7",
+  "rpl13a"
+ ],
+ "question": "Is brain akap6-\u03b2 muscle/cardiac contamination (concentrated in DRR909784)?",
+ "note": "Counts are gene-specific 25-mer hits in a capped ENA stream; per_rpl13a normalises depth. Elevated mylpfa/smyhc1/myl7 in DRR909784 vs other brain replicates => contamination."
+}

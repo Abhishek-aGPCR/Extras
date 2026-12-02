@@ -35,5 +35,16 @@
       "sj_id": "40160950115d555eba2caa3e4615f2c9"
     }
   },
-  "created": "2026-12-02T09:11:32Z"
+  "created": "2026-12-02T09:11:32Z",
+  "result": {
+    "alpha2_unique": 3,
+    "alpha2_multi": 0,
+    "alpha2_motif": 4,
+    "giant_unique": 55,
+    "giant_multi": 0,
+    "giant_motif": 2,
+    "alpha2_share_unique": 0.05172413793103448,
+    "junction_reads_total": 58
+  },
+  "completed": "2026-12-02T10:12:08Z"
 }
