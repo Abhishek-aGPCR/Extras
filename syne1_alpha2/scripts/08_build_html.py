@@ -138,7 +138,28 @@ def main() -> None:
     hipsc_cond_path = RESULTS / "human_hipsc_conditions_alpha2.json"
     hipsc = dict(timecourse=load_json(hipsc_tc_path) if hipsc_tc_path.exists() else None,
                  conditions=load_json(hipsc_cond_path) if hipsc_cond_path.exists() else None)
-    if not (hipsc["timecourse"] or hipsc["conditions"]):
+    # second 2D-vs-3D replication (GSE116464) — normalise the arms schema for the viewer
+    hipsc_d3_path = RESULTS / "hipsc_2d3d_gse116464_alpha2.json"
+    if hipsc_d3_path.exists():
+        _raw = load_json(hipsc_d3_path)
+        _order = [("2D_CM", "2D monolayer — pure CM", False),
+                  ("3D_MT", "3D microtissue — CM + EC ± CF", False),
+                  ("2D_EC", "2D endothelial — baseline", True),
+                  ("2D_CF", "2D fibroblast — baseline", True)]
+        _arms = []
+        for _k, _label, _base in _order:
+            _a = (_raw.get("arms") or {}).get(_k)
+            if not _a:
+                continue
+            _arms.append(dict(key=_k, label=_label, baseline=_base,
+                              alpha2_share=_a.get("alpha2_share_pooled"),
+                              alpha2=_a.get("alpha2_unique"), giant=_a.get("giant_unique"),
+                              n=_a.get("n"), akap6_per_sample=_a.get("akap6_total_per_sample")))
+        if _arms:
+            hipsc["twod3d"] = dict(study=_raw.get("dataset", "GSE116464"),
+                                   bioproject=_raw.get("bioproject"),
+                                   arms=_arms, stat=_raw.get("stat_direction"))
+    if not (hipsc["timecourse"] or hipsc["conditions"] or hipsc.get("twod3d")):
         hipsc = None
     mam_a2_path = RESULTS / "mammalian_alpha2_primers.json"
     mam_giant_path = RESULTS / "mammalian_giant_primers.json"
