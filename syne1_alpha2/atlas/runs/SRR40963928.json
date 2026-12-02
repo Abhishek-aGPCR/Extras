@@ -7,7 +7,32 @@
   "steps": {
     "fasterq": {
       "job": "4838ba20a6d86765ecdcdba8f489607c",
-      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555ee43141fdf978f266"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e618294d226de221d"
+        }
+      }
+    },
+    "known_sj": {
+      "id": "40160950115d555ef83bec9261b01833"
+    },
+    "star": {
+      "job": "4838ba20a6d867659b54bdd0a76c9863",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555e5eaf4ab59c53d94a",
+        "40160950115d555ef6b1167c53e625be",
+        "40160950115d555e0a58506674404a5e"
+      ],
+      "sj_id": "40160950115d555ef6b1167c53e625be"
     }
   },
   "created": "2026-12-02T09:11:40Z"
