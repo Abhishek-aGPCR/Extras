@@ -1,0 +1,300 @@
+{
+  "study": "PRJNA886404",
+  "title": "hiPSC-CM maturation conditions (Biowire: monolayer vs engineered tissue, media, +/- electrical stim)",
+  "grouped_by": "condition",
+  "ranked_by": "alpha2_share",
+  "groups": {
+    "monolayer|C16|na": {
+      "n": 0,
+      "pending": 3,
+      "alpha2": 0,
+      "giant": 0,
+      "alpha2_share": null,
+      "akap6_alpha": 0,
+      "akap6_beta": 0,
+      "akap6_total": 0,
+      "akap6_beta_share": null,
+      "samples": [
+        {
+          "srr": "SRR21780901",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780900",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780899",
+          "status": "pending"
+        }
+      ]
+    },
+    "monolayer|iCell|na": {
+      "n": 0,
+      "pending": 3,
+      "alpha2": 0,
+      "giant": 0,
+      "alpha2_share": null,
+      "akap6_alpha": 0,
+      "akap6_beta": 0,
+      "akap6_total": 0,
+      "akap6_beta_share": null,
+      "samples": [
+        {
+          "srr": "SRR21780898",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780897",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780896",
+          "status": "pending"
+        }
+      ]
+    },
+    "monolayer|RPMI+B27|na": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 71,
+      "giant": 66,
+      "alpha2_share": 0.5182481751824818,
+      "akap6_alpha": 264,
+      "akap6_beta": 0,
+      "akap6_total": 182,
+      "akap6_beta_share": 0.0,
+      "samples": [
+        {
+          "srr": "SRR21780895",
+          "alpha2": 21,
+          "giant": 34,
+          "alpha2_share": 0.38181818181818183,
+          "akap6_alpha": 127,
+          "akap6_total": 87
+        },
+        {
+          "srr": "SRR21780894",
+          "alpha2": 19,
+          "giant": 9,
+          "alpha2_share": 0.6785714285714286,
+          "akap6_alpha": 71,
+          "akap6_total": 57
+        },
+        {
+          "srr": "SRR21780893",
+          "alpha2": 31,
+          "giant": 23,
+          "alpha2_share": 0.5740740740740741,
+          "akap6_alpha": 66,
+          "akap6_total": 38
+        }
+      ]
+    },
+    "monolayer|STEMCELL|na": {
+      "n": 0,
+      "pending": 3,
+      "alpha2": 0,
+      "giant": 0,
+      "alpha2_share": null,
+      "akap6_alpha": 0,
+      "akap6_beta": 0,
+      "akap6_total": 0,
+      "akap6_beta_share": null,
+      "samples": [
+        {
+          "srr": "SRR21780892",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780891",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780890",
+          "status": "pending"
+        }
+      ]
+    },
+    "monolayer|pretreat|na": {
+      "n": 3,
+      "pending": 0,
+      "alpha2": 5,
+      "giant": 54,
+      "alpha2_share": 0.0847457627118644,
+      "akap6_alpha": 263,
+      "akap6_beta": 0,
+      "akap6_total": 216,
+      "akap6_beta_share": 0.0,
+      "samples": [
+        {
+          "srr": "SRR21780889",
+          "alpha2": 0,
+          "giant": 18,
+          "alpha2_share": 0.0,
+          "akap6_alpha": 82,
+          "akap6_total": 80
+        },
+        {
+          "srr": "SRR21780888",
+          "alpha2": 4,
+          "giant": 18,
+          "alpha2_share": 0.18181818181818182,
+          "akap6_alpha": 70,
+          "akap6_total": 59
+        },
+        {
+          "srr": "SRR21780887",
+          "alpha2": 1,
+          "giant": 18,
+          "alpha2_share": 0.05263157894736842,
+          "akap6_alpha": 111,
+          "akap6_total": 77
+        }
+      ]
+    },
+    "biowire-tissue|C16|stim": {
+      "n": 4,
+      "pending": 0,
+      "alpha2": 35,
+      "giant": 224,
+      "alpha2_share": 0.13513513513513514,
+      "akap6_alpha": 340,
+      "akap6_beta": 693,
+      "akap6_total": 1033,
+      "akap6_beta_share": 0.6708615682478218,
+      "samples": [
+        {
+          "srr": "SRR21780886",
+          "alpha2": 1,
+          "giant": 69,
+          "alpha2_share": 0.014285714285714285,
+          "akap6_alpha": 37,
+          "akap6_total": 230
+        },
+        {
+          "srr": "SRR21780885",
+          "alpha2": 0,
+          "giant": 26,
+          "alpha2_share": 0.0,
+          "akap6_alpha": 59,
+          "akap6_total": 160
+        },
+        {
+          "srr": "SRR21780884",
+          "alpha2": 18,
+          "giant": 41,
+          "alpha2_share": 0.3050847457627119,
+          "akap6_alpha": 80,
+          "akap6_total": 230
+        },
+        {
+          "srr": "SRR21780883",
+          "alpha2": 16,
+          "giant": 88,
+          "alpha2_share": 0.15384615384615385,
+          "akap6_alpha": 164,
+          "akap6_total": 413
+        }
+      ]
+    },
+    "biowire-tissue|C16|unstim": {
+      "n": 4,
+      "pending": 0,
+      "alpha2": 48,
+      "giant": 292,
+      "alpha2_share": 0.1411764705882353,
+      "akap6_alpha": 711,
+      "akap6_beta": 818,
+      "akap6_total": 1529,
+      "akap6_beta_share": 0.5349901896664486,
+      "samples": [
+        {
+          "srr": "SRR21780882",
+          "alpha2": 11,
+          "giant": 84,
+          "alpha2_share": 0.11578947368421053,
+          "akap6_alpha": 137,
+          "akap6_total": 293
+        },
+        {
+          "srr": "SRR21780881",
+          "alpha2": 5,
+          "giant": 48,
+          "alpha2_share": 0.09433962264150944,
+          "akap6_alpha": 75,
+          "akap6_total": 196
+        },
+        {
+          "srr": "SRR21780880",
+          "alpha2": 20,
+          "giant": 100,
+          "alpha2_share": 0.16666666666666666,
+          "akap6_alpha": 333,
+          "akap6_total": 619
+        },
+        {
+          "srr": "SRR21780879",
+          "alpha2": 12,
+          "giant": 60,
+          "alpha2_share": 0.16666666666666666,
+          "akap6_alpha": 166,
+          "akap6_total": 421
+        }
+      ]
+    },
+    "biowire-tissue|RPMI+B27|stim": {
+      "n": 0,
+      "pending": 3,
+      "alpha2": 0,
+      "giant": 0,
+      "alpha2_share": null,
+      "akap6_alpha": 0,
+      "akap6_beta": 0,
+      "akap6_total": 0,
+      "akap6_beta_share": null,
+      "samples": [
+        {
+          "srr": "SRR21780878",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780877",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780876",
+          "status": "pending"
+        }
+      ]
+    },
+    "biowire-tissue|RPMI+B27|unstim": {
+      "n": 0,
+      "pending": 3,
+      "alpha2": 0,
+      "giant": 0,
+      "alpha2_share": null,
+      "akap6_alpha": 0,
+      "akap6_beta": 0,
+      "akap6_total": 0,
+      "akap6_beta_share": null,
+      "samples": [
+        {
+          "srr": "SRR21780875",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780874",
+          "status": "pending"
+        },
+        {
+          "srr": "SRR21780873",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  "interpretation": "The two NE-MTOC components peak in DIFFERENT conditions: the nesprin-1\u03b12 isoform switch is maximal in monolayer RPMI+B27 signalling, whereas the mAKAP\u03b2 scaffold is induced by 3D engineered-tissue maturation (biowire). Neither wave-1 condition maximises both. The predicted NE-MTOC sweet spot \u2014 3D tissue maturation (\u2192mAKAP\u03b2) under RPMI+B27 (\u2192\u03b12) \u2014 is the biowire RPMI+B27 arm, which is in wave 2 (pending).",
+  "finding": "Wave 1 (14/29 runs, Biowire study PRJNA886404). Ranked by nesprin-1\u03b12 share: monolayer RPMI+B27 is by far the highest (51.8% pooled; individual replicates 38%/57%/68%), ~4x the biowire-tissue C16 arms (13-14%) and monolayer pretreat (8.5%). akap6/mAKAP tells the opposite story: total akap6 expression is 3-7x higher in biowire 3D tissue (shared-junction reads ~200-600/sample vs ~40-90 monolayer), and the muscle \u03b2 isoform is detectable ONLY in biowire (\u03b2-share 53-67%); monolayer akap6 is low and \u03b1-dominant (\u03b2 floored to 0).",
+  "akap6_caveat": "akap6 \u03b2 = total(exon7-8) \u2212 \u03b1_marker(exon3-4); the two junctions differ in mappability, so when akap6 is lowly expressed (monolayer) \u03b1_marker can exceed total and \u03b2 floors to 0 \u2014 read this as 'low akap6 / no detectable \u03b2 excess', not literally 0% \u03b2. The robust readouts are (a) \u03b12-share (same-acceptor ratio, unbiased) and (b) akap6 total expression; the \u03b2-share is directional only."
+}
