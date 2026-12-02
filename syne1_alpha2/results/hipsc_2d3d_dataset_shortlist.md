@@ -11,7 +11,7 @@ search (scripts in scratchpad; eutils only — the GEO web host is blocked by th
 | GEO | BioProject | n | layout | depth (median) | design | 2D-vs-3D? | status |
 |-----|-----------|---|--------|----------------|--------|-----------|--------|
 | **GSE209997** | PRJNA863293 | 12 | single | ~12M | hOCMT: **2D monolayer vs 3D organotypic microtissue, D30 & D50, triplicate** | ✅ matched, age-matched | **RAN → UNDERPOWERED (null)** |
-| **GSE116464** | PRJNA478596 | 33 | paired | ~27M | Giacomelli/Mummery (Cell Stem Cell 2020): 2D CM monolayer (CM_1-3) vs 3D microtissues (CM±EC±CF) | ✅ matched (3D is multicellular) | recommended next |
+| **GSE116464** | PRJNA478596 | 21 run | paired | ~27M | Giacomelli/Mummery (Cell Stem Cell 2020): 2D CM monolayer (CM_1-3) vs 3D microtissues (CM±EC±CF) | ✅ matched (3D is multicellular) | **RAN → 3D > 2D (direction REVERSED vs Callaghan)** |
 | GSE229975 | PRJNA956913 | 36 | paired | ~33M | Perlecan: 2D maturation time course D0→D30 ± HSPG2-KO | ❌ (2D time course) | bonus — extends the time-course axis |
 | GSE114976 | PRJNA473427 | 19 | single | ~21M | Radisic Biowire: ventricular/atrial ECT ± electrical stim | ❌ 3D-only (no internal 2D) | extra 3D points |
 | GSE261628 | PRJNA1088134 | 26 | paired | ~20M | Biowire microtissues ± macrophages/fibroblasts | ❌ 3D-only | extra 3D points |
@@ -42,3 +42,37 @@ the α2-share denominator (giant) is ~0, so α2-share is unmeasurable. The match
 Next option = **GSE116464** (PE, 27M, n=33): well-powered, but its 3D microtissues
 are multicellular (CM+EC+CF) so α2-share needs the pure-CM arms (CM_1-3 vs CM-only
 microtissues) to avoid non-CM giant-nesprin dilution.
+
+## GSE116464 outcome (ran 2026-12-02): well-powered — DIRECTION REVERSED vs Callaghan
+All 21 samples settled (0 errors). Pooled same-acceptor α2-share by arm
+(`results/hipsc_2d3d_gse116464_alpha2.json`):
+
+| arm | n | α2 / giant (pooled) | **α2-share** | akap6/sample |
+|-----|---|---------------------|----------|-----------|
+| 2D_CM (pure CM monolayer) | 3 | 11 / 89  | **0.110** | 62 |
+| 3D_MT (CM+EC±CF microtissue) | 12 | 208 / 640 | **0.245** | 88 |
+| 2D_EC (endothelial mono) | 3 | 0 / 90 | 0.000 | 1.7 |
+| 2D_CF (fibroblast mono) | 3 | 0 / 101 | 0.000 | 2.7 |
+
+**3D > 2D here**, the opposite of Callaghan (2D monolayer 41.5% ≫ 3D Biowire 12.8%).
+Per-sample: 3D_MT median 0.273 vs 2D_CM median 0.069; Mann-Whitney exact two-sided
+p≈0.048 (n=3 vs 12; one-sided 3D>2D p≈0.024). The pooled read-ratio (0.110 vs 0.245)
+is the more stable estimate given n=3 in the 2D arm.
+
+**Reconciliation — α2-share tracks maturation, not 2D/3D geometry:**
+1. The 3D microtissues are multicellular; EC and CF carry giant nesprin (giant 90–101)
+   but **zero α2** (both mono arms = 0.000), so blending them *dilutes* 3D α2-share
+   downward. 3D still beats pure-CM 2D → the CMs inside the 3D tissue are markedly more
+   α2-mature. This is Giacomelli/Mummery's own thesis (3D stromal co-culture enhances
+   CM maturation).
+2. The GSE116464 2D_CM (0.110) is far below the Callaghan 2D monolayer (0.415) → "2D
+   monolayer" is not a fixed state; these CMs are simply less mature.
+3. **akap6 is CM-specific here** (EC/CF ≈ 0: 1.7 and 2.7 per sample) and *undiluted* by
+   non-CM cells, so its higher value in 3D (88 vs 62/sample) directly reflects more/
+   more-mature CMs. Both NE-MTOC components (α2 **and** akap6) rise together in the
+   more-mature 3D arm — consistent with NE-MTOC assembly increasing with maturation.
+
+Net: the two studies disagree on geometry but agree on the axis — **maturation drives
+α2-share**, which is the 3-factor model (format / medium / **age**) with age/maturation
+shown to dominate format. Both 2D-vs-3D datasets are now consistent with a single
+maturation-driven picture.
