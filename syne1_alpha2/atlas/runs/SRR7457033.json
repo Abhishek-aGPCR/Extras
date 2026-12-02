@@ -4,6 +4,11 @@
   "layout": "paired",
   "known": true,
   "history_id": "11ac94870d0bb33a83a5088d74faa7b0",
-  "steps": {},
+  "steps": {
+    "fasterq": {
+      "job": "4838ba20a6d86765a5de736afb048aec",
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+    }
+  },
   "created": "2026-12-02T17:57:07Z"
 }
