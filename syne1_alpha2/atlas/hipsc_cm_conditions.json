@@ -1,0 +1,268 @@
+{
+ "study": "PRJNA886404",
+ "title": "hiPSC-CM maturation conditions (Biowire: monolayer vs engineered tissue, media, +/- electrical stim)",
+ "species": "human",
+ "samples": [
+  {
+   "srr": "SRR21780901",
+   "biosample": "SAMN31131385",
+   "condition": "C16-treated monolayer, d20 + 6 weeks, rep1",
+   "spots": 29957507,
+   "platform": "monolayer",
+   "media": "C16",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780900",
+   "biosample": "SAMN31131384",
+   "condition": "C16-treated monolayer, d20 + 6 weeks, rep2",
+   "spots": 23219098,
+   "platform": "monolayer",
+   "media": "C16",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780899",
+   "biosample": "SAMN31131383",
+   "condition": "C16-treated monolayer, d20 + 6 weeks, rep3",
+   "spots": 27042229,
+   "platform": "monolayer",
+   "media": "C16",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780898",
+   "biosample": "SAMN31131382",
+   "condition": "iCell-treated monolayer, d20 + 6 weeks, rep1",
+   "spots": 53726576,
+   "platform": "monolayer",
+   "media": "iCell",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780897",
+   "biosample": "SAMN31131381",
+   "condition": "iCell-treated monolayer, d20 + 6 weeks, rep2",
+   "spots": 27654488,
+   "platform": "monolayer",
+   "media": "iCell",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780896",
+   "biosample": "SAMN31131380",
+   "condition": "iCell-treated monolayer, d20 + 6 weeks, rep3",
+   "spots": 20866779,
+   "platform": "monolayer",
+   "media": "iCell",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780895",
+   "biosample": "SAMN31131379",
+   "condition": "RPMI+B27-treated monolayer, d20 + 6 weeks, rep1",
+   "spots": 29595434,
+   "platform": "monolayer",
+   "media": "RPMI+B27",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780894",
+   "biosample": "SAMN31131378",
+   "condition": "RPMI+B27-treated monolayer, d20 + 6 weeks, rep2",
+   "spots": 21833049,
+   "platform": "monolayer",
+   "media": "RPMI+B27",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780893",
+   "biosample": "SAMN31131377",
+   "condition": "RPMI+B27-treated monolayer, d20 + 6 weeks, rep3",
+   "spots": 23319428,
+   "platform": "monolayer",
+   "media": "RPMI+B27",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780892",
+   "biosample": "SAMN31131376",
+   "condition": "STEMCELL-treated monolayer, d20 + 6 weeks, rep1",
+   "spots": 24412775,
+   "platform": "monolayer",
+   "media": "STEMCELL",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780891",
+   "biosample": "SAMN31131375",
+   "condition": "STEMCELL-treated monolayer, d20 + 6 weeks, rep2",
+   "spots": 26104249,
+   "platform": "monolayer",
+   "media": "STEMCELL",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780890",
+   "biosample": "SAMN31131374",
+   "condition": "STEMCELL-treated monolayer, d20 + 6 weeks, rep3",
+   "spots": 27346981,
+   "platform": "monolayer",
+   "media": "STEMCELL",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780889",
+   "biosample": "SAMN31131373",
+   "condition": "pre-treatment monolayer, d20, rep1",
+   "spots": 28818336,
+   "platform": "monolayer",
+   "media": "pretreat",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780888",
+   "biosample": "SAMN31131372",
+   "condition": "pre-treatment monolayer, d20, rep2",
+   "spots": 19077277,
+   "platform": "monolayer",
+   "media": "pretreat",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780887",
+   "biosample": "SAMN31131371",
+   "condition": "pre-treatment monolayer, d20, rep3",
+   "spots": 26510095,
+   "platform": "monolayer",
+   "media": "pretreat",
+   "stim": "na"
+  },
+  {
+   "srr": "SRR21780886",
+   "biosample": "SAMN31131370",
+   "condition": "c16-treated biowire tissue, stimulated, rep1",
+   "spots": 35885423,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780885",
+   "biosample": "SAMN31131369",
+   "condition": "c16-treated biowire tissue, stimulated, rep2",
+   "spots": 35214595,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780884",
+   "biosample": "SAMN31131368",
+   "condition": "c16-treated biowire tissue, stimulated, rep3",
+   "spots": 27280444,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780883",
+   "biosample": "SAMN31131367",
+   "condition": "c16-treated biowire tissue, stimulated, rep4",
+   "spots": 38759687,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780882",
+   "biosample": "SAMN31131366",
+   "condition": "c16-treated biowire tissue, unstimulated, rep1",
+   "spots": 33891233,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780881",
+   "biosample": "SAMN31131365",
+   "condition": "c16-treated biowire tissue, unstimulated, rep2",
+   "spots": 29978452,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780880",
+   "biosample": "SAMN31131364",
+   "condition": "c16-treated biowire tissue, unstimulated, rep3",
+   "spots": 69866245,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780879",
+   "biosample": "SAMN31131363",
+   "condition": "c16-treated biowire tissue, unstimulated, rep4",
+   "spots": 34335863,
+   "platform": "biowire-tissue",
+   "media": "C16",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780878",
+   "biosample": "SAMN31131362",
+   "condition": "RPMI+B27-treated biowire tissue, stimulated, rep1",
+   "spots": 53686508,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780877",
+   "biosample": "SAMN31131361",
+   "condition": "RPMI+B27-treated biowire tissue, stimulated, rep2",
+   "spots": 40658569,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780876",
+   "biosample": "SAMN31131360",
+   "condition": "RPMI+B27-treated biowire tissue, stimulated, rep3",
+   "spots": 36112350,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "stim"
+  },
+  {
+   "srr": "SRR21780875",
+   "biosample": "SAMN31131359",
+   "condition": "RPMI+B27-treated biowire tissue, unstimulated, rep1",
+   "spots": 43934925,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780874",
+   "biosample": "SAMN31131358",
+   "condition": "RPMI+B27-treated biowire tissue, unstimulated, rep2",
+   "spots": 33621221,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "unstim"
+  },
+  {
+   "srr": "SRR21780873",
+   "biosample": "SAMN31131357",
+   "condition": "RPMI+B27-treated biowire tissue, unstimulated, rep3",
+   "spots": 31851437,
+   "platform": "biowire-tissue",
+   "media": "RPMI+B27",
+   "stim": "unstim"
+  }
+ ]
+}
