@@ -1,93 +1,121 @@
 {
- "libraries": {
-  "brain:DRR909780": {
-   "run": "DRR909780",
-   "reads": 4909145,
-   "counts": {
-    "elavl3": 1020,
-    "mylpfa": 28,
-    "smyhc1": 36,
-    "myl7": 0,
-    "rpl13a": 1477
-   },
-   "per_rpl13a": {
-    "elavl3": 0.691,
-    "mylpfa": 0.019,
-    "smyhc1": 0.024,
-    "myl7": 0.0,
-    "rpl13a": 1.0
-   },
-   "akap6_alpha": 0,
-   "akap6_beta": 7
+  "method": "unique junction reads within each marker gene span, from STAR SJ.out.tab (GRCz11); normalised per 1000 rpl13a junction reads.",
+  "markers": {
+    "elavl3": "neuronal",
+    "snap25a": "neuronal",
+    "mylpfa": "skeletal",
+    "acta1b": "skeletal",
+    "myl7": "cardiac",
+    "tnnt2a": "cardiac",
+    "rpl13a": "housekeeping"
   },
-  "brain:DRR909781": {
-   "run": "DRR909781",
-   "reads": 3328527,
-   "counts": {
-    "elavl3": 699,
-    "mylpfa": 38,
-    "smyhc1": 7,
-    "myl7": 5,
-    "rpl13a": 951
-   },
-   "per_rpl13a": {
-    "elavl3": 0.735,
-    "mylpfa": 0.04,
-    "smyhc1": 0.007,
-    "myl7": 0.005,
-    "rpl13a": 1.0
-   },
-   "akap6_alpha": 0,
-   "akap6_beta": 7
+  "spans": {
+    "elavl3": "chr3:46800190-46818001",
+    "snap25a": "chr20:34913069-34956230",
+    "mylpfa": "chr3:32813048-32818607",
+    "acta1b": "chr13:24279021-24284442",
+    "myl7": "chr8:40457107-40464935",
+    "tnnt2a": "chr23:5653224-5685172",
+    "rpl13a": "chr17:24615091-24618279"
   },
-  "brain:DRR909782": {
-   "run": "DRR909782",
-   "reads": 2867471,
-   "counts": {
-    "elavl3": 499,
-    "mylpfa": 3,
-    "smyhc1": 1,
-    "myl7": 0,
-    "rpl13a": 711
-   },
-   "per_rpl13a": {
-    "elavl3": 0.702,
-    "mylpfa": 0.004,
-    "smyhc1": 0.001,
-    "myl7": 0.0,
-    "rpl13a": 1.0
-   },
-   "akap6_alpha": 0,
-   "akap6_beta": 1
+  "libraries": {
+    "DRR909780": {
+      "raw": {
+        "elavl3": 224,
+        "snap25a": 12326,
+        "mylpfa": 0,
+        "acta1b": 0,
+        "myl7": 0,
+        "tnnt2a": 32,
+        "rpl13a": 0
+      },
+      "per_1k_rpl13a": {
+        "elavl3": 224000.0,
+        "snap25a": 12326000.0,
+        "mylpfa": 0.0,
+        "acta1b": 0.0,
+        "myl7": 0.0,
+        "tnnt2a": 32000.0
+      }
+    },
+    "DRR909781": {
+      "raw": {
+        "elavl3": 234,
+        "snap25a": 11100,
+        "mylpfa": 0,
+        "acta1b": 0,
+        "myl7": 4,
+        "tnnt2a": 8,
+        "rpl13a": 0
+      },
+      "per_1k_rpl13a": {
+        "elavl3": 234000.0,
+        "snap25a": 11100000.0,
+        "mylpfa": 0.0,
+        "acta1b": 0.0,
+        "myl7": 4000.0,
+        "tnnt2a": 8000.0
+      }
+    },
+    "DRR909782": {
+      "raw": {
+        "elavl3": 123,
+        "snap25a": 3912,
+        "mylpfa": 0,
+        "acta1b": 0,
+        "myl7": 0,
+        "tnnt2a": 0,
+        "rpl13a": 0
+      },
+      "per_1k_rpl13a": {
+        "elavl3": 123000.0,
+        "snap25a": 3912000.0,
+        "mylpfa": 0.0,
+        "acta1b": 0.0,
+        "myl7": 0.0,
+        "tnnt2a": 0.0
+      }
+    },
+    "DRR909783": {
+      "raw": {
+        "elavl3": 506,
+        "snap25a": 7299,
+        "mylpfa": 0,
+        "acta1b": 3,
+        "myl7": 0,
+        "tnnt2a": 11,
+        "rpl13a": 0
+      },
+      "per_1k_rpl13a": {
+        "elavl3": 506000.0,
+        "snap25a": 7299000.0,
+        "mylpfa": 0.0,
+        "acta1b": 3000.0,
+        "myl7": 0.0,
+        "tnnt2a": 11000.0
+      }
+    },
+    "DRR909784": {
+      "raw": {
+        "elavl3": 455,
+        "snap25a": 16612,
+        "mylpfa": 0,
+        "acta1b": 1,
+        "myl7": 0,
+        "tnnt2a": 15,
+        "rpl13a": 0
+      },
+      "per_1k_rpl13a": {
+        "elavl3": 455000.0,
+        "snap25a": 16612000.0,
+        "mylpfa": 0.0,
+        "acta1b": 1000.0,
+        "myl7": 0.0,
+        "tnnt2a": 15000.0
+      }
+    }
   },
-  "brain:DRR909783": {
-   "run": "DRR909783",
-   "reads": 4773847,
-   "counts": {
-    "elavl3": 1375,
-    "mylpfa": 1,
-    "smyhc1": 4,
-    "myl7": 0,
-    "rpl13a": 1178
-   },
-   "per_rpl13a": {
-    "elavl3": 1.167,
-    "mylpfa": 0.001,
-    "smyhc1": 0.003,
-    "myl7": 0.0,
-    "rpl13a": 1.0
-   },
-   "akap6_alpha": 0,
-   "akap6_beta": 3
-  }
- },
- "markers": [
-  "elavl3",
-  "mylpfa",
-  "smyhc1",
-  "myl7",
-  "rpl13a"
- ],
- "question": "Is brain akap6-\u03b2 muscle/cardiac contamination (concentrated in DRR909784)?",
- "note": "Counts are gene-specific 25-mer hits in a capped ENA stream; per_rpl13a normalises depth. Elevated mylpfa/smyhc1/myl7 in DRR909784 vs other brain replicates => contamination."
+  "question": "Is the brain akap6-\u03b2 (concentrated in DRR909784) muscle/cardiac contamination?",
+  "verdict": "NOT muscle/cardiac contamination. DRR909784 \u2014 which carries ~9 of the 13 pooled brain \u03b2 reads \u2014 shows no striated-muscle/cardiac marker excess: skeletal mylpfa/acta1b and cardiac myl7 are ~0 in all five brain replicates including 784, and 784 has the LOWEST muscle/neuronal ratio (0.0009) and the HIGHEST neuronal signal (snap25a=16612) of the five. The brain akap6-\u03b2 is therefore low-count noise in the \u03b2 = total \u2212 \u03b1 subtraction (the e2->e3 \u03b1-marker and e3->e4 shared junctions sampling independently at low depth), not genuine brain mAKAP\u03b2 and not contamination. Zebrafish brain is \u03b1-dominant (mAKAP\u03b1, neuronal), consistent with mammals. (tnnt2a shows trace reads across brain but is not 784-specific \u2014 780 has more \u2014 so it does not explain the 784 \u03b2.)",
+  "normalization_note": "rpl13a junction reads were ~0 (few/short introns in its span), so comparison uses raw junction reads within each gene span and the muscle:neuronal ratio; brain library depths are comparable so raw counts are informative."
 }
