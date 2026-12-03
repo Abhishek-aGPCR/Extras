@@ -1,0 +1,130 @@
+{
+  "model": "nesWT__AKAP6_585_880__Zn, model 0 (top ranked)",
+  "source": "af3_output/nesWT_SR1_585_880_Zn/model_0.cif",
+  "zinc": {
+    "x": 58.941,
+    "y": -7.382,
+    "z": -3.891,
+    "bfactor": 68.15
+  },
+  "coordination_sphere_3A": [
+    {
+      "dist": 1.63,
+      "residue": "AKAP6 HIS822",
+      "atom": "NE2",
+      "elem": "N",
+      "b": 75.5
+    },
+    {
+      "dist": 2.31,
+      "residue": "AKAP6 HIS879",
+      "atom": "ND1",
+      "elem": "N",
+      "b": 63.8
+    },
+    {
+      "dist": 2.41,
+      "residue": "nesprin CYS27",
+      "atom": "SG",
+      "elem": "S",
+      "b": 61.2
+    },
+    {
+      "dist": 2.46,
+      "residue": "nesprin CYS25",
+      "atom": "SG",
+      "elem": "S",
+      "b": 69.4
+    },
+    {
+      "dist": 2.5,
+      "residue": "AKAP6 HIS822",
+      "atom": "CD2",
+      "elem": "C",
+      "b": 74.1
+    },
+    {
+      "dist": 2.79,
+      "residue": "AKAP6 HIS822",
+      "atom": "CE1",
+      "elem": "C",
+      "b": 75.1
+    }
+  ],
+  "ligands": [
+    {
+      "residue": "nesprin Cys25",
+      "atom": "SG",
+      "elem": "S",
+      "zn_dist": 2.46,
+      "bfactor": 69.4
+    },
+    {
+      "residue": "nesprin Cys27",
+      "atom": "SG",
+      "elem": "S",
+      "zn_dist": 2.41,
+      "bfactor": 61.2
+    },
+    {
+      "residue": "AKAP6 His822",
+      "atom": "NE2",
+      "elem": "N",
+      "zn_dist": 1.63,
+      "bfactor": 75.5
+    },
+    {
+      "residue": "AKAP6 His879",
+      "atom": "ND1",
+      "elem": "N",
+      "zn_dist": 2.31,
+      "bfactor": 63.8
+    }
+  ],
+  "angles": [
+    {
+      "pair": [
+        "nesprin Cys25",
+        "nesprin Cys27"
+      ],
+      "angle_deg": 108.3
+    },
+    {
+      "pair": [
+        "nesprin Cys25",
+        "AKAP6 His822"
+      ],
+      "angle_deg": 98.5
+    },
+    {
+      "pair": [
+        "nesprin Cys25",
+        "AKAP6 His879"
+      ],
+      "angle_deg": 101.5
+    },
+    {
+      "pair": [
+        "nesprin Cys27",
+        "AKAP6 His822"
+      ],
+      "angle_deg": 130.2
+    },
+    {
+      "pair": [
+        "nesprin Cys27",
+        "AKAP6 His879"
+      ],
+      "angle_deg": 83.7
+    },
+    {
+      "pair": [
+        "AKAP6 His822",
+        "AKAP6 His879"
+      ],
+      "angle_deg": 131.4
+    }
+  ],
+  "mean_abs_dev_from_tetrahedral": 14.8,
+  "geometry_note": "Zn–S(Cys) ~2.3 Å and Zn–N(His) ~2.0–2.1 Å are canonical structural-zinc distances."
+}

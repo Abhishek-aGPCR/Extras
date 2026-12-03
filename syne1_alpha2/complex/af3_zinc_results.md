@@ -79,15 +79,43 @@ Specificity and caveats on the shell:
   chemistry; contact probability measures Cβ proximity, so the *ligands* are the Cys/His.
 - **H822 is the most confident AKAP6 ligand.** H879 is the penultimate residue of the 585–880
   construct, so a free-C-terminus effect can't be fully excluded for that one.
-- `full_data_0` carries no 3-D coordinates, so this **names** the ligands from contact+PAE;
-  the exact Zn–Sγ/Nε distances and tetrahedral geometry would come from the model `.cif`.
+- `full_data_0` carries no 3-D coordinates, so the shell above **names** the ligands from
+  contact+PAE; the model `.cif` (below) then confirms them by actual distance.
+
+### Measured geometry (from `model_0.cif`)
+*(reproducible via `complex/zn_geometry.py` → `complex/af3_zinc_geometry.json`.)* The
+coordinates confirm the site directly — all four predicted ligands contact the Zn within
+2.5 Å, and nothing else does:
+
+| ligand atom | Zn–ligand distance |
+|-------------|--------------------|
+| AKAP6 His822 **Nε2** | **1.63 Å** |
+| nesprin Cys27 **Sγ** | **2.41 Å** |
+| nesprin Cys25 **Sγ** | **2.46 Å** |
+| AKAP6 His879 **Nδ1** | **2.31 Å** |
+
+The **Cys–Zn–Cys angle is 108.3°** (tetrahedral ideal 109.5°), and the full four-ligand site is
+a **distorted tetrahedron** (mean |angle − 109.5°| = 14.8°, with the His–Zn–His angle stretched
+to 131°). So the **identity of the four ligands is unambiguous** — contact+PAE *and* distance
+agree — and the geometry is recognisably, if imperfectly, tetrahedral.
+
+Two honest flags on the numbers: (i) the His822 Nε2–Zn distance (1.63 Å) is **unphysically
+short** (real Zn–N ≈ 2.0–2.1 Å) — AF3 models metal sites geometrically, not with quantum
+chemistry, so the exact distances/angles are approximate even though the coordination is real;
+(ii) the site's pLDDT is **moderate** (ligand-atom B-factors ≈ 61–75, Zn ≈ 68) — confidently
+placed, but not a 90+ high-confidence region.
 
 ## Caveats & next step
 - AF3 is a predictor; this is a strong, internally-consistent hypothesis, not experimental proof.
   It places Zn²⁺ near Cys/His/Asp/Glu readily, so the **perturbation pattern** (not any single
   ipTM) is the evidence — and that pattern is clean.
-- Residue-level confirmation is now **done** (above): nesprin **C25/C27** + AKAP6 **H822/H879**
-  cage the zinc — exactly the predicted "CxCD + SR1-His" pattern. Only the exact coordination
-  geometry (Zn–ligand distances, tetrahedral angles) still needs the model `.cif`.
+- Residue-level confirmation **and geometry** are now done (above): nesprin **C25/C27** Sγ +
+  AKAP6 **H822/H879** imidazole N all contact the Zn within 2.5 Å in a (distorted) tetrahedron
+  — exactly the predicted "CxCD + SR1-His" pattern. AF3's exact distances are approximate (one
+  is unphysically short at 1.63 Å), so the **ligand identity** is the firm result; the precise
+  distances/angles are softer.
+- Sharp wet-lab test of the 2+2 model: **AKAP6 H822A/H879A should break the interaction as
+  cleanly as nesprin C25A/C27A does** — a symmetric, falsifiable prediction, orthogonal to a
+  zinc-chelation (EDTA/TPEN) co-IP.
 - Orthogonal wet validation: the published mAKAP–nesprin-1α biochemistry + a zinc-chelation
   (EDTA/TPEN) co-IP, and a C25A/C27A nesprin mutant.
