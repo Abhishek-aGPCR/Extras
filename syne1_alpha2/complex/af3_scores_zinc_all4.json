@@ -1,0 +1,54 @@
+{
+  "nesWT_SR1_585_880_Zn": {
+    "rank": 0.52,
+    "iptm": 0.29,
+    "ptm": 0.46,
+    "nch": 3,
+    "AB": 0.29,
+    "AB_pae": 2.7,
+    "AC": 0.88,
+    "BC": 0.88,
+    "AC_pae": 2.72,
+    "BC_pae": 2.46,
+    "clash": 0.0
+  },
+  "nesWT_SR1_585_880_noZn": {
+    "rank": 0.42,
+    "iptm": 0.16,
+    "ptm": 0.42,
+    "nch": 2,
+    "AB": 0.16,
+    "AB_pae": 16.48,
+    "AC": null,
+    "BC": null,
+    "AC_pae": null,
+    "BC_pae": null,
+    "clash": 0.0
+  },
+  "nesCxCDAla_SR1_585_880_Zn": {
+    "rank": 0.42,
+    "iptm": 0.17,
+    "ptm": 0.45,
+    "nch": 3,
+    "AB": 0.17,
+    "AB_pae": 15.3,
+    "AC": 0.51,
+    "BC": 0.38,
+    "AC_pae": 12.01,
+    "BC_pae": 15.5,
+    "clash": 0.0
+  },
+  "nesDel1_29_SR1_585_880_Zn": {
+    "rank": 0.5,
+    "iptm": 0.3,
+    "ptm": 0.49,
+    "nch": 3,
+    "AB": 0.3,
+    "AB_pae": 13.35,
+    "AC": 0.52,
+    "BC": 0.12,
+    "AC_pae": 10.39,
+    "BC_pae": 24.92,
+    "clash": 0.0
+  }
+}
