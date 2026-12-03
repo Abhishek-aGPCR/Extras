@@ -113,3 +113,47 @@ opposite ways (Callaghan 2D>3D; GSE116464 3D>2D), so α2 *abundance* is a matura
 readout, not a geometry readout — the platform that wins is whichever matured the CMs more.
 Bonus interaction: within **C16** medium the order flips even in Callaghan (C16 monolayer
 0.07 vs C16 Biowire 0.31 CPM) because C16 suppresses 2D α2.
+
+### α2 *per cardiomyocyte* (α2 / TNNT2) — the within-CM test (added 2026-12-03)
+The most stringent CM-intrinsic metric: normalize α2-unique reads to **TNNT2** (pan-CM
+marker), using the **16 exact MANE splice junctions** (ENST00000656932, GRCh38) — *not*
+a whole-locus window, which the abutting neighbour gene **LAD1** contaminates (it inflated
+the fibroblast/EC arms to 90–240 spurious "TNNT2" reads). Both α2 and TNNT2 are read only
+from cardiomyocytes, so α2/TNNT2 cancels the CM fraction → α2 abundance per cardiomyocyte.
+Specificity check (exact junctions): EC/CF arms = **383–538 TNNT2 reads total** vs
+2×10⁵–1.9×10⁶ in CM arms → clean.
+
+| dataset / arm | n | α2 | TNNT2 | TNNT2 CPM | α2/TNNT2 (×10⁴) |
+|---|---|---|---|---|---|
+| GSE116464 2D_CM | 3 | 11 | 213,572 | 2,458 | 0.515 |
+| GSE116464 3D_MT | 12 | 208 | 1,871,112 | 5,804 | 1.112 |
+| Callaghan 2D_mono | 3 | 71 | 37,851 | 573 | 18.76 |
+| Callaghan 3D_biowire | 6 | 49 | 399,481 | 2,125 | 1.227 |
+
+- **GSE116464: per-CM 3D/2D = 2.2×** (Mann-Whitney exact two-sided **p = 0.29, n.s.**).
+- **Callaghan: per-CM 2D/3D = 15.3×** (Mann-Whitney exact **p = 0.024**, perfect separation).
+
+**Correction to the α2-level section above.** This supersedes the line *"5.1× is a lower
+bound on the per-cardiomyocyte α2 increase"* for GSE116464. That assumed the 3D microtissue
+had *fewer* CMs (EC/CF dilution), so per-CM would be even higher. TNNT2 shows the **opposite**:
+the more-mature 3D arm carries **2.4× more** TNNT2 per unit RNA than the 2D monolayer
+(5,804 vs 2,458 CPM) — more/more-mature CMs, not fewer. So accounting for CM-sarcomere
+content **reduces** the GSE116464 3D advantage from 5.1× (level) to 2.2× (per-CM), and it is
+**no longer significant**. The 5.1× was a ceiling inflated by CM content, not a floor.
+
+**Interpretation — α2 (NE-MTOC) and TNNT2 (sarcomere) are *separable* maturation axes.**
+Because TNNT2 per CM itself rises with maturation, α2/TNNT2 asks the sharper question:
+*is α2 elevated beyond the general sarcomere-maturation programme?*
+- **Callaghan — yes, strongly.** The 2D monolayer makes **15× more α2 per unit sarcomere**
+  than the Biowire. The Biowire has high TNNT2 (its mechanical/electrical conditioning
+  drives *contractile* maturation) but low α2 → **NE-MTOC maturation is decoupled from
+  contractile maturation, and the Biowire does not deliver it.**
+- **GSE116464 — weakly / proportionally.** Per-CM α2 is only 2.2× and n.s., i.e. α2 rises
+  roughly *in step* with sarcomere (TNNT2) in 3D stromal co-culture — 3D matures both
+  modules together rather than α2 specifically.
+
+Net: the per-CM view (the cleanest CM-intrinsic measure) says **α2 is separately regulated
+from bulk contractile maturation** — it is not a passive mirror of sarcomere content. Which
+platform drives α2 *specifically* differs by study (Callaghan 2D, robustly; GSE116464 3D,
+weakly), reinforcing α2 as its own NE-MTOC maturation readout. Stored in
+`results/hipsc_alpha2_per_cm_tnnt2.json`; reproducible via `atlas/alpha2_per_cm.py`.

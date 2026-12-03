@@ -1,0 +1,342 @@
+{
+  "metric": "alpha2 per cardiomyocyte = alpha2_unique / TNNT2(16 exact MANE ENST00000656932 junctions); both CM-only",
+  "generated": "2026-12-03",
+  "specificity_check": "EC/CF arms: TNNT2 = hundreds of reads total vs 1e5-1e6 in CM arms -> exact-junction TNNT2 is CM-specific",
+  "caveat": "TNNT2 per CM itself RISES with sarcomere maturation, so the more-mature arm has HIGHER TNNT2 CPM (not lower). alpha2/TNNT2 therefore measures alpha2 relative to the sarcomere-maturation programme: it partly divides OUT bulk maturation. Honest CM-marker normalization, but a conservative per-cell estimate.",
+  "correction": "Supersedes the earlier '5.1x is a lower bound on the per-CM increase' for GSE116464. That assumed the 3D microtissue had FEWER CMs (EC/CF dilution). TNNT2 shows the opposite -- the more-mature 3D arm has ~2.4x MORE TNNT2 per unit RNA -- so per-CM the 3D advantage is ~2.2x, LESS than the 5.1x level, and not significant (p=0.29). Not a floor.",
+  "interpretation": "alpha2 (NE/NE-MTOC maturation) and TNNT2 (sarcomere maturation) are SEPARABLE maturation axes. Callaghan: the 2D monolayer makes ~15x more alpha2 per unit sarcomere than the Biowire (which has high TNNT2 from mechanical/electrical conditioning but low alpha2) -- NE-MTOC maturation is decoupled from contractile maturation and the Biowire does not deliver it (p=0.024). GSE116464: per-CM alpha2 is only ~2.2x and n.s., i.e. alpha2 rises roughly proportionally with sarcomere in 3D stromal co-culture. Net: alpha2 is separately regulated from bulk contractile maturation.",
+  "arms": {
+    "GSE116464/2D_CM": {
+      "n": 3,
+      "alpha2_sum": 11,
+      "tnnt2_sum": 213572,
+      "alpha2_per_tnnt2_pooled": 5.1504878916711926e-05,
+      "alpha2_per_tnnt2_median": 2.812820837376763e-05,
+      "tnnt2_cpm_pooled": 2457.603797173466
+    },
+    "GSE116464/3D_MT": {
+      "n": 12,
+      "alpha2_sum": 208,
+      "tnnt2_sum": 1871112,
+      "alpha2_per_tnnt2_pooled": 0.00011116384267750942,
+      "alpha2_per_tnnt2_median": 9.447469035450211e-05,
+      "tnnt2_cpm_pooled": 5804.380185326271
+    },
+    "GSE116464/2D_EC": {
+      "n": 3,
+      "alpha2_sum": 0,
+      "tnnt2_sum": 538,
+      "alpha2_per_tnnt2_pooled": 0.0,
+      "alpha2_per_tnnt2_median": 0.0,
+      "tnnt2_cpm_pooled": 6.518234512677827
+    },
+    "GSE116464/2D_CF": {
+      "n": 3,
+      "alpha2_sum": 0,
+      "tnnt2_sum": 383,
+      "alpha2_per_tnnt2_pooled": 0.0,
+      "alpha2_per_tnnt2_median": 0.0,
+      "tnnt2_cpm_pooled": 4.9234531583566365
+    },
+    "Callaghan_RPMIB27/2D_mono": {
+      "n": 3,
+      "alpha2_sum": 71,
+      "tnnt2_sum": 37851,
+      "alpha2_per_tnnt2_pooled": 0.0018757760693244563,
+      "alpha2_per_tnnt2_median": 0.0016339869281045752,
+      "tnnt2_cpm_pooled": 572.8914764097923
+    },
+    "Callaghan_RPMIB27/3D_biowire": {
+      "n": 6,
+      "alpha2_sum": 49,
+      "tnnt2_sum": 399481,
+      "alpha2_per_tnnt2_pooled": 0.00012265915024744606,
+      "alpha2_per_tnnt2_median": 0.00014057985889289224,
+      "tnnt2_cpm_pooled": 2124.5618314923754
+    }
+  },
+  "folds": {
+    "GSE116464_3D_over_2D": {
+      "per_cm_fold": 2.158316746211004,
+      "mwu_two_sided_p": 0.2945,
+      "tnnt2_cpm_3D_over_2D": 2.361804694475974
+    },
+    "Callaghan_2D_over_3D": {
+      "per_cm_fold": 15.292589794893942,
+      "mwu_two_sided_p": 0.0238,
+      "tnnt2_cpm_biowire_over_mono": 3.7084891623918406
+    }
+  },
+  "per_sample": [
+    {
+      "srr": "SRR21780893",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "2D_mono",
+      "alpha2": 31,
+      "giant": 23,
+      "tnnt2": 5036,
+      "alpha2_per_tnnt2": 0.006155679110405083
+    },
+    {
+      "srr": "SRR21780894",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "2D_mono",
+      "alpha2": 19,
+      "giant": 9,
+      "tnnt2": 11628,
+      "alpha2_per_tnnt2": 0.0016339869281045752
+    },
+    {
+      "srr": "SRR21780895",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "2D_mono",
+      "alpha2": 21,
+      "giant": 34,
+      "tnnt2": 21187,
+      "alpha2_per_tnnt2": 0.0009911738330108085
+    },
+    {
+      "srr": "SRR21780873",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 9,
+      "giant": 57,
+      "tnnt2": 65990,
+      "alpha2_per_tnnt2": 0.00013638430065161388
+    },
+    {
+      "srr": "SRR21780874",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 4,
+      "giant": 27,
+      "tnnt2": 27629,
+      "alpha2_per_tnnt2": 0.0001447754171341706
+    },
+    {
+      "srr": "SRR21780875",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 9,
+      "giant": 41,
+      "tnnt2": 59876,
+      "alpha2_per_tnnt2": 0.00015031064199345313
+    },
+    {
+      "srr": "SRR21780876",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 16,
+      "giant": 71,
+      "tnnt2": 76515,
+      "alpha2_per_tnnt2": 0.00020910932496896034
+    },
+    {
+      "srr": "SRR21780877",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 5,
+      "giant": 74,
+      "tnnt2": 87598,
+      "alpha2_per_tnnt2": 5.707892874266536e-05
+    },
+    {
+      "srr": "SRR21780878",
+      "dataset": "Callaghan_RPMIB27",
+      "arm": "3D_biowire",
+      "alpha2": 6,
+      "giant": 115,
+      "tnnt2": 81873,
+      "alpha2_per_tnnt2": 7.328423289729215e-05
+    },
+    {
+      "srr": "SRR7457031",
+      "dataset": "GSE116464",
+      "arm": "2D_CF",
+      "alpha2": 0,
+      "giant": 55,
+      "tnnt2": 173,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457032",
+      "dataset": "GSE116464",
+      "arm": "2D_CF",
+      "alpha2": 0,
+      "giant": 26,
+      "tnnt2": 90,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457033",
+      "dataset": "GSE116464",
+      "arm": "2D_CF",
+      "alpha2": 0,
+      "giant": 20,
+      "tnnt2": 120,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457025",
+      "dataset": "GSE116464",
+      "arm": "2D_CM",
+      "alpha2": 8,
+      "giant": 38,
+      "tnnt2": 60885,
+      "alpha2_per_tnnt2": 0.00013139525334647287
+    },
+    {
+      "srr": "SRR7457026",
+      "dataset": "GSE116464",
+      "arm": "2D_CM",
+      "alpha2": 1,
+      "giant": 24,
+      "tnnt2": 81584,
+      "alpha2_per_tnnt2": 1.2257305353990978e-05
+    },
+    {
+      "srr": "SRR7457027",
+      "dataset": "GSE116464",
+      "arm": "2D_CM",
+      "alpha2": 2,
+      "giant": 27,
+      "tnnt2": 71103,
+      "alpha2_per_tnnt2": 2.812820837376763e-05
+    },
+    {
+      "srr": "SRR7457028",
+      "dataset": "GSE116464",
+      "arm": "2D_EC",
+      "alpha2": 0,
+      "giant": 30,
+      "tnnt2": 130,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457029",
+      "dataset": "GSE116464",
+      "arm": "2D_EC",
+      "alpha2": 0,
+      "giant": 30,
+      "tnnt2": 240,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457030",
+      "dataset": "GSE116464",
+      "arm": "2D_EC",
+      "alpha2": 0,
+      "giant": 30,
+      "tnnt2": 168,
+      "alpha2_per_tnnt2": 0.0
+    },
+    {
+      "srr": "SRR7457013",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 43,
+      "giant": 100,
+      "tnnt2": 166792,
+      "alpha2_per_tnnt2": 0.00025780612979039763
+    },
+    {
+      "srr": "SRR7457014",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 22,
+      "giant": 42,
+      "tnnt2": 178215,
+      "alpha2_per_tnnt2": 0.00012344639901242882
+    },
+    {
+      "srr": "SRR7457015",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 13,
+      "giant": 50,
+      "tnnt2": 188952,
+      "alpha2_per_tnnt2": 6.880054193657648e-05
+    },
+    {
+      "srr": "SRR7457016",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 22,
+      "giant": 106,
+      "tnnt2": 218582,
+      "alpha2_per_tnnt2": 0.00010064872679360605
+    },
+    {
+      "srr": "SRR7457017",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 23,
+      "giant": 56,
+      "tnnt2": 205985,
+      "alpha2_per_tnnt2": 0.00011165861591863485
+    },
+    {
+      "srr": "SRR7457018",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 12,
+      "giant": 32,
+      "tnnt2": 169359,
+      "alpha2_per_tnnt2": 7.085540183869768e-05
+    },
+    {
+      "srr": "SRR7457019",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 14,
+      "giant": 50,
+      "tnnt2": 205375,
+      "alpha2_per_tnnt2": 6.816798539257456e-05
+    },
+    {
+      "srr": "SRR7457020",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 5,
+      "giant": 39,
+      "tnnt2": 57074,
+      "alpha2_per_tnnt2": 8.760556470547009e-05
+    },
+    {
+      "srr": "SRR7457021",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 18,
+      "giant": 46,
+      "tnnt2": 203849,
+      "alpha2_per_tnnt2": 8.830065391539817e-05
+    },
+    {
+      "srr": "SRR7457022",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 24,
+      "giant": 52,
+      "tnnt2": 132701,
+      "alpha2_per_tnnt2": 0.00018085771772631705
+    },
+    {
+      "srr": "SRR7457023",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 3,
+      "giant": 15,
+      "tnnt2": 24198,
+      "alpha2_per_tnnt2": 0.0001239771881973717
+    },
+    {
+      "srr": "SRR7457024",
+      "dataset": "GSE116464",
+      "arm": "3D_MT",
+      "alpha2": 9,
+      "giant": 52,
+      "tnnt2": 120030,
+      "alpha2_per_tnnt2": 7.498125468632842e-05
+    }
+  ]
+}
