@@ -1,0 +1,159 @@
+{
+  "source": "af3_output/nesWT_SR1_585_880_Zn/model_0_full_data.json",
+  "model": "nesWT__AKAP6_585_880__Zn, model 0 (top ranked)",
+  "tokens": {
+    "nesprin": 450,
+    "akap6": 296,
+    "zinc": 1
+  },
+  "method": "contact_probs (P Cβ–Cβ<8Å) + min inter-token PAE to the single Zn token; no coords in full_data",
+  "coordination": "tetrahedral 2-Cys / 2-His intermolecular bridge",
+  "ligands": [
+    {
+      "chain": "B",
+      "res": 238,
+      "aa": "H",
+      "label": "AKAP6 H822",
+      "contact_prob": 0.88,
+      "min_pae": 2.5
+    },
+    {
+      "chain": "A",
+      "res": 27,
+      "aa": "C",
+      "label": "nesprin C27",
+      "contact_prob": 0.82,
+      "min_pae": 2.6
+    },
+    {
+      "chain": "B",
+      "res": 295,
+      "aa": "H",
+      "label": "AKAP6 H879",
+      "contact_prob": 0.79,
+      "min_pae": 2.7
+    },
+    {
+      "chain": "A",
+      "res": 25,
+      "aa": "C",
+      "label": "nesprin C25",
+      "contact_prob": 0.75,
+      "min_pae": 3.1
+    }
+  ],
+  "specificity": {
+    "note": "the other nesprin cysteine C17 is NOT in the shell",
+    "C17": {
+      "chain": "A",
+      "res": 17,
+      "aa": "C",
+      "label": "nesprin C17",
+      "contact_prob": 0.01,
+      "min_pae": 12.7
+    }
+  },
+  "caveats": [
+    "H879 is the penultimate residue of the 585–880 construct (possible free-C-terminus effect); H822 is the most confident AKAP6 ligand.",
+    "contact_prob measures Cβ proximity, so shell passengers (AKAP6 K826/L823/Q878/I875, nesprin N26) are near but not Zn ligands — the ligands are the Cys/His.",
+    "exact Zn–Sγ/Nε distances and tetrahedral angles need the model .cif."
+  ],
+  "shell_top": [
+    {
+      "chain": "B",
+      "res": 238,
+      "aa": "H",
+      "label": "AKAP6 H822",
+      "contact_prob": 0.88,
+      "min_pae": 2.5
+    },
+    {
+      "chain": "A",
+      "res": 27,
+      "aa": "C",
+      "label": "nesprin C27",
+      "contact_prob": 0.82,
+      "min_pae": 2.6
+    },
+    {
+      "chain": "B",
+      "res": 242,
+      "aa": "K",
+      "label": "AKAP6 K826",
+      "contact_prob": 0.82,
+      "min_pae": 3.5
+    },
+    {
+      "chain": "A",
+      "res": 26,
+      "aa": "N",
+      "label": "nesprin N26",
+      "contact_prob": 0.79,
+      "min_pae": 2.7
+    },
+    {
+      "chain": "B",
+      "res": 295,
+      "aa": "H",
+      "label": "AKAP6 H879",
+      "contact_prob": 0.79,
+      "min_pae": 2.7
+    },
+    {
+      "chain": "B",
+      "res": 239,
+      "aa": "L",
+      "label": "AKAP6 L823",
+      "contact_prob": 0.79,
+      "min_pae": 3.1
+    },
+    {
+      "chain": "B",
+      "res": 294,
+      "aa": "Q",
+      "label": "AKAP6 Q878",
+      "contact_prob": 0.76,
+      "min_pae": 3.1
+    },
+    {
+      "chain": "A",
+      "res": 25,
+      "aa": "C",
+      "label": "nesprin C25",
+      "contact_prob": 0.75,
+      "min_pae": 3.1
+    },
+    {
+      "chain": "B",
+      "res": 291,
+      "aa": "I",
+      "label": "AKAP6 I875",
+      "contact_prob": 0.74,
+      "min_pae": 3.0
+    },
+    {
+      "chain": "B",
+      "res": 235,
+      "aa": "L",
+      "label": "AKAP6 L819",
+      "contact_prob": 0.41,
+      "min_pae": 3.4
+    },
+    {
+      "chain": "B",
+      "res": 292,
+      "aa": "K",
+      "label": "AKAP6 K876",
+      "contact_prob": 0.23,
+      "min_pae": 2.8
+    },
+    {
+      "chain": "B",
+      "res": 296,
+      "aa": "S",
+      "label": "AKAP6 S880",
+      "contact_prob": 0.22,
+      "min_pae": 5.2
+    }
+  ]
+}
