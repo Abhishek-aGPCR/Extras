@@ -1,0 +1,91 @@
+{
+  "job": "nesWT + AKAP6_SR1(585-880) + Zn",
+  "chains": {
+    "A": "nesprin-1\u03b12 1-450",
+    "B": "AKAP6 585-880 (SR1)",
+    "C": "Zn2+"
+  },
+  "n_models": 5,
+  "best_model": 0,
+  "models": [
+    {
+      "model": 0,
+      "iptm": 0.29,
+      "ptm": 0.46,
+      "ranking_score": 0.52,
+      "has_clash": 0.0,
+      "fraction_disordered": 0.38,
+      "nes_akap6_iptm": 0.29,
+      "nes_zn_iptm": 0.88,
+      "akap6_zn_iptm": 0.88,
+      "nes_akap6_pae_min": 2.7,
+      "nes_zn_pae_min": 2.72,
+      "akap6_zn_pae_min": 2.46
+    },
+    {
+      "model": 1,
+      "iptm": 0.3,
+      "ptm": 0.46,
+      "ranking_score": 0.52,
+      "has_clash": 0.0,
+      "fraction_disordered": 0.37,
+      "nes_akap6_iptm": 0.29,
+      "nes_zn_iptm": 0.88,
+      "akap6_zn_iptm": 0.89,
+      "nes_akap6_pae_min": 2.82,
+      "nes_zn_pae_min": 2.79,
+      "akap6_zn_pae_min": 2.42
+    },
+    {
+      "model": 2,
+      "iptm": 0.3,
+      "ptm": 0.47,
+      "ranking_score": 0.51,
+      "has_clash": 0.0,
+      "fraction_disordered": 0.36,
+      "nes_akap6_iptm": 0.3,
+      "nes_zn_iptm": 0.88,
+      "akap6_zn_iptm": 0.87,
+      "nes_akap6_pae_min": 2.74,
+      "nes_zn_pae_min": 2.67,
+      "akap6_zn_pae_min": 2.57
+    },
+    {
+      "model": 3,
+      "iptm": 0.3,
+      "ptm": 0.46,
+      "ranking_score": 0.51,
+      "has_clash": 0.0,
+      "fraction_disordered": 0.37,
+      "nes_akap6_iptm": 0.29,
+      "nes_zn_iptm": 0.87,
+      "akap6_zn_iptm": 0.88,
+      "nes_akap6_pae_min": 2.73,
+      "nes_zn_pae_min": 2.92,
+      "akap6_zn_pae_min": 2.46
+    },
+    {
+      "model": 4,
+      "iptm": 0.29,
+      "ptm": 0.45,
+      "ranking_score": 0.5,
+      "has_clash": 0.0,
+      "fraction_disordered": 0.36,
+      "nes_akap6_iptm": 0.29,
+      "nes_zn_iptm": 0.88,
+      "akap6_zn_iptm": 0.88,
+      "nes_akap6_pae_min": 3.37,
+      "nes_zn_pae_min": 2.87,
+      "akap6_zn_pae_min": 2.5
+    }
+  ],
+  "summary": {
+    "protein_protein_iptm": 0.29,
+    "protein_protein_pae_min": 2.7,
+    "nes_zn_iptm": 0.88,
+    "akap6_zn_iptm": 0.88,
+    "nes_zn_pae_min": 2.72,
+    "akap6_zn_pae_min": 2.46
+  },
+  "interpretation": "Weak direct protein\u2013protein interface (nes\u2194AKAP6 ipTM ~0.29, consistent with the zinc-free runs) BUT a confidently and reproducibly placed BRIDGING zinc: both nesprin AND AKAP6-SR1 coordinate the single Zn2+ at ipTM ~0.88 and min-PAE ~2.5\u00c5 across all 5 seeds. Signature of a metal-bridged contact rather than a large protein\u2013protein interface (ipTM penalizes small/point interfaces). Controls still needed: noZn (baseline), CxCD\u2192Ala+Zn (does the CxCD motif coordinate the Zn?), \u0394(1-29)+Zn (is the \u03b12 N-term required?). Residue-level confirmation needs the full_data/.cif of the best model."
+}
