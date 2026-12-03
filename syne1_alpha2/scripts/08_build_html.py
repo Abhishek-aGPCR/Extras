@@ -159,6 +159,16 @@ def main() -> None:
             hipsc["twod3d"] = dict(study=_raw.get("dataset", "GSE116464"),
                                    bioproject=_raw.get("bioproject"),
                                    arms=_arms, stat=_raw.get("stat_direction"))
+            _lvl = _raw.get("alpha2_level_depthnorm")
+            if _lvl:
+                hipsc["twod3d"]["level"] = dict(
+                    arms={a: dict(alpha2_cpm=d.get("alpha2_cpm_pooled"),
+                                  giant_cpm=d.get("giant_cpm_pooled"),
+                                  uniq_mapped_mean=d.get("uniq_mapped_mean"))
+                          for a, d in (_lvl.get("arms") or {}).items()},
+                    fold=(_lvl.get("fold_change_3D_over_2DCM") or {}).get("pooled"),
+                    giant_fold=_lvl.get("giant_cpm_3D_over_2DCM"),
+                    p_two=(_lvl.get("stat") or {}).get("p_two_sided"))
     if not (hipsc["timecourse"] or hipsc["conditions"] or hipsc.get("twod3d")):
         hipsc = None
     mam_a2_path = RESULTS / "mammalian_alpha2_primers.json"

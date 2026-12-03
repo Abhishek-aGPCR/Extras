@@ -1836,10 +1836,23 @@ function renderHipsc() {
       return `<tr${a.baseline ? ' class="muted"' : ''}><td>${esc(a.label)}</td>${barCell(a.alpha2_share, axisMax, col)}<td class="r mono" style="font-weight:600">${pct(a.alpha2_share)}</td><td class="r small muted">${a.alpha2}/${a.giant} · n=${a.n}</td><td class="r small">${ak}</td></tr>`;
     }).join('');
     const st = D3.stat || {};
+    // α2 LEVEL (depth-normalized) — the denominator-free view: α2 is CM-only, so compare abundance, not share
+    let lvlHTML = '';
+    const L = D3.level;
+    if (L && L.arms) {
+      const lord = ['2D_CM', '3D_MT', '2D_EC', '2D_CF'];
+      const llab = { '2D_CM': '2D monolayer — pure CM', '3D_MT': '3D microtissue — CM + EC ± CF', '2D_EC': '2D endothelial — baseline', '2D_CF': '2D fibroblast — baseline' };
+      const amax = Math.max(...lord.map(k => (L.arms[k] || {}).alpha2_cpm || 0));
+      const lrows = lord.filter(k => L.arms[k]).map(k => { const d = L.arms[k]; const base = k === '2D_EC' || k === '2D_CF';
+        return `<tr${base ? ' class="muted"' : ''}><td>${esc(llab[k])}</td>${barCell(d.alpha2_cpm, amax, base ? '#9c9c9c' : RED)}<td class="r mono" style="font-weight:600">${(d.alpha2_cpm || 0).toFixed(3)}</td><td class="r small muted">${(d.giant_cpm || 0).toFixed(2)}</td></tr>`; }).join('');
+      lvlHTML = `<div class="prose" style="margin-top:18px"><h3 style="font-size:15px;margin:0 0 6px">α2 <i>level</i>, not share — the denominator-free view</h3>
+        <p>Because α2 is made <b>only by cardiomyocytes</b>, its <b>absolute level</b> (α2 reads per million uniquely-mapped) answers "do the CMs make more α2?" without the giant denominator that the non-CM cells inflate. Library depth is uniform across arms (~27–29M mapped) and both non-CM baselines are <b>0.000</b>, so this is clean: <b>α2 is ${L.fold ? L.fold.toFixed(1) : ''}× higher in 3D microtissue than 2D CM monolayer</b> (Mann-Whitney two-sided p&nbsp;≈&nbsp;${L.p_two != null ? L.p_two : '–'}). The α2-share above understated this (2.2×) only because giant also rose ${L.giant_fold ? L.giant_fold.toFixed(1) : ''}× from the EC/CF. And since the 3D tissue has <b>fewer CMs per unit RNA</b>, this ${L.fold ? L.fold.toFixed(1) : ''}× is a <b>lower bound on the per-cardiomyocyte increase</b>. (<span style="color:${RED}">■</span> α2 level.)</p></div>
+        <div class="tablewrap"><table><thead><tr><th>Arm</th><th>α2 level</th><th class="r">α2 CPM</th><th class="r">giant CPM</th></tr></thead><tbody>${lrows}</tbody></table></div>`;
+    }
     d3HTML = `<div class="prose" style="margin-top:22px"><h2 class="section-title">A second 2D-vs-3D test — the geometry flips, the maturation axis holds</h2>
       <p>An independent study (Giacomelli &amp; Mummery, <i>Cell Stem Cell</i> 2020, <span class="mono">${esc(D3.study || '')}</span>) pits <b>2D cardiomyocyte monolayer</b> against <b>3D cardiac microtissues</b>. Here <b>3D&nbsp;&gt;&nbsp;2D</b> for α2-share — the <b>opposite</b> of the Callaghan Biowire result above. The resolution: these 3D microtissues are <b>multicellular</b> (CM&nbsp;+&nbsp;endothelial&nbsp;±&nbsp;fibroblast), and the non-CM cells carry <b>giant nesprin but zero α2</b> (both monoculture baselines = 0.0%), which <b>dilutes</b> the 3D α2-share downward — yet 3D still beats the pure-CM 2D, so the cardiomyocytes <i>inside</i> the 3D tissue are <b>more α2-mature</b>. That is this study's own thesis: 3D stromal co-culture accelerates CM maturation. (<span style="color:${TEAL}">■</span> α2-share; <span style="color:#9c9c9c">■</span> non-CM baselines.)</p></div>
       <div class="tablewrap"><table><thead><tr><th>Arm</th><th>α2-share</th><th class="r">α2-share</th><th class="r">reads</th><th class="r">akap6</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="small muted">Pooled same-acceptor α2-share, all 21 runs (BioProject <span class="mono">${esc(D3.bioproject || '')}</span>). akap6 is CM-specific here (EC/CF ≈ 2/sample) so its higher value in 3D is undiluted — both NE-MTOC parts rise together in the more-mature 3D arm. Per-sample 3D&nbsp;&gt;&nbsp;2D: Mann-Whitney exact two-sided p&nbsp;≈&nbsp;${st.p_two_sided != null ? st.p_two_sided : '–'} (n&nbsp;=&nbsp;${st.n_2D_CM || 3} vs ${st.n_3D_MT || 12}; small 2D arm, so the pooled read-ratio is the firmer estimate).</p>`;
+      <p class="small muted">Pooled same-acceptor α2-share, all 21 runs (BioProject <span class="mono">${esc(D3.bioproject || '')}</span>). akap6 is CM-specific here (EC/CF ≈ 2/sample) so its higher value in 3D is undiluted — both NE-MTOC parts rise together in the more-mature 3D arm. Per-sample 3D&nbsp;&gt;&nbsp;2D: Mann-Whitney exact two-sided p&nbsp;≈&nbsp;${st.p_two_sided != null ? st.p_two_sided : '–'} (n&nbsp;=&nbsp;${st.n_2D_CM || 3} vs ${st.n_3D_MT || 12}; small 2D arm, so the pooled read-ratio is the firmer estimate).</p>` + lvlHTML;
   }
 
   // ---- synthesis ----

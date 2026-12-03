@@ -76,3 +76,26 @@ Net: the two studies disagree on geometry but agree on the axis — **maturation
 α2-share**, which is the 3-factor model (format / medium / **age**) with age/maturation
 shown to dominate format. Both 2D-vs-3D datasets are now consistent with a single
 maturation-driven picture.
+
+### α2 *level* (not share) — the denominator-free test (added 2026-12-03)
+Since α2 is cardiomyocyte-specific, the fairer metric in this multicellular design is
+**α2 abundance**, not share. Normalizing α2-unique reads to library size (uniquely-mapped
+reads from STAR `Log.final.out`):
+
+| arm | n | uniq-mapped (mean) | **α2 CPM** (pooled) | giant CPM |
+|-----|---|--------------------|-----------------|-----------|
+| 2D_CM | 3 | 29.0M | **0.127** | 1.02 |
+| 3D_MT | 12 | 26.9M | **0.645** | 1.99 |
+| 2D_EC | 3 | 27.5M | 0.000 | 1.09 |
+| 2D_CF | 3 | 25.9M | 0.000 | 1.30 |
+
+**α2 level is 5.1× higher in 3D microtissue than 2D CM** (pooled; 5.4× mean-of-samples;
+Mann-Whitney exact two-sided p≈0.018; 10/12 of 3D exceed the top 2D_CM sample). Library
+depth is uniform (22.6–31.5M) so depth is not the driver, and EC/CF = 0.000 CPM confirms
+the readout is CM-specific. The **α2-share understated this (2.2×)** purely because giant
+also rose 1.9× (the EC/CF contribution). Because the 3D tissue has a smaller CM fraction,
+**5.1× is a lower bound on the per-cardiomyocyte α2 increase.** This is the cleanest single
+statement from the dataset: *cardiomyocytes switch on α2 markedly more in 3D stromal
+co-culture than in 2D monolayer* — direct, denominator-free support for maturation as the
+driver. Depth/level block stored in `results/hipsc_2d3d_gse116464_alpha2.json`
+(`alpha2_level_depthnorm`).

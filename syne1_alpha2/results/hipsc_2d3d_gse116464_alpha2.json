@@ -55,7 +55,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 2,
-      "akap6_alpha_marker": 3
+      "akap6_alpha_marker": 3,
+      "uniq_mapped": 22572199.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457033",
@@ -65,7 +67,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 4,
-      "akap6_alpha_marker": 9
+      "akap6_alpha_marker": 9,
+      "uniq_mapped": 29976660.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457031",
@@ -75,7 +79,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 2,
-      "akap6_alpha_marker": 0
+      "akap6_alpha_marker": 0,
+      "uniq_mapped": 25242071.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457025",
@@ -85,7 +91,9 @@
       "alpha2_share": 0.17391304347826086,
       "alpha2_motif": 4,
       "akap6_total": 72,
-      "akap6_alpha_marker": 39
+      "akap6_alpha_marker": 39,
+      "uniq_mapped": 31530664.0,
+      "alpha2_cpm": 0.2537212663837336
     },
     {
       "srr": "SRR7457026",
@@ -95,7 +103,9 @@
       "alpha2_share": 0.04,
       "alpha2_motif": 4,
       "akap6_total": 59,
-      "akap6_alpha_marker": 20
+      "akap6_alpha_marker": 20,
+      "uniq_mapped": 27444641.0,
+      "alpha2_cpm": 0.036436986003934246
     },
     {
       "srr": "SRR7457027",
@@ -105,7 +115,9 @@
       "alpha2_share": 0.06896551724137931,
       "alpha2_motif": 4,
       "akap6_total": 55,
-      "akap6_alpha_marker": 31
+      "akap6_alpha_marker": 31,
+      "uniq_mapped": 27927230.0,
+      "alpha2_cpm": 0.07161469290008354
     },
     {
       "srr": "SRR7457028",
@@ -115,7 +127,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 3,
-      "akap6_alpha_marker": 3
+      "akap6_alpha_marker": 3,
+      "uniq_mapped": 24782038.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457029",
@@ -125,7 +139,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 0,
-      "akap6_alpha_marker": 1
+      "akap6_alpha_marker": 1,
+      "uniq_mapped": 29977010.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457030",
@@ -135,7 +151,9 @@
       "alpha2_share": 0.0,
       "alpha2_motif": null,
       "akap6_total": 2,
-      "akap6_alpha_marker": 1
+      "akap6_alpha_marker": 1,
+      "uniq_mapped": 27778639.0,
+      "alpha2_cpm": 0.0
     },
     {
       "srr": "SRR7457016",
@@ -145,7 +163,9 @@
       "alpha2_share": 0.171875,
       "alpha2_motif": 4,
       "akap6_total": 113,
-      "akap6_alpha_marker": 101
+      "akap6_alpha_marker": 101,
+      "uniq_mapped": 28826736.0,
+      "alpha2_cpm": 0.7631804030813617
     },
     {
       "srr": "SRR7457017",
@@ -155,7 +175,9 @@
       "alpha2_share": 0.2911392405063291,
       "alpha2_motif": 4,
       "akap6_total": 81,
-      "akap6_alpha_marker": 53
+      "akap6_alpha_marker": 53,
+      "uniq_mapped": 27570679.0,
+      "alpha2_cpm": 0.8342195707258425
     },
     {
       "srr": "SRR7457018",
@@ -165,7 +187,9 @@
       "alpha2_share": 0.2727272727272727,
       "alpha2_motif": 4,
       "akap6_total": 88,
-      "akap6_alpha_marker": 77
+      "akap6_alpha_marker": 77,
+      "uniq_mapped": 25147490.0,
+      "alpha2_cpm": 0.47718480055067125
     },
     {
       "srr": "SRR7457013",
@@ -175,7 +199,9 @@
       "alpha2_share": 0.3006993006993007,
       "alpha2_motif": 4,
       "akap6_total": 107,
-      "akap6_alpha_marker": 83
+      "akap6_alpha_marker": 83,
+      "uniq_mapped": 27483667.0,
+      "alpha2_cpm": 1.5645656018172538
     },
     {
       "srr": "SRR7457014",
@@ -185,7 +211,9 @@
       "alpha2_share": 0.34375,
       "alpha2_motif": 4,
       "akap6_total": 99,
-      "akap6_alpha_marker": 73
+      "akap6_alpha_marker": 73,
+      "uniq_mapped": 24990858.0,
+      "alpha2_cpm": 0.8803219161182861
     },
     {
       "srr": "SRR7457015",
@@ -195,7 +223,9 @@
       "alpha2_share": 0.20634920634920634,
       "alpha2_motif": 4,
       "akap6_total": 83,
-      "akap6_alpha_marker": 60
+      "akap6_alpha_marker": 60,
+      "uniq_mapped": 25502059.0,
+      "alpha2_cpm": 0.509762760724536
     },
     {
       "srr": "SRR7457019",
@@ -205,7 +235,9 @@
       "alpha2_share": 0.21875,
       "alpha2_motif": 4,
       "akap6_total": 95,
-      "akap6_alpha_marker": 85
+      "akap6_alpha_marker": 85,
+      "uniq_mapped": 22586116.0,
+      "alpha2_cpm": 0.6198498227849356
     },
     {
       "srr": "SRR7457020",
@@ -215,7 +247,9 @@
       "alpha2_share": 0.11363636363636363,
       "alpha2_motif": 4,
       "akap6_total": 44,
-      "akap6_alpha_marker": 41
+      "akap6_alpha_marker": 41,
+      "uniq_mapped": 30978493.0,
+      "alpha2_cpm": 0.16140229933070016
     },
     {
       "srr": "SRR7457021",
@@ -225,7 +259,9 @@
       "alpha2_share": 0.28125,
       "alpha2_motif": 4,
       "akap6_total": 138,
-      "akap6_alpha_marker": 90
+      "akap6_alpha_marker": 90,
+      "uniq_mapped": 27820533.0,
+      "alpha2_cpm": 0.6470041389933112
     },
     {
       "srr": "SRR7457022",
@@ -235,7 +271,9 @@
       "alpha2_share": 0.3157894736842105,
       "alpha2_motif": 4,
       "akap6_total": 107,
-      "akap6_alpha_marker": 74
+      "akap6_alpha_marker": 74,
+      "uniq_mapped": 27929150.0,
+      "alpha2_cpm": 0.8593172366505963
     },
     {
       "srr": "SRR7457023",
@@ -245,7 +283,9 @@
       "alpha2_share": 0.16666666666666666,
       "alpha2_motif": 4,
       "akap6_total": 14,
-      "akap6_alpha_marker": 20
+      "akap6_alpha_marker": 20,
+      "uniq_mapped": 25229382.0,
+      "alpha2_cpm": 0.11890897684295239
     },
     {
       "srr": "SRR7457024",
@@ -255,7 +295,9 @@
       "alpha2_share": 0.14754098360655737,
       "alpha2_motif": 4,
       "akap6_total": 87,
-      "akap6_alpha_marker": 53
+      "akap6_alpha_marker": 53,
+      "uniq_mapped": 28296905.0,
+      "alpha2_cpm": 0.3180559852747147
     }
   ],
   "stat_direction": {
@@ -277,5 +319,68 @@
     "gse116464_2D_CM_alpha2_share": 0.11,
     "gse116464_3D_MT_alpha2_share": 0.24528301886792453,
     "note": "Direction REVERSED vs Callaghan: here 3D > 2D. Reconciled by maturation-not-geometry: 3D microtissues are multicellular (CM+EC\u00b1CF), whose non-CM giant nesprin DILUTES \u03b12-share downward, yet 3D still exceeds pure-CM 2D \u2014 so CMs in 3D are more \u03b12-mature. Matches Giacomelli/Mummery thesis that 3D stromal co-culture enhances CM maturation. akap6 is ~0 in EC/CF (CM-specific, undiluted) and is higher in 3D, so both NE-MTOC components rise with maturation."
+  },
+  "alpha2_level_depthnorm": {
+    "metric": "nesprin-1\u03b12 LEVEL = alpha2_unique junction reads per million uniquely-mapped reads (STAR Log.final.out)",
+    "rationale": "\u03b12 is cardiomyocyte-specific; in the multicellular 3D microtissue the giant denominator is inflated by EC/CF, so \u03b12-SHARE penalizes 3D. \u03b12-LEVEL (depth-normalized) removes the denominator confound and asks directly whether CMs make more \u03b12 in 3D. Library depth is uniform (22.6\u201331.5M uniquely-mapped) so depth is not the driver; EC/CF baselines are 0.000 CPM, confirming \u03b12 is CM-specific.",
+    "arms": {
+      "2D_CM": {
+        "n": 3,
+        "alpha2_sum": 11,
+        "giant_sum": 89,
+        "uniq_mapped_sum": 86902535.0,
+        "uniq_mapped_mean": 28967511.666666668,
+        "alpha2_cpm_pooled": 0.1265785859986708,
+        "alpha2_cpm_mean": 0.1205909817625838,
+        "alpha2_cpm_sd": 0.09522647488347315,
+        "giant_cpm_pooled": 1.0241358321710639
+      },
+      "3D_MT": {
+        "n": 12,
+        "alpha2_sum": 208,
+        "giant_sum": 640,
+        "uniq_mapped_sum": 322362068.0,
+        "uniq_mapped_mean": 26863505.666666668,
+        "alpha2_cpm_pooled": 0.6452372057620626,
+        "alpha2_cpm_mean": 0.6461477927412634,
+        "alpha2_cpm_sd": 0.37207554253141384,
+        "giant_cpm_pooled": 1.9853452484986538
+      },
+      "2D_EC": {
+        "n": 3,
+        "alpha2_sum": 0,
+        "giant_sum": 90,
+        "uniq_mapped_sum": 82537687.0,
+        "uniq_mapped_mean": 27512562.333333332,
+        "alpha2_cpm_pooled": 0.0,
+        "alpha2_cpm_mean": 0.0,
+        "alpha2_cpm_sd": 0.0,
+        "giant_cpm_pooled": 1.0904109779572573
+      },
+      "2D_CF": {
+        "n": 3,
+        "alpha2_sum": 0,
+        "giant_sum": 101,
+        "uniq_mapped_sum": 77790930.0,
+        "uniq_mapped_mean": 25930310.0,
+        "alpha2_cpm_pooled": 0.0,
+        "alpha2_cpm_mean": 0.0,
+        "alpha2_cpm_sd": 0.0,
+        "giant_cpm_pooled": 1.2983518772689824
+      }
+    },
+    "fold_change_3D_over_2DCM": {
+      "pooled": 5.097522623367259,
+      "mean_of_samples": 5.358176733425899
+    },
+    "giant_cpm_3D_over_2DCM": 1.938556572412786,
+    "stat": {
+      "test": "Mann-Whitney U exact on per-sample \u03b12-CPM, 2D_CM vs 3D_MT",
+      "U_2D_CM": 2.0,
+      "p_one_sided_3D_gt_2D": 0.0088,
+      "p_two_sided": 0.0176,
+      "per_sample_separation": "10/12 of 3D_MT exceed the highest 2D_CM (0.254 CPM)"
+    },
+    "interpretation": "\u03b12 LEVEL is ~5\u00d7 higher in 3D microtissue than 2D CM monolayer (pooled 0.645 vs 0.127 CPM, p\u22480.018 two-sided), with uniform depth. The \u03b12-SHARE (2.2\u00d7) understated this because giant rose ~1.9\u00d7 too (EC/CF contribution). This 5\u00d7 is a LOWER BOUND on the per-CM effect: the 3D tissue has a smaller CM fraction (diluted by EC/CF), so per cardiomyocyte \u03b12 is upregulated by MORE than 5\u00d7. Direct, denominator-free confirmation that CMs mature (switch on \u03b12) more in 3D stromal co-culture than in 2D monolayer."
   }
 }
