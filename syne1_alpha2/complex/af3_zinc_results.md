@@ -83,9 +83,10 @@ Specificity and caveats on the shell:
   contact+PAE; the model `.cif` (below) then confirms them by actual distance.
 
 ### Measured geometry (from `model_0.cif`)
-*(reproducible via `complex/zn_geometry.py` → `complex/af3_zinc_geometry.json`.)* The
-coordinates confirm the site directly — all four predicted ligands contact the Zn within
-2.5 Å, and nothing else does:
+*(reproducible via `complex/zn_geometry.py` → `complex/af3_zinc_geometry.json`; an interactive
+3-D view of the site is in `complex/af3_zinc_site.html`, self-contained, rebuilt by
+`complex/build_zn_viewer.py`.)* The coordinates confirm the site directly — all four predicted
+ligands contact the Zn within 2.5 Å, and nothing else does:
 
 | ligand atom | Zn–ligand distance |
 |-------------|--------------------|
