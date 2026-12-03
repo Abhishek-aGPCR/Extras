@@ -99,3 +99,17 @@ statement from the dataset: *cardiomyocytes switch on α2 markedly more in 3D st
 co-culture than in 2D monolayer* — direct, denominator-free support for maturation as the
 driver. Depth/level block stored in `results/hipsc_2d3d_gse116464_alpha2.json`
 (`alpha2_level_depthnorm`).
+
+### Cross-check: the same level metric on Callaghan (added 2026-12-03)
+Ran `atlas/alpha2_level_depth.py` on PRJNA886404 and regrouped medium-matched
+(`results/hipsc_cm_conditions_level.json`). **RPMI+B27, 2D monolayer vs 3D Biowire:**
+α2-share 52% vs 11% (2D 4.6×); α2-**level** 1.08 vs 0.26 CPM (**2D 4.1×**, MWU two-sided
+p≈0.024). So — unlike GSE116464 — the level metric **tracks** the share here, because the
+Callaghan Biowire is **CM-enriched** (its ~2× giant rise is CM-intrinsic, not non-CM
+dilution). Two consequences: (1) the level metric changes the magnitude only where non-CM
+cells dilute (GSE116464: share 2.2× → level 5.1×), and is a near-no-op in CM-enriched 3D
+(Callaghan: 4.6× → 4.1×); (2) on the denominator-free level the two studies **still** point
+opposite ways (Callaghan 2D>3D; GSE116464 3D>2D), so α2 *abundance* is a maturation
+readout, not a geometry readout — the platform that wins is whichever matured the CMs more.
+Bonus interaction: within **C16** medium the order flips even in Callaghan (C16 monolayer
+0.07 vs C16 Biowire 0.31 CPM) because C16 suppresses 2D α2.
