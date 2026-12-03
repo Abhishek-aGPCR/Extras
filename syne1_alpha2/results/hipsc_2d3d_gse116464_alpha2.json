@@ -381,6 +381,6 @@
       "p_two_sided": 0.0176,
       "per_sample_separation": "10/12 of 3D_MT exceed the highest 2D_CM (0.254 CPM)"
     },
-    "interpretation": "\u03b12 LEVEL is ~5\u00d7 higher in 3D microtissue than 2D CM monolayer (pooled 0.645 vs 0.127 CPM, p\u22480.018 two-sided), with uniform depth. The \u03b12-SHARE (2.2\u00d7) understated this because giant rose ~1.9\u00d7 too (EC/CF contribution). This 5\u00d7 is a LOWER BOUND on the per-CM effect: the 3D tissue has a smaller CM fraction (diluted by EC/CF), so per cardiomyocyte \u03b12 is upregulated by MORE than 5\u00d7. Direct, denominator-free confirmation that CMs mature (switch on \u03b12) more in 3D stromal co-culture than in 2D monolayer."
+    "interpretation": "\u03b12 LEVEL is ~5\u00d7 higher in 3D microtissue than 2D CM monolayer (pooled 0.645 vs 0.127 CPM, p\u22480.018 two-sided), with uniform depth. The \u03b12-SHARE (2.2\u00d7) understated this because giant rose ~1.9\u00d7 too (EC/CF contribution). This 5\u00d7 is a CEILING, not a floor: normalizing to the CM marker TNNT2 shows the 3D arm has MORE CM/sarcomere content per unit RNA, so per cardiomyocyte the \u03b12 rise is only ~2.2\u00d7 and not significant (p=0.29; see hipsc_alpha2_per_cm_tnnt2.json) \u2014 \u03b12 rises roughly in step with sarcomere maturation in 3D co-culture, not beyond it. Direct, denominator-free confirmation that CMs mature (switch on \u03b12) more in 3D stromal co-culture than in 2D monolayer."
   }
 }

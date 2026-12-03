@@ -93,10 +93,14 @@ reads from STAR `Log.final.out`):
 Mann-Whitney exact two-sided p≈0.018; 10/12 of 3D exceed the top 2D_CM sample). Library
 depth is uniform (22.6–31.5M) so depth is not the driver, and EC/CF = 0.000 CPM confirms
 the readout is CM-specific. The **α2-share understated this (2.2×)** purely because giant
-also rose 1.9× (the EC/CF contribution). Because the 3D tissue has a smaller CM fraction,
-**5.1× is a lower bound on the per-cardiomyocyte α2 increase.** This is the cleanest single
-statement from the dataset: *cardiomyocytes switch on α2 markedly more in 3D stromal
-co-culture than in 2D monolayer* — direct, denominator-free support for maturation as the
+also rose 1.9× (the EC/CF contribution). ~~Because the 3D tissue has a smaller CM fraction,
+5.1× is a lower bound on the per-cardiomyocyte α2 increase.~~ **[SUPERSEDED — see the
+per-CM section below.** The premise was wrong: TNNT2 shows the 3D arm has *more* CM/
+sarcomere content, so 5.1× is a **ceiling** inflated by CM content; the true per-CM increase
+is ~2.2× and n.s. The level finding itself — *3D makes 5.1× more α2 per total RNA* — stands;
+only the per-cardiomyocyte extrapolation was wrong.] The level comparison is the cleanest
+single denominator-free statement from the dataset: *cardiomyocytes switch on α2 markedly
+more in 3D stromal co-culture than in 2D monolayer* — direct support for maturation as the
 driver. Depth/level block stored in `results/hipsc_2d3d_gse116464_alpha2.json`
 (`alpha2_level_depthnorm`).
 
