@@ -31,11 +31,11 @@ samples exceed the top RPMI sample. → a metabolic/oxidative-substrate medium *
 ### GSE336395 — long-term culture timecourse (does time keep raising α2?)
 | arm | α2 CPM (mean) | giant CPM | n |
 |-----|---------------|-----------|---|
-| d30 | 0.228 | — | 3 |
+| d30 | 0.221 | — | 4 |
 | d60 | 0.869 | — | 3 |
 | **d113** | **2.508** | — | 4 |
 
-**d113 / d30 = 10.95× α2** (giant 5.79× → α2 outpaces LINC load ~2×), **p=0.057**. Monotonic.
+**d113 / d30 = 11.3× α2** (giant 5.1× → α2 outpaces LINC load ~2×), **p=0.029** (exact MWU, 4v4). Monotonic.
 → sustained culture time is the **strongest** α2 lever.
 
 ### GSE312218 — MM11 medium + maturation + primary heart
@@ -74,8 +74,9 @@ MM ~1.05 · mature-ctrl ~2.4 · d113 ~2.5 · d100 ~2.8 · primary-LV (best) ~5.0
   density; Tu et al. Circulation 2026, [DOI](https://doi.org/10.1161/CIRCULATIONAHA.126.080472)), yet carry
   *less* α2 — so MM11 actively decouples/suppresses the α2/NE-MTOC program. Replicates C16 with an
   independent medium. Full analysis: `results/mm11_timepoint_resolution.md`.
-- One non-critical straggler (1 d30 rep) is still settling via a background Galaxy poll; it is a 4th rep
-  of the already-n=3 low arm and cannot move any direction. (The immature-FRDA rep has since completed.)
+- All 45/45 Tier-1 samples are now settled. The last two (a 4th d30 rep, an immature-FRDA rep) completed
+  after the first write; folding the 4th d30 rep in left direction unchanged and *strengthened* GSE336395
+  (d113/d30 11.3×, exact p 0.057→0.029).
 
 Data: `results/hipsc_mm_gse151279_level.json`, `results/hipsc_maturation_gse336395_level.json`,
 `results/hipsc_mm11_gse312218_level.json`. Candidate list: `results/alpha2_upregulation_dataset_candidates.md`.
