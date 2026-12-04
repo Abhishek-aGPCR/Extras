@@ -118,5 +118,42 @@ placed, but not a 90+ high-confidence region.
 - Sharp wet-lab test of the 2+2 model: **AKAP6 H822A/H879A should break the interaction as
   cleanly as nesprin C25A/C27A does** — a symmetric, falsifiable prediction, orthogonal to a
   zinc-chelation (EDTA/TPEN) co-IP.
+
+## Stoichiometry probe — does the 1:1 unit oligomerize? (added 2026-12-04)
+*(job JSON `af3_nesprin_akap6_585_880_stoich.json`; scored by `af3_stoich_analyze.py` →
+`af3_stoich_results.json`; model 0 of one seed each. Inter-chain min-PAE <8 Å = contact, >15 Å = none.)*
+
+**1) 2×nesprin + 2×AKAP6 + 2×Zn → two independent 1:1:1 units, no 2:2.** AF3 rebuilt the zinc
+bridge twice and kept the copies apart:
+
+| pair | min-PAE | ipTM | call |
+|------|---------|------|------|
+| nesprin A ↔ AKAP6 C (+Zn E) | 4.3 Å | 0.31 | **unit 1** |
+| nesprin B ↔ AKAP6 D (+Zn F) | 5.0 Å | 0.29 | **unit 2** |
+| nesprin A ↔ AKAP6 D (cross) | 20.2 Å | 0.13 | none |
+| nesprin B ↔ AKAP6 C (cross) | 21.3 Å | 0.12 | none |
+| nesprin A ↔ nesprin B | 27.7 Å | 0.10 | none |
+| AKAP6 C ↔ AKAP6 D | 27.6 Å | 0.07 | none |
+
+Each Zn bridges its own unit (nes↔Zn / AKAP6↔Zn ipTM 0.69–0.79) and sits ~30 Å from the other
+unit. → the **"just two copies"** outcome: AF3 does **not** build a 2:2; the zinc-bridged unit is **1:1**.
+
+**2) 2×nesprin alone → no self-association** (min-PAE 24.4 Å, ipTM 0.13). Nesprin-1α2 (1–450) is
+monomeric in AF3 — it is **not** the oligomerization driver.
+
+**3) 2×AKAP6 (585–880) alone → confident self-association** (min-PAE **1.24 Å**, ipTM **0.44**,
+ranking 0.74). The AKAP6 N-term+SR1 fragment **dimerizes** — the one positive hint for higher-order
+assembly, matching mAKAP/AKAP6's known role as the oligomeric perinuclear scaffold. *Caveat:*
+isolated spectrin repeats pack readily in AF3 and the fragment is 61% disordered, so suggestive,
+not decisive; localizing the interface to SR1 needs the model.
+
+**Synthesis.** The minimal functional unit is **1:1:1** and the 2:2:2 probe did not improve on it,
+so the zinc-bridged binding unit is **1:1**. Because nesprin does not self-associate but AKAP6-SR1
+does, any physiological multivalency is likely driven by **AKAP6/mAKAP self-association (via its
+spectrin repeats), not nesprin** — a refinement of the earlier "both are scaffolds" bet. AF3 did
+not realize AKAP6 dimerization and nesprin-binding *simultaneously* (the two AKAP6 stayed apart when
+each was nesprin-bound), so whether a **2:2** (two 1:1 units cross-linked by an AKAP6 dimer) can form
+is unresolved — more seeds or a longer AKAP6 construct would test it. Definitive stoichiometry still
+needs biophysics (SEC-MALS / native MS / mass photometry).
 - Orthogonal wet validation: the published mAKAP–nesprin-1α biochemistry + a zinc-chelation
   (EDTA/TPEN) co-IP, and a C25A/C27A nesprin mutant.

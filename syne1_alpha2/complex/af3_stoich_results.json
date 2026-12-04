@@ -1,0 +1,116 @@
+{
+  "note": "AF3 stoichiometry probe; model 0, one seed each. min-PAE<8A=contact, >15A=no contact.",
+  "job1_2to2to2": {
+    "design": "2x nesprin(1-450) + 2x AKAP6(585-880) + 2x Zn",
+    "iptm": 0.22,
+    "ptm": 0.33,
+    "ranking_score": 0.42,
+    "heterodimer_units": [
+      {
+        "a": "nesprin_A",
+        "b": "AKAP6_C",
+        "min_pae": 4.32,
+        "iptm": 0.31,
+        "call": "contact"
+      },
+      {
+        "a": "nesprin_B",
+        "b": "AKAP6_D",
+        "min_pae": 5.04,
+        "iptm": 0.29,
+        "call": "contact"
+      }
+    ],
+    "cross_unit": [
+      {
+        "a": "nesprin_A",
+        "b": "AKAP6_D",
+        "min_pae": 20.19,
+        "iptm": 0.13,
+        "call": "no-contact"
+      },
+      {
+        "a": "nesprin_B",
+        "b": "AKAP6_C",
+        "min_pae": 21.31,
+        "iptm": 0.12,
+        "call": "no-contact"
+      }
+    ],
+    "homo_pairs": [
+      {
+        "a": "nesprin_A",
+        "b": "nesprin_B",
+        "min_pae": 27.66,
+        "iptm": 0.1,
+        "call": "no-contact"
+      },
+      {
+        "a": "AKAP6_C",
+        "b": "AKAP6_D",
+        "min_pae": 27.59,
+        "iptm": 0.07,
+        "call": "no-contact"
+      }
+    ],
+    "zinc_bridges": [
+      {
+        "a": "nesprin_A",
+        "b": "Zn_E",
+        "min_pae": 5.81,
+        "iptm": 0.79,
+        "call": "contact"
+      },
+      {
+        "a": "AKAP6_C",
+        "b": "Zn_E",
+        "min_pae": 6.06,
+        "iptm": 0.76,
+        "call": "contact"
+      },
+      {
+        "a": "nesprin_B",
+        "b": "Zn_F",
+        "min_pae": 8.87,
+        "iptm": 0.69,
+        "call": "ambiguous"
+      },
+      {
+        "a": "AKAP6_D",
+        "b": "Zn_F",
+        "min_pae": 7.27,
+        "iptm": 0.7,
+        "call": "contact"
+      }
+    ],
+    "verdict": "TWO INDEPENDENT 1:1:1 UNITS \u2014 each nesprin binds one AKAP6 via its own Zn; the two units do not contact (all inter-unit min-PAE >20 A). No higher-order 2:2 assembly."
+  },
+  "job2_nesprin_selfassoc": {
+    "design": "2x nesprin(1-450)",
+    "iptm": 0.13,
+    "ranking_score": 0.31,
+    "pair": {
+      "a": "nesprin_A",
+      "b": "nesprin_B",
+      "min_pae": 24.43,
+      "iptm": 0.13,
+      "call": "no-contact"
+    },
+    "verdict": "NO self-association (min-PAE ~24 A, ipTM 0.13) \u2014 nesprin-1a2 is monomeric."
+  },
+  "job3_akap6_selfassoc": {
+    "design": "2x AKAP6(585-880)",
+    "iptm": 0.44,
+    "ranking_score": 0.74,
+    "fraction_disordered": 0.61,
+    "pair": {
+      "a": "AKAP6_A",
+      "b": "AKAP6_B",
+      "min_pae": 1.24,
+      "iptm": 0.44,
+      "call": "contact"
+    },
+    "verdict": "SELF-ASSOCIATES (min-PAE 1.24 A, ipTM 0.44) \u2014 the AKAP6 N-term+SR1 fragment dimerizes. Caveat: isolated spectrin repeats pack readily in AF3 and the fragment is 61% disordered, so suggestive not decisive."
+  },
+  "synthesis": "Minimal functional unit is 1:1:1 and the 2:2:2 probe did not improve on it, so the zinc-bridged binding unit is 1:1. nesprin does NOT self-associate; AKAP6-SR1 DOES. So any physiological multivalency is likely driven by AKAP6/mAKAP self-association (its spectrin repeats), not nesprin. AF3 did not realize AKAP6 dimerization and nesprin-binding simultaneously, so whether a 2:2 (two units cross-linked by an AKAP6 dimer) forms is unresolved. Definitive stoichiometry needs biophysics (SEC-MALS/native MS/mass photometry)."
+}
