@@ -43,6 +43,20 @@ Next option = **GSE116464** (PE, 27M, n=33): well-powered, but its 3D microtissu
 are multicellular (CM+EC+CF) so α2-share needs the pure-CM arms (CM_1-3 vs CM-only
 microtissues) to avoid non-CM giant-nesprin dilution.
 
+### α2 *level* on GSE209997 — also unmeasurable (checked 2026-12-04)
+Re-asked whether the denominator-free **LEVEL** metric (α2 reads / library size) could
+rescue this matched design the way it rescued GSE116464. It cannot — and for a deeper
+reason than the share's zero *giant denominator*: the α2 **numerator is flat zero by every
+detection method** in all 12 samples. Per the stored runs (`atlas/runs/SRR206975{34..45}.json`):
+α2-unique junction = 0 (12/12), α2 multi-mapped = 0 (12/12), α2 sequence-motif = 0 (12/12).
+The entire α2/giant junction neighborhood carries **1 read across all 12 libraries** (a single
+giant read in SRR20697543). LEVEL only helps a *healthy numerator with a distorted denominator*
+(GSE116464: non-CM giant dilution) — here there is no α2 signal to normalize. Root cause is
+library depth + 5′-poor single-end reads, not metric choice: you cannot normalize reads that were
+never sequenced. The only α2-nonspecific thing measurable in these libraries is total SYNE1
+gene-level (all isoforms pooled), and even that locus is read-sparse. **Both share and level are
+definitively closed for GSE209997.**
+
 ## GSE116464 outcome (ran 2026-12-02): well-powered — DIRECTION REVERSED vs Callaghan
 All 21 samples settled (0 errors). Pooled same-acceptor α2-share by arm
 (`results/hipsc_2d3d_gse116464_alpha2.json`):
