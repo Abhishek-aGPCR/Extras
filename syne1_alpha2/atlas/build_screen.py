@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Assemble the nesprin-1a2 upregulation screen for the viewer: every powered dataset we ran
+through the a2-junction pipeline, with per-arm a2 LEVEL (CPM) AND AKAP6 (the NE-MTOC partner)
+pulled from the same alignments, so the viewer can show whether AKAP6 tracks a2 across conditions.
+
+AKAP6 fields come straight from each run JSON's stored `akap6` block (alpha_marker = mAKAPalpha
+exon3->exon4; total = shared exon4->exon5; beta = total - alpha = the muscle/cardiac mAKAPbeta
+isoform that binds nesprin-1a). uniq_mapped comes from each dataset's *_level.json per_sample.
+Output: results/alpha2_upregulation_screen.json (loaded by scripts/08_build_html.py).
+Usage: python3 atlas/build_screen.py
+"""
+import json, glob
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RES = HERE.parent / "results"
+RUNS = HERE / "runs"
+
+# dataset registry: level JSON + metadata + arm order + the stat-tested contrast
+DATASETS = [
+    dict(level="hipsc_maturation_gse336395_level.json", geo="GSE336395", tier="1",
+         lever="Culture time (d30 -> d113)", cls="time",
+         question="Does sustained culture time keep raising a2?",
+         verdict="RAISES - the strongest lever, 11.3x (p=0.029)", kind="up",
+         arm_order=["d30", "d60", "d113"], ref="d30", test="d113"),
+    dict(level="hipsc_mm_gse151279_level.json", geo="GSE151279", tier="1",
+         lever="Metabolic-maturation medium (Feyen MM)", cls="medium",
+         question="Does a metabolic maturation medium raise or suppress a2?",
+         verdict="RAISES - MM 2.2x over RPMI/B27 (p=0.057)", kind="up",
+         arm_order=["baseline_d21", "RPMI_d41", "MM_d41"], ref="RPMI_d41", test="MM_d41"),
+    dict(level="hipsc_mm11_gse312218_level.json", geo="GSE312218", tier="1",
+         lever="MM11 adult-metabolism medium + age + primary heart", cls="medium",
+         question="Adult-metabolism medium: raise or suppress? (+ adult-heart ceiling)",
+         verdict="MM11 SUPPRESSES (0.19 vs matched d35 1.11); age raises (d100 2.67)", kind="mixed",
+         arm_order=["MM11", "d35", "d100", "immature_ctrl", "mature_ctrl",
+                    "primary_RV", "primary_LV", "immature_FRDA", "mature_FRDA"],
+         ref="d35", test="MM11"),
+    dict(level="rbfox2_dosage_gse310127_level.json", geo="GSE310127", tier="3",
+         lever="RBFOX2 dosage (control / het / null)", cls="molecular",
+         question="Does a2 scale with RBFOX2 allele dose?",
+         verdict="NO - dosage-independent (null 1.33x control, p=0.39 n.s.)", kind="flat",
+         arm_order=["control", "het", "null"], ref="control", test="null"),
+    dict(level="rbfox2_rescue_gse335623_level.json", geo="GSE335623", tier="3",
+         lever="RBFOX2 isoform overexpression (rescue)", cls="molecular",
+         question="Does RBFOX2 overexpression rescue/raise a2?",
+         verdict="NO rescue - Early(immature)-isoform OE suppresses a2 (0.07x het+FLAG)", kind="down",
+         arm_order=["WT_FLAG", "het_FLAG", "het_FOX2late", "het_FOX2early", "het_ACTN2"],
+         ref="het_FLAG", test="het_FOX2early"),
+    dict(level="tier2_cues_gse290322_level.json", geo="GSE290322", tier="2",
+         lever="Physical cues: nanopattern + electrical stim", cls="physical",
+         question="Does topography / electrical stimulation raise a2?",
+         verdict="NO significant effect (nanopattern 1.3x n.s.; e-stim adds nothing; p=0.70)", kind="flat",
+         arm_order=["MM", "MM_NP", "MM_NP_ES"], ref="MM", test="MM_NP_ES"),
+    dict(level="tier2_capacing_gse201437_level.json", geo="GSE201437", tier="2",
+         lever="Calcium x pacing (engineered heart tissue)", cls="physical",
+         question="Is pacing and/or physiological calcium an a2 lever?",
+         verdict="NO - underpowered null (shallow EHT libraries, 8/14 at a2=0)", kind="flat",
+         arm_order=["LCNP", "LCRP", "HCNP", "HCRP"], ref="LCNP", test="HCRP"),
+    dict(level="kdm5_gse250210_level.json", geo="GSE250210", tier="3",
+         lever="KDM5 inhibition (C70) - H3K4 demethylase", cls="molecular",
+         question="Does inhibiting KDM5 (maturation regulator) change a2?",
+         verdict=None, kind=None,  # filled when settled
+         arm_order=["Control", "DMSO", "C70"], ref="DMSO", test="C70"),
+]
+
+ARM_LABELS = {
+    "d30": "day 30", "d60": "day 60", "d113": "day 113",
+    "baseline_d21": "baseline d21 (immature)", "RPMI_d41": "RPMI/B27 d41", "MM_d41": "metabolic MM d41",
+    "MM11": "MM11 medium (d35)", "d35": "standard d35", "d100": "long-term d100",
+    "immature_ctrl": "immature ctrl", "mature_ctrl": "mature ctrl",
+    "primary_RV": "primary heart RV", "primary_LV": "primary heart LV",
+    "immature_FRDA": "immature FRDA", "mature_FRDA": "mature FRDA",
+    "control": "control (2 alleles)", "het": "het (1 allele)", "null": "null (0 alleles)",
+    "WT_FLAG": "WT + FLAG", "het_FLAG": "het + FLAG (baseline)",
+    "het_FOX2late": "het + RBFOX2-Late OE", "het_FOX2early": "het + RBFOX2-Early OE",
+    "het_ACTN2": "het + ACTN2 OE (ctrl)",
+    "MM": "MM (medium only)", "MM_NP": "MM + nanopattern", "MM_NP_ES": "MM + NP + e-stim",
+    "LCNP": "low Ca / no pace", "LCRP": "low Ca / ramp pace",
+    "HCNP": "high Ca / no pace", "HCRP": "high Ca / ramp pace",
+    "Control": "untreated", "DMSO": "DMSO vehicle", "C70": "C70 (KDM5i)",
+}
+
+
+def pool_akap6(per_sample):
+    """Pool AKAP6 reads per arm from each sample's stored akap6 block + level uniq_mapped."""
+    by = {}
+    for r in per_sample:
+        srr, arm, um = r["srr"], r["arm"], r.get("uniq_mapped")
+        if not um:
+            continue
+        rf = RUNS / f"{srr}.json"
+        if not rf.exists():
+            continue
+        ak = json.loads(rf.read_text()).get("akap6") or {}
+        d = by.setdefault(arm, {"alpha": 0, "total": 0, "um": 0, "n": 0})
+        d["alpha"] += ak.get("alpha_marker", 0) or 0
+        d["total"] += ak.get("total", 0) or 0
+        d["um"] += um
+        d["n"] += 1
+    out = {}
+    for arm, d in by.items():
+        um = d["um"]
+        beta = max(d["total"] - d["alpha"], 0)
+        out[arm] = dict(
+            akap6_alpha_cpm=d["alpha"] / um * 1e6, akap6_total_cpm=d["total"] / um * 1e6,
+            akap6_beta_cpm=beta / um * 1e6,
+            akap6_beta_share=(beta / d["total"]) if d["total"] else None,
+            akap6_alpha_reads=d["alpha"], akap6_total_reads=d["total"])
+    return out
+
+
+def spearman(xs, ys):
+    n = len(xs)
+    if n < 3:
+        return None
+    def ranks(v):
+        order = sorted(range(n), key=lambda i: v[i])
+        r = [0.0] * n
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            avg = (i + j) / 2 + 1
+            for k in range(i, j + 1):
+                r[order[k]] = avg
+            i = j + 1
+        return r
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / n, sum(ry) / n
+    num = sum((rx[i] - mx) * (ry[i] - my) for i in range(n))
+    den = (sum((rx[i] - mx) ** 2 for i in range(n)) * sum((ry[i] - my) ** 2 for i in range(n))) ** 0.5
+    return num / den if den else None
+
+
+def main():
+    out_datasets = []
+    all_a2, all_ak = [], []     # for the cross-condition AKAP6-vs-a2 correlation
+    for ds in DATASETS:
+        p = RES / ds["level"]
+        if not p.exists():
+            print(f"  skip (not yet): {ds['level']}")
+            continue
+        lvl = json.loads(p.read_text())
+        arms_lvl = lvl.get("arms", {})
+        if not arms_lvl:
+            print(f"  skip (no arms): {ds['level']}")
+            continue
+        ak = pool_akap6(lvl.get("per_sample", []))
+        arms = []
+        order = [a for a in ds["arm_order"] if a in arms_lvl] + [a for a in arms_lvl if a not in ds["arm_order"]]
+        for a in order:
+            x = arms_lvl[a]
+            akd = ak.get(a, {})
+            row = dict(key=a, label=ARM_LABELS.get(a, a), n=x.get("n"),
+                       alpha2_cpm=x.get("alpha2_cpm_pooled"), giant_cpm=x.get("giant_cpm_pooled"),
+                       akap6_total_cpm=akd.get("akap6_total_cpm"),
+                       akap6_beta_cpm=akd.get("akap6_beta_cpm"),
+                       akap6_alpha_cpm=akd.get("akap6_alpha_cpm"),
+                       is_ref=(a == ds["ref"]), is_test=(a == ds["test"]))
+            arms.append(row)
+            if row["alpha2_cpm"] is not None and row["akap6_total_cpm"] is not None:
+                all_a2.append(row["alpha2_cpm"]); all_ak.append(row["akap6_total_cpm"])
+        cmp = lvl.get("comparison", {})
+        # AKAP6 fold on the same contrast, to compare with the a2 fold
+        akr, akt = ak.get(ds["ref"], {}), ak.get(ds["test"], {})
+        ak_fold = (akt.get("akap6_total_cpm") / akr["akap6_total_cpm"]
+                   if akr.get("akap6_total_cpm") else None)
+        out_datasets.append(dict(
+            geo=ds["geo"], tier=ds["tier"], lever=ds["lever"], cls=ds["cls"],
+            question=ds["question"], verdict=ds["verdict"], kind=ds["kind"],
+            arms=arms, ref=ds["ref"], test=ds["test"],
+            alpha2_fold=cmp.get("fold_pooled"), giant_fold=cmp.get("giant_fold_pooled"),
+            akap6_fold=ak_fold, p_two=cmp.get("mwu_p_two_sided")))
+        print(f"  {ds['geo']:10s} arms={len(arms)} a2_fold={cmp.get('fold_pooled')} ak_fold={ak_fold}")
+
+    rho = spearman(all_a2, all_ak)
+    out = dict(
+        built=__import__("datetime").date.today().isoformat(),
+        metric=("a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). "
+                "AKAP6 total = shared exon4->exon5 junction CPM (overall mAKAP); "
+                "AKAP6-beta = total - alpha-marker = the muscle/cardiac isoform that binds nesprin-1a."),
+        n_datasets=len(out_datasets), datasets=out_datasets,
+        akap6_vs_alpha2=dict(
+            spearman_rho=rho, n_arms=len(all_a2),
+            note=("Cross-condition correlation of AKAP6-total CPM vs a2 CPM across every arm of every "
+                  "dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed.")))
+    (RES / "alpha2_upregulation_screen.json").write_text(json.dumps(out, indent=2) + "\n")
+    print(f"\nAKAP6-vs-a2 Spearman rho = {rho} over {len(all_a2)} arms")
+    print(f"wrote results/alpha2_upregulation_screen.json ({len(out_datasets)} datasets)")
+
+
+if __name__ == "__main__":
+    main()

@@ -332,6 +332,7 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
       <button role="tab" id="t-crossspecies" aria-controls="tab-crossspecies" aria-selected="false" data-tab="crossspecies">Cross-species &amp; development</button>
       <button role="tab" id="t-akap6" aria-controls="tab-akap6" aria-selected="false" data-tab="akap6">AKAP6 rewiring</button>
       <button role="tab" id="t-hipsc" aria-controls="tab-hipsc" aria-selected="false" data-tab="hipsc">hiPSC-CM maturation</button>
+      <button role="tab" id="t-screen" aria-controls="tab-screen" aria-selected="false" data-tab="screen">α2 levers</button>
       <button role="tab" id="t-primers" aria-controls="tab-primers" aria-selected="false" data-tab="primers">Primers</button>
     </nav>
 
@@ -487,6 +488,11 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
     <!-- hiPSC-CM maturation -->
     <section class="tabpanel" id="tab-hipsc" role="tabpanel" aria-labelledby="t-hipsc" hidden>
       <div id="hipscbox"></div>
+    </section>
+
+    <!-- α2 upregulation screen (levers) -->
+    <section class="tabpanel" id="tab-screen" role="tabpanel" aria-labelledby="t-screen" hidden>
+      <div id="screenbox"></div>
     </section>
 
     <!-- Primers -->
@@ -674,6 +680,7 @@ function setTab(name, push = true) {
   if (name === 'crossspecies' && !csDone) renderCrossSpeciesTab();
   if (name === 'akap6' && !akDone) renderAkap6();
   if (name === 'hipsc' && !hipscDone) renderHipsc();
+  if (name === 'screen' && !screenDone) renderScreen();
   if (name === 'primers' && !prDone) renderPrimersTab();
 }
 $$('.tabs [role="tab"]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -1673,7 +1680,7 @@ function litBlock(V) {
 /* =====================================================================
    findings tabs: key findings · cross-species · akap6 · primers
    ===================================================================== */
-let kfDone = false, csDone = false, akDone = false, prDone = false, hipscDone = false;
+let kfDone = false, csDone = false, akDone = false, prDone = false, hipscDone = false, screenDone = false;
 function csGroup(panel, name) {
   const P = (DATA.rnaseq_cross || {})[panel];
   if (!P || !P.groups || !P.groups.length) return null;
@@ -1706,6 +1713,8 @@ function renderKeyFindings() {
     `Sorted <b>72 hpf differentiating muscle</b> is almost entirely α2 (<b>${lmusc.alpha2_junction}</b> vs giant ${lmusc.giant_junction}; ${pctf(lmusc.alpha2_fraction)}) — the highest α2 share anywhere, above the adult ventricle. Yet adult skeletal muscle is ≈0: α2 marks active myogenesis, then switches off as muscle matures and is kept only by the heart.` });
   cards.push({ t: 'The AKAP6–nesprin-1α2 complex is rewired in fish', tab: 'akap6', c:
     `In zebrafish <b>akap6</b> is skeletal-muscle-biased${(akF != null && akV != null) ? ` (${akF.toFixed(1)}/${akS != null ? akS.toFixed(1) : '–'} in muscle vs ${akV.toFixed(2)} in ventricle)` : ''} while α2 is cardiac — the two partners sit in <b>different tissues</b>, and in the heart they are <b>anti-phased in time</b>${(akLH != null && akV != null) ? ` (akap6 ${akLH.toFixed(1)} in the 48 hpf larval heart → ${akV.toFixed(2)} in the adult, the mirror of α2)` : ''}, so the mammalian cardiac module is never co-assembled. Human osteoclasts${hosteo ? ` (α2 ${hosteo.alpha2_junction})` : ''} carry both partners.` });
+  if (DATA.screen) cards.push({ t: 'How to raise nesprin-1α2 — a lever screen', tab: 'screen', c:
+    `Across ${DATA.screen.n_datasets || 'several'} powered hiPSC-CM datasets, α2 is driven by <b>integrative maturation</b> — culture time (up to <b>11×</b>), 3D context and permissive media — and is <b>unmoved by single knobs</b>: metabolic-maturation media (MM11) suppress it, RBFOX2 dosage/overexpression and physical cues (e-stim, pacing, Ca²⁺, nanopattern) do nothing. <b>AKAP6</b>, the scaffold partner, is constitutively present and does <b>not</b> track α2 — so α2 is the limiting NE-MTOC part.` });
   cards.push({ t: 'SYNE1 c.23560G>T, resolved per isoform', tab: 'variant', c:
     `The patient variant is independently verified and predicted to truncate the giant isoform (PTC that escapes NMD) while sparing α2 — the codon lies in an exon α2 skips. Test any variant against every isoform in the Variant effect tab.` });
   cards.push({ t: 'Isoform-specific RT-PCR / qPCR primers', tab: 'primers', c:
@@ -1871,6 +1880,67 @@ function renderHipsc() {
     <p>Human iPSC-derived cardiomyocytes start immature (centrosomal MTOC) and acquire a <b>nuclear-envelope MTOC</b> as they mature — the step that needs nesprin-1α2 and mAKAPβ. We test this directly in public RNA-seq studies: a <b>maturation time course</b>, a <b>condition screen</b>, and <b>two independent 2D-vs-3D comparisons</b>, reading α2-share and akap6 α/β from forced splice junctions (same method as the zebrafish and cross-species tabs).</p></div>`;
 
   $('#hipscbox').innerHTML = intro + tcHTML + cdHTML + d3HTML + synth;
+}
+
+function renderScreen() {
+  screenDone = true;
+  const S = DATA.screen;
+  if (!S || !S.datasets || !S.datasets.length) {
+    $('#screenbox').innerHTML = '<div class="prose"><h2 class="section-title" style="margin-top:2px">α2 levers</h2><p class="muted">Screen data not available in this build.</p></div>';
+    return;
+  }
+  const TEAL = '#4e79a7', RED = '#e15759', GREEN = '#59a14f', GRAY = '#9c9c9c', AMBER = '#e8a33d';
+  const kindColor = { up: GREEN, down: RED, flat: GRAY, mixed: AMBER };
+  const kindLabel = { up: 'raises', down: 'suppresses', flat: 'no effect', mixed: 'mixed' };
+  const f3 = v => v == null ? '–' : (+v).toFixed(3);
+  const f2 = v => v == null ? '–' : (+v).toFixed(2);
+  const foldTxt = v => v == null ? '–' : (+v).toFixed(2) + '×';
+  const bar = (v, vmax, color) => `<td style="min-width:110px;width:28%"><div style="height:14px;border-radius:3px;background:rgba(127,127,127,.12);overflow:hidden"><div style="width:${vmax ? Math.max(1.5, (v || 0) / vmax * 100).toFixed(1) : 0}%;height:100%;background:${color}"></div></div></td>`;
+  let a2max = 0;
+  S.datasets.forEach(d => d.arms.forEach(a => { if ((a.alpha2_cpm || 0) > a2max) a2max = a.alpha2_cpm; }));
+
+  // levers ranked
+  const ord = { up: 0, mixed: 1, flat: 2, down: 3 };
+  const dsSorted = S.datasets.slice().sort((a, b) => (ord[a.kind] ?? 9) - (ord[b.kind] ?? 9));
+  const ovRows = dsSorted.map(d => {
+    const c = kindColor[d.kind] || GRAY;
+    return `<tr><td><span class="mono small">${esc(d.geo)}</span> <span class="muted small">T${esc(d.tier)}</span></td><td class="small">${esc(d.lever)}</td><td class="r mono">${foldTxt(d.alpha2_fold)}</td><td><span style="color:${c};font-weight:650">${esc(kindLabel[d.kind] || 'pending')}</span></td><td class="small muted">${esc(d.verdict || '(result pending)')}</td></tr>`;
+  }).join('');
+
+  // per-dataset detail
+  const detail = S.datasets.map(d => {
+    const rows = d.arms.map(a => {
+      const mark = a.is_test ? ' <span class="muted small">◄ test</span>' : (a.is_ref ? ' <span class="muted small">· ref</span>' : '');
+      return `<tr><td>${esc(a.label)}${mark}</td>${bar(a.alpha2_cpm, a2max, a.is_test ? RED : TEAL)}<td class="r mono" style="font-weight:600">${f3(a.alpha2_cpm)}</td><td class="r small muted">${f2(a.giant_cpm)}</td><td class="r small">${f2(a.akap6_total_cpm)}</td><td class="r small muted">${f2(a.akap6_beta_cpm)}</td><td class="r small muted">${a.n}</td></tr>`;
+    }).join('');
+    const c = kindColor[d.kind] || GRAY;
+    return `<div style="margin-top:18px"><h3 style="font-size:15px;margin:0 0 2px">${esc(d.geo)} · ${esc(d.lever)} <span class="pill" style="background:${c}22;color:${c};border:1px solid ${c}66">${esc(kindLabel[d.kind] || 'pending')}</span></h3>
+      <p class="small muted" style="margin:0 0 6px">${esc(d.question)}</p>
+      <div class="tablewrap"><table><thead><tr><th>Arm</th><th>α2 level</th><th class="r">α2 CPM</th><th class="r">giant</th><th class="r">AKAP6 tot</th><th class="r">AKAP6 β</th><th class="r">n</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small" style="margin:5px 0 0"><b>${esc(d.verdict || 'result pending')}</b></p></div>`;
+  }).join('');
+
+  // AKAP6 tracking
+  const akRows = S.datasets.map(d => `<tr><td><span class="mono small">${esc(d.geo)}</span></td><td class="small">${esc(d.lever)}</td><td class="r mono">${foldTxt(d.alpha2_fold)}</td><td class="r mono">${foldTxt(d.akap6_fold)}</td></tr>`).join('');
+  const AV = S.akap6_vs_alpha2 || {};
+  const rho = AV.spearman_rho;
+
+  $('#screenbox').innerHTML = `
+  <div class="prose"><h2 class="section-title" style="margin-top:2px">α2 levers — the upregulation screen</h2>
+    <p>Every powered intervention we ran through the α2-unique-junction pipeline, asking <b>what raises nesprin-1α2</b> — the nuclear-envelope anchor of the cardiomyocyte NE-MTOC. The readout is the <b>depth-normalized α2 level</b> (α2-unique reads per million uniquely-mapped), the denominator-free metric that is directly comparable across datasets. <b>AKAP6</b>, the NE-MTOC scaffold partner, is pulled from the same alignments and shown alongside to ask whether the two partners co-regulate.</p></div>
+  <div class="prose"><h3 style="font-size:15px;margin:14px 0 6px">Levers ranked — what moves α2</h3></div>
+  <div class="tablewrap"><table><thead><tr><th>Study</th><th>Lever</th><th class="r">α2 fold</th><th>Effect</th><th>Verdict</th></tr></thead><tbody>${ovRows}</tbody></table></div>
+  <div class="prose"><p class="small muted">Fold = stat-tested arm ÷ reference arm on the α2-level metric. <span style="color:${GREEN}">■</span> raises · <span style="color:${AMBER}">■</span> mixed · <span style="color:${GRAY}">■</span> no significant effect · <span style="color:${RED}">■</span> suppresses. The robust raisers are <b>integrative</b> (culture time, 3D context, permissive media); single molecular/physical knobs do not raise α2.</p></div>
+
+  <div class="prose"><h3 style="font-size:15px;margin:22px 0 2px">Per-dataset detail</h3>
+    <p class="small muted">α2 bars on a common scale (top = ${a2max.toFixed(2)} CPM). <span style="color:${RED}">■</span> = stat-tested arm. AKAP6 tot = shared-junction CPM; AKAP6 β = muscle/cardiac isoform (total − α-marker), the nesprin-1α partner.</p></div>
+  ${detail}
+
+  <div class="prose"><h2 class="section-title" style="margin-top:24px">Does AKAP6 track α2?</h2>
+    <p><b>No — AKAP6 is constitutively present in iPSC-CMs and does not co-regulate with α2.</b> Within every dataset the AKAP6 fold stays near 1 (0.6–1.1×) while α2 swings from 0.07× to 11×: when culture time drives α2 up <b>11×</b> (GSE336395) AKAP6 is flat (0.99×); when MM11 medium or RBFOX2-Early overexpression suppress α2, AKAP6 barely moves. Across all ${AV.n_arms || ''} arms the rank correlation is only moderate (Spearman ρ ≈ ${rho != null ? (+rho).toFixed(2) : '–'}), and that is carried by shared library-depth differences <i>between</i> datasets, not by co-regulation <i>within</i> a condition.</p>
+    <p>So of the NE-MTOC's two parts, <b>nesprin-1α2 (the nuclear-envelope anchor) is the regulated, maturation-gated, limiting component; AKAP6 (the scaffold) is already there.</b> The actionable step for assembling the NE-MTOC is to raise α2 — AKAP6 is not the bottleneck in cardiomyocytes.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>Study</th><th>Lever</th><th class="r">α2 fold</th><th class="r">AKAP6 fold</th></tr></thead><tbody>${akRows}</tbody></table></div>
+  <div class="prose"><p class="small muted" style="margin-top:10px">${esc(S.metric || '')} Built ${esc(S.built || '')}.</p></div>`;
 }
 
 function primerTableHTML(pairs, revLabel) {
