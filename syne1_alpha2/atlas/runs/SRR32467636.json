@@ -22,7 +22,37 @@
     },
     "known_sj": {
       "id": "40160950115d555ed2c4137b5400ee6b"
+    },
+    "star": {
+      "job": "4838ba20a6d867657a7f1c2f57952d5a",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555ee6979a943eb947be",
+        "40160950115d555eeeaff76c8119e6d2",
+        "40160950115d555ec12abec0f85c3727"
+      ],
+      "sj_id": "40160950115d555eeeaff76c8119e6d2"
     }
   },
-  "created": "2026-12-04T19:00:01Z"
+  "created": "2026-12-04T19:00:01Z",
+  "result": {
+    "alpha2_unique": 17,
+    "alpha2_multi": 0,
+    "alpha2_motif": 4,
+    "giant_unique": 43,
+    "giant_multi": 0,
+    "giant_motif": 2,
+    "alpha2_share_unique": 0.2833333333333333,
+    "junction_reads_total": 60
+  },
+  "akap6": {
+    "alpha_marker": 75,
+    "alpha_marker_qc": 4,
+    "total": 151,
+    "beta": 76,
+    "alpha_share": 0.4966887417218543,
+    "beta_share": 0.5033112582781457
+  },
+  "completed": "2026-12-04T20:08:30Z"
 }
