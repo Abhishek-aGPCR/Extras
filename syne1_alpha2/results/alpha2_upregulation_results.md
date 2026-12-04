@@ -66,11 +66,16 @@ MM ~1.05 · mature-ctrl ~2.4 · d113 ~2.5 · d100 ~2.8 · primary-LV (best) ~5.0
 ## Caveats
 - Small n per arm (2–4); the two headline folds are p≈0.057 (direction clean, exact test underpowered).
 - Primary heart noisy: n=2/chamber, one LV library at 0.0 CPM (likely technical dropout).
-- **MM11 flag:** low α2 may reflect an early harvest rather than active suppression — the sample titles
-  carry no timepoint; needs the paper's protocol to settle suppression vs timing. The C16 precedent,
-  though, makes genuine decoupling plausible.
-- Two non-critical stragglers (1 d30 rep, 1 immature-FRDA rep) were still finishing at write time; they
-  do not affect any arm's direction (d30 already n=3; FRDA non-central).
+- **MM11 flag — RESOLVED (not a caveat): active, α2-specific suppression, not early harvest.**
+  BioSample metadata shows MM11 = `MM11 (35 days)` vs `Standard culture (35 days)` in the *same three
+  lines* — timepoint- and line-matched, both 35 d. At matched time MM11 has 5.8× less α2 (0.19 vs 1.11)
+  while giant-nesprin is unchanged (0.57 vs 0.65) at matched depth → α2-isoform-specific. And MM11 cells
+  are *more* mature than standard-d35 (adult-like metabolism + rod-like morphology + increased sarcomere
+  density; Tu et al. Circulation 2026, [DOI](https://doi.org/10.1161/CIRCULATIONAHA.126.080472)), yet carry
+  *less* α2 — so MM11 actively decouples/suppresses the α2/NE-MTOC program. Replicates C16 with an
+  independent medium. Full analysis: `results/mm11_timepoint_resolution.md`.
+- One non-critical straggler (1 d30 rep) is still settling via a background Galaxy poll; it is a 4th rep
+  of the already-n=3 low arm and cannot move any direction. (The immature-FRDA rep has since completed.)
 
 Data: `results/hipsc_mm_gse151279_level.json`, `results/hipsc_maturation_gse336395_level.json`,
 `results/hipsc_mm11_gse312218_level.json`. Candidate list: `results/alpha2_upregulation_dataset_candidates.md`.
