@@ -1,0 +1,14 @@
+{
+  "srr": "SRR36061716",
+  "species": "human",
+  "layout": "paired",
+  "known": true,
+  "history_id": "11ac94870d0bb33a505d8b6277c02105",
+  "steps": {
+    "fasterq": {
+      "job": "4838ba20a6d867650e38b5badd69603b",
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+    }
+  },
+  "created": "2026-12-04T14:48:09Z"
+}
