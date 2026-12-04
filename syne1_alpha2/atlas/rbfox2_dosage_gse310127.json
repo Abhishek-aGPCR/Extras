@@ -1,0 +1,76 @@
+{
+  "study": "PRJNA1365176",
+  "geo": "GSE310127",
+  "species": "human",
+  "layout": "paired",
+  "title": "RBFOX2 dosage ladder (control/het/null) in hiPSC-CMs (GSE310127)",
+  "citation": "RBFOX2 dosage series in human iPSC-cardiomyocytes (GSE310127, PRJNA1365176).",
+  "note": "Clean allele-dose series control(2) -> het(1) -> null(0). Question: does the alpha2 junction scale with RBFOX2 dosage? Independent differentiations.",
+  "samples": [
+    {
+      "srr": "SRR36061714",
+      "title": "CTRL_rep1",
+      "arm": "control"
+    },
+    {
+      "srr": "SRR36061715",
+      "title": "CTRL_rep2",
+      "arm": "control"
+    },
+    {
+      "srr": "SRR36061716",
+      "title": "CTRL_rep3",
+      "arm": "control"
+    },
+    {
+      "srr": "SRR36061709",
+      "title": "het_rep4",
+      "arm": "het"
+    },
+    {
+      "srr": "SRR36061710",
+      "title": "het_rep3",
+      "arm": "het"
+    },
+    {
+      "srr": "SRR36061711",
+      "title": "het_rep2",
+      "arm": "het"
+    },
+    {
+      "srr": "SRR36061712",
+      "title": "het_rep5",
+      "arm": "het"
+    },
+    {
+      "srr": "SRR36061713",
+      "title": "het_rep1",
+      "arm": "het"
+    },
+    {
+      "srr": "SRR36061704",
+      "title": "null_rep5",
+      "arm": "null"
+    },
+    {
+      "srr": "SRR36061705",
+      "title": "null_rep4",
+      "arm": "null"
+    },
+    {
+      "srr": "SRR36061706",
+      "title": "null_rep3",
+      "arm": "null"
+    },
+    {
+      "srr": "SRR36061707",
+      "title": "null_rep2",
+      "arm": "null"
+    },
+    {
+      "srr": "SRR36061708",
+      "title": "null_rep1",
+      "arm": "null"
+    }
+  ]
+}
