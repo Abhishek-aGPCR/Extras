@@ -7,7 +7,21 @@
   "steps": {
     "fasterq": {
       "job": "4838ba20a6d867654bb004f895e115de",
-      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555e7af868574669de07"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e0ff96799be49538e"
+        }
+      }
+    },
+    "known_sj": {
+      "id": "40160950115d555ed2c4137b5400ee6b"
     }
   },
   "created": "2026-12-04T19:00:01Z"
