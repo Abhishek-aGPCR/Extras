@@ -60,7 +60,10 @@ DATASETS = [
     dict(level="kdm5_gse250210_level.json", geo="GSE250210", tier="3",
          lever="KDM5 inhibition (C70) - H3K4 demethylase", cls="molecular",
          question="Does inhibiting KDM5 (maturation regulator) change a2?",
-         verdict=None, kind=None,  # filled when settled
+         verdict=("NO - uninformative a2 floor: a2 <=0.13 CPM in every arm (immature iPSC-CMs at "
+                  "~30M depth, mAKAPbeta~0). C70/DMSO 1.32x p=1.0; and KDM5 DRIVES maturation, so "
+                  "inhibiting it is the wrong direction to raise a2"),
+         kind="flat",
          arm_order=["Control", "DMSO", "C70"], ref="DMSO", test="C70"),
 ]
 

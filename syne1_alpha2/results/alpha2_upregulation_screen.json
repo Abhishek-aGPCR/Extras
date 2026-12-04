@@ -1,7 +1,7 @@
 {
   "built": "2026-12-04",
   "metric": "a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). AKAP6 total = shared downstream junction (exon7->exon8) CPM = overall mAKAP (alpha+beta); AKAP6-beta (muscle/cardiac mAKAPbeta, the nesprin-1a partner) = total - alpha-marker (exon3->exon4, the alpha-only junction upstream of the beta start). The two junctions differ in mappability, so the absolute alpha-vs-beta split within a sample is approximate; the robust readout is each junction's fold across arms (same junctions, matched depth).",
-  "n_datasets": 7,
+  "n_datasets": 8,
   "datasets": [
     {
       "geo": "GSE336395",
@@ -488,12 +488,66 @@
       "akap6_fold": 0.7116885180145224,
       "akap6_beta_fold": null,
       "p_two": 0.8857
+    },
+    {
+      "geo": "GSE250210",
+      "tier": "3",
+      "lever": "KDM5 inhibition (C70) - H3K4 demethylase",
+      "cls": "molecular",
+      "question": "Does inhibiting KDM5 (maturation regulator) change a2?",
+      "verdict": "NO - uninformative a2 floor: a2 <=0.13 CPM in every arm (immature iPSC-CMs at ~30M depth, mAKAPbeta~0). C70/DMSO 1.32x p=1.0; and KDM5 DRIVES maturation, so inhibiting it is the wrong direction to raise a2",
+      "kind": "flat",
+      "arms": [
+        {
+          "key": "Control",
+          "label": "untreated",
+          "n": 3,
+          "alpha2_cpm": 0.08506170205743843,
+          "giant_cpm": 0.7868207440313054,
+          "akap6_total_cpm": 2.9027305827100864,
+          "akap6_beta_cpm": 0.13822526584333744,
+          "akap6_alpha_cpm": 2.7645053168667486,
+          "is_ref": false,
+          "is_test": false
+        },
+        {
+          "key": "DMSO",
+          "label": "DMSO vehicle",
+          "n": 3,
+          "alpha2_cpm": 0.04113695551768442,
+          "giant_cpm": 0.8227391103536883,
+          "akap6_total_cpm": 2.4065118977845383,
+          "akap6_beta_cpm": 0.0,
+          "akap6_alpha_cpm": 2.6841863475289083,
+          "is_ref": true,
+          "is_test": false
+        },
+        {
+          "key": "C70",
+          "label": "C70 (KDM5i)",
+          "n": 3,
+          "alpha2_cpm": 0.054278953027930364,
+          "giant_cpm": 0.7327658658770599,
+          "akap6_total_cpm": 4.288037289206499,
+          "akap6_beta_cpm": 0.0,
+          "akap6_alpha_cpm": 4.9122452490276975,
+          "is_ref": false,
+          "is_test": true
+        }
+      ],
+      "ref": "DMSO",
+      "test": "C70",
+      "alpha2_fold": 1.3194693760114629,
+      "giant_fold": 0.8906418288077376,
+      "akap6_fold": 1.7818475334171893,
+      "akap6_beta_fold": null,
+      "p_two": 1.0
     }
   ],
   "akap6_vs_alpha2": {
-    "spearman_rho": 0.5773081201334817,
-    "spearman_beta_rho": 0.37102162589704357,
-    "n_arms": 30,
+    "spearman_rho": 0.5364304812834224,
+    "spearman_beta_rho": 0.4814201589048808,
+    "n_arms": 33,
     "note": "Cross-condition correlation of AKAP6 CPM vs a2 CPM across every arm of every dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed. The muscle-isoform beta correlation (spearman_beta_rho) is the biologically pointed one, and it is LOWER than total -- isolating the muscle isoform strips out the neuronal alpha-marker that merely tracks library depth between datasets."
   }
 }

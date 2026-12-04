@@ -1,0 +1,151 @@
+{
+  "sheet": "atlas/kdm5_gse250210.json",
+  "metric": "alpha2 reads per million uniquely-mapped (STAR Log.final.out)",
+  "arms": {
+    "C70": {
+      "n": 3,
+      "alpha2_sum": 4,
+      "giant_sum": 54,
+      "uniq_mapped_mean": 24564463.0,
+      "alpha2_cpm_pooled": 0.054278953027930364,
+      "giant_cpm_pooled": 0.7327658658770599,
+      "alpha2_cpm_mean": 0.0710104321355363,
+      "alpha2_cpm_sd": 0.0380669915378592,
+      "alpha2_cpm_persample": [
+        0.12256503116706179,
+        0.058658342343987945,
+        0.03180792289555919
+      ]
+    },
+    "DMSO": {
+      "n": 3,
+      "alpha2_sum": 4,
+      "giant_sum": 80,
+      "uniq_mapped_mean": 32412056.666666668,
+      "alpha2_cpm_pooled": 0.04113695551768442,
+      "giant_cpm_pooled": 0.8227391103536883,
+      "alpha2_cpm_mean": 0.04351296245712478,
+      "alpha2_cpm_sd": 0.061536621645897176,
+      "alpha2_cpm_persample": [
+        0.13053888737137434,
+        0.0,
+        0.0
+      ]
+    },
+    "Control": {
+      "n": 3,
+      "alpha2_sum": 8,
+      "giant_sum": 74,
+      "uniq_mapped_mean": 31349792.0,
+      "alpha2_cpm_pooled": 0.08506170205743843,
+      "giant_cpm_pooled": 0.7868207440313054,
+      "alpha2_cpm_mean": 0.08499702153463004,
+      "alpha2_cpm_sd": 0.04037093707488588,
+      "alpha2_cpm_persample": [
+        0.032512325585190974,
+        0.0917782195233443,
+        0.13070051949535486
+      ]
+    }
+  },
+  "per_sample": [
+    {
+      "srr": "SRR24011030",
+      "arm": "C70",
+      "alpha2_unique": 1,
+      "giant_unique": 8,
+      "uniq_mapped": 8158934.0,
+      "input_reads": 11158434.0,
+      "alpha2_cpm": 0.12256503116706179,
+      "giant_cpm": 0.9805202493364943
+    },
+    {
+      "srr": "SRR24011029",
+      "arm": "C70",
+      "alpha2_unique": 2,
+      "giant_unique": 25,
+      "uniq_mapped": 34095747.0,
+      "input_reads": 47328183.0,
+      "alpha2_cpm": 0.058658342343987945,
+      "giant_cpm": 0.7332292792998494
+    },
+    {
+      "srr": "SRR24011028",
+      "arm": "C70",
+      "alpha2_unique": 1,
+      "giant_unique": 21,
+      "uniq_mapped": 31438708.0,
+      "input_reads": 42835493.0,
+      "alpha2_cpm": 0.03180792289555919,
+      "giant_cpm": 0.6679663808067431
+    },
+    {
+      "srr": "SRR24011033",
+      "arm": "DMSO",
+      "alpha2_unique": 4,
+      "giant_unique": 25,
+      "uniq_mapped": 30642210.0,
+      "input_reads": 41628228.0,
+      "alpha2_cpm": 0.13053888737137434,
+      "giant_cpm": 0.8158680460710895
+    },
+    {
+      "srr": "SRR24011032",
+      "arm": "DMSO",
+      "alpha2_unique": 0,
+      "giant_unique": 25,
+      "uniq_mapped": 31616662.0,
+      "input_reads": 42331309.0,
+      "alpha2_cpm": 0.0,
+      "giant_cpm": 0.7907223096479951
+    },
+    {
+      "srr": "SRR24011031",
+      "arm": "DMSO",
+      "alpha2_unique": 0,
+      "giant_unique": 30,
+      "uniq_mapped": 34977298.0,
+      "input_reads": 47240514.0,
+      "alpha2_cpm": 0.0,
+      "giant_cpm": 0.8576991853401599
+    },
+    {
+      "srr": "SRR24011036",
+      "arm": "Control",
+      "alpha2_unique": 1,
+      "giant_unique": 28,
+      "uniq_mapped": 30757566.0,
+      "input_reads": 40938355.0,
+      "alpha2_cpm": 0.032512325585190974,
+      "giant_cpm": 0.9103451163853472
+    },
+    {
+      "srr": "SRR24011035",
+      "arm": "Control",
+      "alpha2_unique": 3,
+      "giant_unique": 21,
+      "uniq_mapped": 32687494.0,
+      "input_reads": 44612715.0,
+      "alpha2_cpm": 0.0917782195233443,
+      "giant_cpm": 0.6424475366634101
+    },
+    {
+      "srr": "SRR24011034",
+      "arm": "Control",
+      "alpha2_unique": 4,
+      "giant_unique": 25,
+      "uniq_mapped": 30604316.0,
+      "input_reads": 41118103.0,
+      "alpha2_cpm": 0.13070051949535486,
+      "giant_cpm": 0.8168782468459678
+    }
+  ],
+  "comparison": {
+    "ref": "DMSO",
+    "test": "C70",
+    "fold_pooled": 1.3194693760114629,
+    "giant_fold_pooled": 0.8906418288077376,
+    "mwu_p_two_sided": 1.0,
+    "mwu_p_one_sided": 0.5
+  }
+}
