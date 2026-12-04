@@ -40,6 +40,9 @@ AF3 predicts, reproducibly across all five seeds, that **a single Zn²⁺ ion co
 nesprin-1α2 CxCD motif (C25/C27) in the α2-unique N-terminus bridges nesprin-1α2 to the first
 spectrin repeat of AKAP6/mAKAP.** The interaction is a **metal bridge**, not a large protein–
 protein interface, which is why the global ipTM stays modest while the min-PAE is decisive.
+(This holds *with only AKAP6's first spectrin repeat modeled*; a longer AKAP6 construct
+reveals an additional SR-extended interface — see "Longer AKAP6" below — so the modest-ipTM /
+small-interface picture is partly a truncation effect of the 585–880 construct.)
 Three independent perturbations — removing the zinc, mutating the CxCD cysteines, and deleting
 the α2 N-terminus — each dismantle the contact, and they converge on the same site. This
 corroborates (a) the experimental finding that nesprin-1α2 binds AKAP6's first SR and needs
@@ -157,3 +160,30 @@ is unresolved — more seeds or a longer AKAP6 construct would test it. Definiti
 needs biophysics (SEC-MALS / native MS / mass photometry).
 - Orthogonal wet validation: the published mAKAP–nesprin-1α biochemistry + a zinc-chelation
   (EDTA/TPEN) co-IP, and a C25A/C27A nesprin mutant.
+
+## Longer AKAP6 (585–1180) — the 1:1 interface is zinc-anchored *and* extended (added 2026-12-04)
+*(`af3_output/nesWT_AKAP6_585_1180_Zn/model_0_summary_confidences.json`; 1 nesprin + 1 AKAP6
+585–1180 (~596 aa, spanning several more spectrin repeats) + 1 Zn, model 0.)* Extending AKAP6
+beyond SR1 sharply raises the interface confidence while keeping the zinc bridge intact:
+
+| metric | AKAP6 585–880 (SR1 only) | AKAP6 585–1180 (longer) |
+|--------|--------------------------|-------------------------|
+| nesprin–AKAP6 ipTM | 0.29 | **0.50** |
+| nesprin–AKAP6 min-PAE | 2.7 Å | **1.7 Å** |
+| overall ipTM | 0.29 | **0.50** |
+| ranking_score | 0.52 | **0.67** |
+| nesprin–Zn / AKAP6–Zn ipTM | 0.88 / 0.88 | 0.86 / **0.93** |
+| fraction disordered | 0.38 | 0.33 |
+
+The **zinc bridge is preserved** (AKAP6↔Zn ipTM rises to 0.93; both metal PAEs stay 2–3 Å), but the
+**protein–protein interface roughly doubles in confidence** (ipTM 0.29 → 0.50, min-PAE 2.7 → 1.7 Å,
+ranking 0.52 → 0.67). Because ipTM rewards buried interface *area*, the longer AKAP6 makes
+**additional spectrin-repeat contacts with nesprin beyond the zinc point** — a **zinc-anchored,
+SR-extended interface**, not a bare metal staple. The SR1-only construct under-represented it (its
+low ipTM was a truncation artifact — the reason we read min-PAE, not ipTM, for the short run).
+
+**Caveats.** Still 1:1:1 — this tests the *extent* of the single-unit interface, not 2:2. ipTM
+rewards interface size and isolated spectrin repeats pack readily in AF3, so some gain could be
+generic SR packing — but the zinc staying coordinated *and* the interface tightening to 1.7 Å argue
+for a specific, zinc-anchored arrangement. Model 0 / one seed; more seeds, and reading which SRs
+contact nesprin from the model, would firm it up.
