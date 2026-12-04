@@ -23,7 +23,7 @@ signal runs the *wrong* way: forcing the **immature (Early) RBFOX2 isoform** sup
 |---|---|---|
 | **P1** dosage: if α2 is RBFOX2-dependent, α2 falls control > het > null (monotonic) | control 0.180 → het 0.159 → **null 0.240** (not monotonic; null highest) | **REFUTED** |
 | **P2** rescue: het+FLAG low vs WT; RBFOX2-OE rescues (raises) α2 | het 0.272 vs WT 0.316 (barely); **no** OE arm raises α2 | **REFUTED** |
-| P2a *(favored)*: **Early**-isoform rescue → α2 a direct RBFOX2 **AS target** | Early-OE gives the **lowest** α2 (0.09× het+FLAG) — reversed | **REFUTED** |
+| P2a *(favored)*: **Early**-isoform rescue → α2 a direct RBFOX2 **AS target** | Early-OE gives the **lowest** α2 (0.07× het+FLAG) — reversed | **REFUTED** |
 | **P0** null: α2 unchanged across dosage/rescue → α2 is **RBFOX2-independent** | dosage flat; no rescue; only an Early-OE *suppression* | **SUPPORTED** |
 
 ## Dataset 1 — GSE310127: allele-dose ladder (loss of function)
@@ -43,15 +43,14 @@ Clean control(2 alleles) → het(1) → null(0) series, independent differentiat
 ## Dataset 2 — GSE335623: isoform-specific OE rescue (gain of function)
 
 WTC-11 iPSC-CMs: WT or RBFOX2-het, each ± a transgene (empty FLAG, RBFOX2-Late, RBFOX2-Early, or ACTN2
-as an overexpression-specificity control). 19/20 settled (one het_FOX2early rep was a persistent
-fasterq straggler; the arm is already unambiguously at the floor, so it cannot change the verdict).
+as an overexpression-specificity control). All 20/20 settled.
 
 | arm | n | α2 CPM | giant CPM | α2 fold vs het+FLAG | giant fold |
 |-----|---|--------|-----------|---------------------|-----------|
 | WT + FLAG | 4 | 0.316 | 0.726 | 1.16× | 0.51× |
 | **het + FLAG** (baseline) | 4 | 0.272 | 1.417 | 1.00× | 1.00× |
 | het + RBFOX2-**Late** OE | 4 | 0.084 | 1.182 | 0.31× | 0.83× |
-| het + RBFOX2-**Early** OE | 3 | **0.024** | 1.028 | **0.09×** | 0.73× |
+| het + RBFOX2-**Early** OE | 4 | **0.018** | 0.893 | **0.07×** | 0.63× |
 | het + ACTN2 OE (OE control) | 4 | 0.096 | 1.122 | 0.35× | 0.79× |
 
 Reading the arms:
@@ -60,8 +59,8 @@ Reading the arms:
 - **No arm rescues α2 — every OE arm lowers it.** There is a *generic overexpression penalty*: the
   irrelevant ACTN2 transgene alone cuts α2 to 0.35× (more than it cuts giant, 0.79×).
 - **RBFOX2-Late-OE ≈ the OE control** (0.31× vs 0.35×) → no Late-specific effect on α2.
-- **RBFOX2-Early-OE suppresses α2 ~3.7× *below* the OE control** (0.024 vs 0.096 CPM), and does so
-  **α2-specifically** — α2 falls to 0.09× while giant only falls to 0.73×.
+- **RBFOX2-Early-OE suppresses α2 ~5× *below* the OE control** (0.018 vs 0.096 CPM), and does so
+  **α2-specifically** — α2 falls to 0.07× while giant falls only to 0.63× (α2/giant share ~9× down).
   het_FOX2early vs het+FLAG **p=1.0** (floor-level counts, underpowered), but the direction is clear and
   the opposite of a rescue.
 
