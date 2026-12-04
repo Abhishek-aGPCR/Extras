@@ -1,0 +1,172 @@
+{
+  "sheet": "atlas/hipsc_maturation_gse336395.json",
+  "metric": "alpha2 reads per million uniquely-mapped (STAR Log.final.out)",
+  "arms": {
+    "d30": {
+      "n": 3,
+      "alpha2_sum": 26,
+      "giant_sum": 54,
+      "uniq_mapped_mean": 38124132.333333336,
+      "alpha2_cpm_pooled": 0.22732757799943634,
+      "giant_cpm_pooled": 0.4721418927680601,
+      "alpha2_cpm_mean": 0.22782245729989112,
+      "alpha2_cpm_sd": 0.10457019475534308,
+      "alpha2_cpm_persample": [
+        0.10065670193836876,
+        0.35678148846382735,
+        0.22602918149747722
+      ]
+    },
+    "d60": {
+      "n": 3,
+      "alpha2_sum": 107,
+      "giant_sum": 146,
+      "uniq_mapped_mean": 41654817.333333336,
+      "alpha2_cpm_pooled": 0.8562435019520591,
+      "giant_cpm_pooled": 1.168332255000006,
+      "alpha2_cpm_mean": 0.8688695557046375,
+      "alpha2_cpm_sd": 0.5235143570031535,
+      "alpha2_cpm_persample": [
+        1.4021559096959126,
+        1.0469793117714556,
+        0.15747344564654425
+      ]
+    },
+    "d113": {
+      "n": 4,
+      "alpha2_sum": 395,
+      "giant_sum": 434,
+      "uniq_mapped_mean": 39669870.0,
+      "alpha2_cpm_pooled": 2.48929477207765,
+      "giant_cpm_pooled": 2.7350732432448104,
+      "alpha2_cpm_mean": 2.5084256121843906,
+      "alpha2_cpm_sd": 0.3265835302639852,
+      "alpha2_cpm_persample": [
+        2.8134757045822374,
+        2.803712489163985,
+        2.390156924045593,
+        2.0263573309457468
+      ]
+    }
+  },
+  "per_sample": [
+    {
+      "srr": "SRR39296864",
+      "arm": "d30",
+      "alpha2_unique": 4,
+      "giant_unique": 14,
+      "uniq_mapped": 39739033.0,
+      "input_reads": 42830366.0,
+      "alpha2_cpm": 0.10065670193836876,
+      "giant_cpm": 0.3522984567842906
+    },
+    {
+      "srr": "SRR39296865",
+      "arm": "d30",
+      "alpha2_unique": 0,
+      "giant_unique": 0,
+      "uniq_mapped": null,
+      "input_reads": null,
+      "alpha2_cpm": null,
+      "giant_cpm": null
+    },
+    {
+      "srr": "SRR39296866",
+      "arm": "d30",
+      "alpha2_unique": 14,
+      "giant_unique": 19,
+      "uniq_mapped": 39239704.0,
+      "input_reads": 41923693.0,
+      "alpha2_cpm": 0.35678148846382735,
+      "giant_cpm": 0.48420344862948
+    },
+    {
+      "srr": "SRR39296867",
+      "arm": "d30",
+      "alpha2_unique": 8,
+      "giant_unique": 21,
+      "uniq_mapped": 35393660.0,
+      "input_reads": 37751822.0,
+      "alpha2_cpm": 0.22602918149747722,
+      "giant_cpm": 0.5933266014308778
+    },
+    {
+      "srr": "SRR39296861",
+      "arm": "d60",
+      "alpha2_unique": 62,
+      "giant_unique": 66,
+      "uniq_mapped": 44217622.0,
+      "input_reads": 49603483.0,
+      "alpha2_cpm": 1.4021559096959126,
+      "giant_cpm": 1.4926175812891975
+    },
+    {
+      "srr": "SRR39296862",
+      "arm": "d60",
+      "alpha2_unique": 38,
+      "giant_unique": 54,
+      "uniq_mapped": 36294891.0,
+      "input_reads": 40776763.0,
+      "alpha2_cpm": 1.0469793117714556,
+      "giant_cpm": 1.4878127062015423
+    },
+    {
+      "srr": "SRR39296863",
+      "arm": "d60",
+      "alpha2_unique": 7,
+      "giant_unique": 26,
+      "uniq_mapped": 44451939.0,
+      "input_reads": 47636786.0,
+      "alpha2_cpm": 0.15747344564654425,
+      "giant_cpm": 0.5849013695443072
+    },
+    {
+      "srr": "SRR39296857",
+      "arm": "d113",
+      "alpha2_unique": 92,
+      "giant_unique": 119,
+      "uniq_mapped": 32699767.0,
+      "input_reads": 37030985.0,
+      "alpha2_cpm": 2.8134757045822374,
+      "giant_cpm": 3.6391696613618074
+    },
+    {
+      "srr": "SRR39296858",
+      "arm": "d113",
+      "alpha2_unique": 126,
+      "giant_unique": 149,
+      "uniq_mapped": 44940414.0,
+      "input_reads": 49975620.0,
+      "alpha2_cpm": 2.803712489163985,
+      "giant_cpm": 3.315501276868522
+    },
+    {
+      "srr": "SRR39296859",
+      "arm": "d113",
+      "alpha2_unique": 84,
+      "giant_unique": 35,
+      "uniq_mapped": 35144136.0,
+      "input_reads": 40611640.0,
+      "alpha2_cpm": 2.390156924045593,
+      "giant_cpm": 0.9958987183523307
+    },
+    {
+      "srr": "SRR39296860",
+      "arm": "d113",
+      "alpha2_unique": 93,
+      "giant_unique": 131,
+      "uniq_mapped": 45895163.0,
+      "input_reads": 50854925.0,
+      "alpha2_cpm": 2.0263573309457468,
+      "giant_cpm": 2.85433129412788
+    }
+  ],
+  "comparison": {
+    "ref": "d30",
+    "test": "d113",
+    "fold_pooled": 10.950254227772673,
+    "giant_fold_pooled": 5.7929052370457965,
+    "mwu_p_two_sided": 0.0571,
+    "mwu_p_one_sided": 0.0286
+  }
+}
