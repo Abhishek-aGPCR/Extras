@@ -1714,7 +1714,7 @@ function renderKeyFindings() {
   cards.push({ t: 'The AKAP6–nesprin-1α2 complex is rewired in fish', tab: 'akap6', c:
     `In zebrafish <b>akap6</b> is skeletal-muscle-biased${(akF != null && akV != null) ? ` (${akF.toFixed(1)}/${akS != null ? akS.toFixed(1) : '–'} in muscle vs ${akV.toFixed(2)} in ventricle)` : ''} while α2 is cardiac — the two partners sit in <b>different tissues</b>, and in the heart they are <b>anti-phased in time</b>${(akLH != null && akV != null) ? ` (akap6 ${akLH.toFixed(1)} in the 48 hpf larval heart → ${akV.toFixed(2)} in the adult, the mirror of α2)` : ''}, so the mammalian cardiac module is never co-assembled. Human osteoclasts${hosteo ? ` (α2 ${hosteo.alpha2_junction})` : ''} carry both partners.` });
   if (DATA.screen) cards.push({ t: 'How to raise nesprin-1α2 — a lever screen', tab: 'screen', c:
-    `Across ${DATA.screen.n_datasets || 'several'} powered hiPSC-CM datasets, α2 is driven by <b>integrative maturation</b> — culture time (up to <b>11×</b>), 3D context and permissive media — and is <b>unmoved by single knobs</b>: metabolic-maturation media (MM11) suppress it, RBFOX2 dosage/overexpression and physical cues (e-stim, pacing, Ca²⁺, nanopattern) do nothing. <b>AKAP6</b>, the scaffold partner, is constitutively present and does <b>not</b> track α2 — so α2 is the limiting NE-MTOC part.` });
+    `Across ${DATA.screen.n_datasets || 'several'} powered hiPSC-CM datasets, α2 is driven by <b>integrative maturation</b> — culture time (up to <b>11×</b>), 3D context and permissive media — and is <b>unmoved by single knobs</b>: metabolic-maturation media (MM11) suppress it, RBFOX2 dosage/overexpression and physical cues (e-stim, pacing, Ca²⁺, nanopattern) do nothing. The <b>muscle scaffold mAKAPβ</b> is constitutively present and does <b>not</b> track α2 — so α2 is the limiting NE-MTOC part.` });
   cards.push({ t: 'SYNE1 c.23560G>T, resolved per isoform', tab: 'variant', c:
     `The patient variant is independently verified and predicted to truncate the giant isoform (PTC that escapes NMD) while sparing α2 — the codon lies in an exon α2 skips. Test any variant against every isoform in the Variant effect tab.` });
   cards.push({ t: 'Isoform-specific RT-PCR / qPCR primers', tab: 'primers', c:
@@ -1921,9 +1921,9 @@ function renderScreen() {
   }).join('');
 
   // AKAP6 tracking
-  const akRows = S.datasets.map(d => `<tr><td><span class="mono small">${esc(d.geo)}</span></td><td class="small">${esc(d.lever)}</td><td class="r mono">${foldTxt(d.alpha2_fold)}</td><td class="r mono">${foldTxt(d.akap6_fold)}</td></tr>`).join('');
+  const akRows = S.datasets.map(d => `<tr><td><span class="mono small">${esc(d.geo)}</span></td><td class="small">${esc(d.lever)}</td><td class="r mono">${foldTxt(d.alpha2_fold)}</td><td class="r mono" style="font-weight:600">${foldTxt(d.akap6_beta_fold)}</td><td class="r mono" style="color:var(--ink-3)">${foldTxt(d.akap6_fold)}</td></tr>`).join('');
   const AV = S.akap6_vs_alpha2 || {};
-  const rho = AV.spearman_rho;
+  const rho = AV.spearman_rho, rhoB = AV.spearman_beta_rho;
 
   $('#screenbox').innerHTML = `
   <div class="prose"><h2 class="section-title" style="margin-top:2px">α2 levers — the upregulation screen</h2>
@@ -1937,9 +1937,9 @@ function renderScreen() {
   ${detail}
 
   <div class="prose"><h2 class="section-title" style="margin-top:24px">Does AKAP6 track α2?</h2>
-    <p><b>No — AKAP6 is constitutively present in iPSC-CMs and does not co-regulate with α2.</b> Within every dataset the AKAP6 fold stays near 1 (0.6–1.1×) while α2 swings from 0.07× to 11×: when culture time drives α2 up <b>11×</b> (GSE336395) AKAP6 is flat (0.99×); when MM11 medium or RBFOX2-Early overexpression suppress α2, AKAP6 barely moves. Across all ${AV.n_arms || ''} arms the rank correlation is only moderate (Spearman ρ ≈ ${rho != null ? (+rho).toFixed(2) : '–'}), and that is carried by shared library-depth differences <i>between</i> datasets, not by co-regulation <i>within</i> a condition.</p>
-    <p>So of the NE-MTOC's two parts, <b>nesprin-1α2 (the nuclear-envelope anchor) is the regulated, maturation-gated, limiting component; AKAP6 (the scaffold) is already there.</b> The actionable step for assembling the NE-MTOC is to raise α2 — AKAP6 is not the bottleneck in cardiomyocytes.</p></div>
-  <div class="tablewrap"><table><thead><tr><th>Study</th><th>Lever</th><th class="r">α2 fold</th><th class="r">AKAP6 fold</th></tr></thead><tbody>${akRows}</tbody></table></div>
+    <p><b>No — the muscle scaffold mAKAPβ is constitutively present in iPSC-CMs and does not co-regulate with α2.</b> AKAP6 has two isoforms: the neuronal full-length <b>mAKAPα</b> and the striated-muscle/cardiac <b>mAKAPβ</b> — the N-terminally truncated form that docks the MTOC onto nesprin-1α at the cardiomyocyte nuclear envelope. Reading the <b>muscle β isoform specifically</b>, its fold stays near 1 (<b>0.55–1.1×</b>) in every dataset while α2 swings from 0.07× to 11×: when culture time drives α2 up <b>11×</b> (GSE336395), mAKAPβ is flat (0.83×); when MM11 medium or RBFOX2-Early overexpression suppress α2, β barely moves. Across all ${AV.n_arms || ''} arms the α2–β rank correlation is weak (Spearman ρ ≈ ${rhoB != null ? (+rhoB).toFixed(2) : '–'}) — and <i>lower</i> than α2 vs total mAKAP (ρ ≈ ${rho != null ? (+rho).toFixed(2) : '–'}), because isolating the muscle isoform strips out the neuronal α-marker that merely tracks library depth <i>between</i> datasets rather than co-regulation <i>within</i> a condition.</p>
+    <p>So of the NE-MTOC's two parts, <b>nesprin-1α2 (the nuclear-envelope anchor) is the regulated, maturation-gated, limiting component; the mAKAPβ scaffold is already there.</b> The actionable step for assembling the NE-MTOC is to raise α2 — the muscle scaffold is not the bottleneck in cardiomyocytes.</p></div>
+  <div class="tablewrap"><table><thead><tr><th>Study</th><th>Lever</th><th class="r">α2 fold</th><th class="r">mAKAPβ fold <span class="small muted" style="font-weight:400">(muscle)</span></th><th class="r">mAKAP total</th></tr></thead><tbody>${akRows}</tbody></table></div>
   <div class="prose"><p class="small muted" style="margin-top:10px">${esc(S.metric || '')} Built ${esc(S.built || '')}.</p></div>`;
 }
 

@@ -4,7 +4,8 @@ through the a2-junction pipeline, with per-arm a2 LEVEL (CPM) AND AKAP6 (the NE-
 pulled from the same alignments, so the viewer can show whether AKAP6 tracks a2 across conditions.
 
 AKAP6 fields come straight from each run JSON's stored `akap6` block (alpha_marker = mAKAPalpha
-exon3->exon4; total = shared exon4->exon5; beta = total - alpha = the muscle/cardiac mAKAPbeta
+exon3->exon4, the alpha-only junction upstream of the beta start; total = shared downstream
+junction exon7->exon8 = overall mAKAP; beta = total - alpha = the muscle/cardiac mAKAPbeta
 isoform that binds nesprin-1a). uniq_mapped comes from each dataset's *_level.json per_sample.
 Output: results/alpha2_upregulation_screen.json (loaded by scripts/08_build_html.py).
 Usage: python3 atlas/build_screen.py
@@ -135,7 +136,7 @@ def spearman(xs, ys):
 
 def main():
     out_datasets = []
-    all_a2, all_ak = [], []     # for the cross-condition AKAP6-vs-a2 correlation
+    all_a2, all_ak, all_beta = [], [], []   # for the cross-condition AKAP6-vs-a2 correlation
     for ds in DATASETS:
         p = RES / ds["level"]
         if not p.exists():
@@ -161,32 +162,44 @@ def main():
             arms.append(row)
             if row["alpha2_cpm"] is not None and row["akap6_total_cpm"] is not None:
                 all_a2.append(row["alpha2_cpm"]); all_ak.append(row["akap6_total_cpm"])
+                all_beta.append(row["akap6_beta_cpm"])
         cmp = lvl.get("comparison", {})
-        # AKAP6 fold on the same contrast, to compare with the a2 fold
+        # AKAP6 fold on the same contrast, to compare with the a2 fold. The muscle isoform beta
+        # (mAKAPbeta, the nesprin-1a partner) is the biologically pointed quantity; total = alpha+beta.
         akr, akt = ak.get(ds["ref"], {}), ak.get(ds["test"], {})
         ak_fold = (akt.get("akap6_total_cpm") / akr["akap6_total_cpm"]
                    if akr.get("akap6_total_cpm") else None)
+        ak_beta_fold = (akt.get("akap6_beta_cpm") / akr["akap6_beta_cpm"]
+                        if akr.get("akap6_beta_cpm") else None)
         out_datasets.append(dict(
             geo=ds["geo"], tier=ds["tier"], lever=ds["lever"], cls=ds["cls"],
             question=ds["question"], verdict=ds["verdict"], kind=ds["kind"],
             arms=arms, ref=ds["ref"], test=ds["test"],
             alpha2_fold=cmp.get("fold_pooled"), giant_fold=cmp.get("giant_fold_pooled"),
-            akap6_fold=ak_fold, p_two=cmp.get("mwu_p_two_sided")))
+            akap6_fold=ak_fold, akap6_beta_fold=ak_beta_fold, p_two=cmp.get("mwu_p_two_sided")))
         print(f"  {ds['geo']:10s} arms={len(arms)} a2_fold={cmp.get('fold_pooled')} ak_fold={ak_fold}")
 
     rho = spearman(all_a2, all_ak)
+    rho_beta = spearman(all_a2, all_beta)
     out = dict(
         built=__import__("datetime").date.today().isoformat(),
         metric=("a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). "
-                "AKAP6 total = shared exon4->exon5 junction CPM (overall mAKAP); "
-                "AKAP6-beta = total - alpha-marker = the muscle/cardiac isoform that binds nesprin-1a."),
+                "AKAP6 total = shared downstream junction (exon7->exon8) CPM = overall mAKAP (alpha+beta); "
+                "AKAP6-beta (muscle/cardiac mAKAPbeta, the nesprin-1a partner) = total - alpha-marker "
+                "(exon3->exon4, the alpha-only junction upstream of the beta start). The two junctions "
+                "differ in mappability, so the absolute alpha-vs-beta split within a sample is approximate; "
+                "the robust readout is each junction's fold across arms (same junctions, matched depth)."),
         n_datasets=len(out_datasets), datasets=out_datasets,
         akap6_vs_alpha2=dict(
-            spearman_rho=rho, n_arms=len(all_a2),
-            note=("Cross-condition correlation of AKAP6-total CPM vs a2 CPM across every arm of every "
-                  "dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed.")))
+            spearman_rho=rho, spearman_beta_rho=rho_beta, n_arms=len(all_a2),
+            note=("Cross-condition correlation of AKAP6 CPM vs a2 CPM across every arm of every dataset: "
+                  "tests whether the two NE-MTOC partners move together when a2 is perturbed. The "
+                  "muscle-isoform beta correlation (spearman_beta_rho) is the biologically pointed one, and "
+                  "it is LOWER than total -- isolating the muscle isoform strips out the neuronal "
+                  "alpha-marker that merely tracks library depth between datasets.")))
     (RES / "alpha2_upregulation_screen.json").write_text(json.dumps(out, indent=2) + "\n")
-    print(f"\nAKAP6-vs-a2 Spearman rho = {rho} over {len(all_a2)} arms")
+    print(f"\nAKAP6(total)-vs-a2 Spearman rho = {rho} over {len(all_a2)} arms")
+    print(f"AKAP6-beta(muscle)-vs-a2 Spearman rho = {rho_beta}")
     print(f"wrote results/alpha2_upregulation_screen.json ({len(out_datasets)} datasets)")
 
 

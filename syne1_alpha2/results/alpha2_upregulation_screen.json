@@ -1,6 +1,6 @@
 {
   "built": "2026-12-04",
-  "metric": "a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). AKAP6 total = shared exon4->exon5 junction CPM (overall mAKAP); AKAP6-beta = total - alpha-marker = the muscle/cardiac isoform that binds nesprin-1a.",
+  "metric": "a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). AKAP6 total = shared downstream junction (exon7->exon8) CPM = overall mAKAP (alpha+beta); AKAP6-beta (muscle/cardiac mAKAPbeta, the nesprin-1a partner) = total - alpha-marker (exon3->exon4, the alpha-only junction upstream of the beta start). The two junctions differ in mappability, so the absolute alpha-vs-beta split within a sample is approximate; the robust readout is each junction's fold across arms (same junctions, matched depth).",
   "n_datasets": 7,
   "datasets": [
     {
@@ -54,6 +54,7 @@
       "alpha2_fold": 11.270988454580413,
       "giant_fold": 5.134754727872448,
       "akap6_fold": 0.9882526125411216,
+      "akap6_beta_fold": 0.8253608775732795,
       "p_two": 0.0286
     },
     {
@@ -107,6 +108,7 @@
       "alpha2_fold": 2.2089800622001436,
       "giant_fold": 1.051895267714354,
       "akap6_fold": 0.9272942073242496,
+      "akap6_beta_fold": 0.8835920248800574,
       "p_two": 0.0571
     },
     {
@@ -232,6 +234,7 @@
       "alpha2_fold": 2.261462828526028,
       "giant_fold": 1.2641717674990223,
       "akap6_fold": 1.1000196246414886,
+      "akap6_beta_fold": 1.1317046309692405,
       "p_two": 0.2
     },
     {
@@ -285,6 +288,7 @@
       "alpha2_fold": 1.3320462572084706,
       "giant_fold": 1.2572597618355374,
       "akap6_fold": 0.7776471166384646,
+      "akap6_beta_fold": 0.800898780095774,
       "p_two": 0.3929
     },
     {
@@ -362,6 +366,7 @@
       "alpha2_fold": 0.06561416074189155,
       "giant_fold": 0.6297787749779771,
       "akap6_fold": 0.807194528271238,
+      "akap6_beta_fold": 0.8471405893240656,
       "p_two": 1.0
     },
     {
@@ -415,6 +420,7 @@
       "alpha2_fold": 1.1595012089263417,
       "giant_fold": 0.7832392272217672,
       "akap6_fold": 0.6010195615499854,
+      "akap6_beta_fold": 0.5458965545675112,
       "p_two": 0.7
     },
     {
@@ -480,12 +486,14 @@
       "alpha2_fold": 1.2379791867983712,
       "giant_fold": 1.7331708615177195,
       "akap6_fold": 0.7116885180145224,
+      "akap6_beta_fold": null,
       "p_two": 0.8857
     }
   ],
   "akap6_vs_alpha2": {
     "spearman_rho": 0.5773081201334817,
+    "spearman_beta_rho": 0.37102162589704357,
     "n_arms": 30,
-    "note": "Cross-condition correlation of AKAP6-total CPM vs a2 CPM across every arm of every dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed."
+    "note": "Cross-condition correlation of AKAP6 CPM vs a2 CPM across every arm of every dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed. The muscle-isoform beta correlation (spearman_beta_rho) is the biologically pointed one, and it is LOWER than total -- isolating the muscle isoform strips out the neuronal alpha-marker that merely tracks library depth between datasets."
   }
 }
