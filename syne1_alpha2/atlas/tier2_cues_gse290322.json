@@ -1,0 +1,56 @@
+{
+  "study": "PRJNA1227485",
+  "geo": "GSE290322",
+  "species": "human",
+  "layout": "paired",
+  "title": "Physical-cue escalation (MM / +nanopattern / +electrostim) in iPSC-CMs, day42 (GSE290322)",
+  "citation": "Maturation medium + nanopatterning + electrical stimulation in human iPSC-cardiomyocytes (GSE290322, PRJNA1227485).",
+  "note": "Stepwise addition of physical maturation cues at day42, 3 paired batches/arm: MM (medium only) -> MM+NP (nanopattern topography) -> MM+NP+ES (nanopattern + electrostimulation). Question: which physical cue raises the alpha2 junction? (paper flags electrostimulation as key).",
+  "samples": [
+    {
+      "srr": "SRR32467635",
+      "title": "isWT7 MM day42 (batch3)",
+      "arm": "MM"
+    },
+    {
+      "srr": "SRR32467638",
+      "title": "iWTD2 MM day42 (batch2)",
+      "arm": "MM"
+    },
+    {
+      "srr": "SRR32467641",
+      "title": "iWTD2 MM day42 (batch1)",
+      "arm": "MM"
+    },
+    {
+      "srr": "SRR32467634",
+      "title": "isWT7 MM+NP day42 (batch3)",
+      "arm": "MM_NP"
+    },
+    {
+      "srr": "SRR32467637",
+      "title": "iWTD2 MM+NP day42 (batch2)",
+      "arm": "MM_NP"
+    },
+    {
+      "srr": "SRR32467640",
+      "title": "iWTD2 MM+NP day42 (batch1)",
+      "arm": "MM_NP"
+    },
+    {
+      "srr": "SRR32467633",
+      "title": "isWT7 MM+NP+ES day42 (batch3)",
+      "arm": "MM_NP_ES"
+    },
+    {
+      "srr": "SRR32467636",
+      "title": "iWTD2 MM+NP+ES day42 (batch2)",
+      "arm": "MM_NP_ES"
+    },
+    {
+      "srr": "SRR32467639",
+      "title": "iWTD2 MM+NP+ES day42 (batch1)",
+      "arm": "MM_NP_ES"
+    }
+  ]
+}

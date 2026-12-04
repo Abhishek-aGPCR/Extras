@@ -1,0 +1,81 @@
+{
+  "study": "PRJNA831794",
+  "geo": "GSE201437",
+  "species": "human",
+  "layout": "paired",
+  "title": "2x2 calcium x pacing in iPSC-CM Engineered Heart Tissue (GSE201437)",
+  "citation": "Physiological calcium and ramped electrical pacing in human iPSC-CM engineered heart tissue (GSE201437, PRJNA831794).",
+  "note": "2x2 factorial in EHT: {Low,High} extracellular calcium x {No,Ramp} pacing. Arms LCNP/LCRP/HCNP/HCRP. Question: is pacing and/or physiological calcium an alpha2 lever? Baseline = LCNP (low Ca, no pacing); fully-stimulated corner = HCRP (high Ca, ramp pacing).",
+  "samples": [
+    {
+      "srr": "SRR18911472",
+      "title": "Low Ca / No Pacing rep5",
+      "arm": "LCNP"
+    },
+    {
+      "srr": "SRR18911473",
+      "title": "Low Ca / No Pacing rep4",
+      "arm": "LCNP"
+    },
+    {
+      "srr": "SRR18911476",
+      "title": "Low Ca / No Pacing rep2",
+      "arm": "LCNP"
+    },
+    {
+      "srr": "SRR18911477",
+      "title": "Low Ca / No Pacing rep1",
+      "arm": "LCNP"
+    },
+    {
+      "srr": "SRR18911471",
+      "title": "Low Ca / Ramp Pacing rep2",
+      "arm": "LCRP"
+    },
+    {
+      "srr": "SRR18911474",
+      "title": "Low Ca / Ramp Pacing rep1",
+      "arm": "LCRP"
+    },
+    {
+      "srr": "SRR18911475",
+      "title": "Low Ca / Ramp Pacing rep3",
+      "arm": "LCRP"
+    },
+    {
+      "srr": "SRR18911480",
+      "title": "High Ca / No Pacing rep3",
+      "arm": "HCNP"
+    },
+    {
+      "srr": "SRR18911483",
+      "title": "High Ca / No Pacing rep2",
+      "arm": "HCNP"
+    },
+    {
+      "srr": "SRR18911484",
+      "title": "High Ca / No Pacing rep1",
+      "arm": "HCNP"
+    },
+    {
+      "srr": "SRR18911478",
+      "title": "High Ca / Ramp Pacing rep4",
+      "arm": "HCRP"
+    },
+    {
+      "srr": "SRR18911479",
+      "title": "High Ca / Ramp Pacing rep1",
+      "arm": "HCRP"
+    },
+    {
+      "srr": "SRR18911481",
+      "title": "High Ca / Ramp Pacing rep2",
+      "arm": "HCRP"
+    },
+    {
+      "srr": "SRR18911482",
+      "title": "High Ca / Ramp Pacing rep5",
+      "arm": "HCRP"
+    }
+  ]
+}
