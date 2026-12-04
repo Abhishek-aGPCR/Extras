@@ -1,0 +1,151 @@
+{
+  "sheet": "atlas/tier2_cues_gse290322.json",
+  "metric": "alpha2 reads per million uniquely-mapped (STAR Log.final.out)",
+  "arms": {
+    "MM": {
+      "n": 3,
+      "alpha2_sum": 47,
+      "giant_sum": 151,
+      "uniq_mapped_mean": 49719161.0,
+      "alpha2_cpm_pooled": 0.3151031986776017,
+      "giant_cpm_pooled": 1.012352829793997,
+      "alpha2_cpm_mean": 0.31570168916916125,
+      "alpha2_cpm_sd": 0.12606295243073795,
+      "alpha2_cpm_persample": [
+        0.19705465276757797,
+        0.2597864876262279,
+        0.49026392711367783
+      ]
+    },
+    "MM_NP": {
+      "n": 3,
+      "alpha2_sum": 55,
+      "giant_sum": 157,
+      "uniq_mapped_mean": 45342281.666666664,
+      "alpha2_cpm_pooled": 0.40433195374045466,
+      "giant_cpm_pooled": 1.154183940677298,
+      "alpha2_cpm_mean": 0.412251727820647,
+      "alpha2_cpm_sd": 0.21797300691229635,
+      "alpha2_cpm_persample": [
+        0.2536973588815312,
+        0.720469366734851,
+        0.2625884578455589
+      ]
+    },
+    "MM_NP_ES": {
+      "n": 3,
+      "alpha2_sum": 47,
+      "giant_sum": 102,
+      "uniq_mapped_mean": 42879783.666666664,
+      "alpha2_cpm_pooled": 0.3653625398032364,
+      "giant_cpm_pooled": 0.7929144480836194,
+      "alpha2_cpm_mean": 0.36098922443283915,
+      "alpha2_cpm_sd": 0.03137162098080384,
+      "alpha2_cpm_persample": [
+        0.39010658492113215,
+        0.3754202387902388,
+        0.3174408495871465
+      ]
+    }
+  },
+  "per_sample": [
+    {
+      "srr": "SRR32467635",
+      "arm": "MM",
+      "alpha2_unique": 11,
+      "giant_unique": 74,
+      "uniq_mapped": 55822077.0,
+      "input_reads": 61467529.0,
+      "alpha2_cpm": 0.19705465276757797,
+      "giant_cpm": 1.3256403913455244
+    },
+    {
+      "srr": "SRR32467638",
+      "arm": "MM",
+      "alpha2_unique": 11,
+      "giant_unique": 49,
+      "uniq_mapped": 42342464.0,
+      "input_reads": 45979800.0,
+      "alpha2_cpm": 0.2597864876262279,
+      "giant_cpm": 1.1572307176077423
+    },
+    {
+      "srr": "SRR32467641",
+      "arm": "MM",
+      "alpha2_unique": 25,
+      "giant_unique": 28,
+      "uniq_mapped": 50992942.0,
+      "input_reads": 54964055.0,
+      "alpha2_cpm": 0.49026392711367783,
+      "giant_cpm": 0.5490955983673191
+    },
+    {
+      "srr": "SRR32467634",
+      "arm": "MM_NP",
+      "alpha2_unique": 12,
+      "giant_unique": 77,
+      "uniq_mapped": 47300453.0,
+      "input_reads": 50979069.0,
+      "alpha2_cpm": 0.2536973588815312,
+      "giant_cpm": 1.627891386156492
+    },
+    {
+      "srr": "SRR32467637",
+      "arm": "MM_NP",
+      "alpha2_unique": 31,
+      "giant_unique": 33,
+      "uniq_mapped": 43027506.0,
+      "input_reads": 46508904.0,
+      "alpha2_cpm": 0.720469366734851,
+      "giant_cpm": 0.7669512613629059
+    },
+    {
+      "srr": "SRR32467640",
+      "arm": "MM_NP",
+      "alpha2_unique": 12,
+      "giant_unique": 47,
+      "uniq_mapped": 45698886.0,
+      "input_reads": 50134111.0,
+      "alpha2_cpm": 0.2625884578455589,
+      "giant_cpm": 1.0284714598951055
+    },
+    {
+      "srr": "SRR32467633",
+      "arm": "MM_NP_ES",
+      "alpha2_unique": 19,
+      "giant_unique": 33,
+      "uniq_mapped": 48704638.0,
+      "input_reads": 53527113.0,
+      "alpha2_cpm": 0.39010658492113215,
+      "giant_cpm": 0.67755354223144
+    },
+    {
+      "srr": "SRR32467636",
+      "arm": "MM_NP_ES",
+      "alpha2_unique": 17,
+      "giant_unique": 43,
+      "uniq_mapped": 45282588.0,
+      "input_reads": 48946771.0,
+      "alpha2_cpm": 0.3754202387902388,
+      "giant_cpm": 0.9495923687047216
+    },
+    {
+      "srr": "SRR32467639",
+      "arm": "MM_NP_ES",
+      "alpha2_unique": 11,
+      "giant_unique": 26,
+      "uniq_mapped": 34652125.0,
+      "input_reads": 38287458.0,
+      "alpha2_cpm": 0.3174408495871465,
+      "giant_cpm": 0.7503147353878009
+    }
+  ],
+  "comparison": {
+    "ref": "MM",
+    "test": "MM_NP_ES",
+    "fold_pooled": 1.1595012089263417,
+    "giant_fold_pooled": 0.7832392272217672,
+    "mwu_p_two_sided": 0.7,
+    "mwu_p_one_sided": 0.35
+  }
+}
