@@ -1,0 +1,162 @@
+{
+  "sheet": "atlas/hipsc_mm_gse151279.json",
+  "metric": "alpha2 reads per million uniquely-mapped (STAR Log.final.out)",
+  "arms": {
+    "baseline_d21": {
+      "n": 3,
+      "alpha2_sum": 4,
+      "giant_sum": 113,
+      "uniq_mapped_mean": 23088425.333333332,
+      "alpha2_cpm_pooled": 0.05774899388259133,
+      "giant_cpm_pooled": 1.631409077183205,
+      "alpha2_cpm_mean": 0.055047203870588104,
+      "alpha2_cpm_sd": 0.04486730627232565,
+      "alpha2_cpm_persample": [
+        0.0,
+        0.10990149858386423,
+        0.05524011302790007
+      ]
+    },
+    "RPMI_d41": {
+      "n": 3,
+      "alpha2_sum": 32,
+      "giant_sum": 140,
+      "uniq_mapped_mean": 22495083.666666668,
+      "alpha2_cpm_pooled": 0.4741776836541661,
+      "giant_cpm_pooled": 2.074527365986977,
+      "alpha2_cpm_mean": 0.48895156870557865,
+      "alpha2_cpm_sd": 0.17861223369746468,
+      "alpha2_cpm_persample": [
+        0.6247152664949429,
+        0.2365984244516585,
+        0.6055410151701346
+      ]
+    },
+    "MM_d41": {
+      "n": 4,
+      "alpha2_sum": 96,
+      "giant_sum": 200,
+      "uniq_mapped_mean": 22912809.0,
+      "alpha2_cpm_pooled": 1.0474490491322999,
+      "giant_cpm_pooled": 2.1821855190256247,
+      "alpha2_cpm_mean": 1.0545095728065907,
+      "alpha2_cpm_sd": 0.19206272831529517,
+      "alpha2_cpm_persample": [
+        0.76336700149357,
+        1.0517501385242578,
+        1.1024869410421834,
+        1.3004342101663517
+      ]
+    }
+  },
+  "per_sample": [
+    {
+      "srr": "SRR11856091",
+      "arm": "baseline_d21",
+      "alpha2_unique": 0,
+      "giant_unique": 71,
+      "uniq_mapped": 23865318.0,
+      "input_reads": 26429024.0,
+      "alpha2_cpm": 0.0,
+      "giant_cpm": 2.975028449233318
+    },
+    {
+      "srr": "SRR11856092",
+      "arm": "baseline_d21",
+      "alpha2_unique": 3,
+      "giant_unique": 18,
+      "uniq_mapped": 27297171.0,
+      "input_reads": 30515241.0,
+      "alpha2_cpm": 0.10990149858386423,
+      "giant_cpm": 0.6594089915031854
+    },
+    {
+      "srr": "SRR11856093",
+      "arm": "baseline_d21",
+      "alpha2_unique": 1,
+      "giant_unique": 24,
+      "uniq_mapped": 18102787.0,
+      "input_reads": 21148812.0,
+      "alpha2_cpm": 0.05524011302790007,
+      "giant_cpm": 1.3257627126696017
+    },
+    {
+      "srr": "SRR11856094",
+      "arm": "RPMI_d41",
+      "alpha2_unique": 16,
+      "giant_unique": 69,
+      "uniq_mapped": 25611668.0,
+      "input_reads": 28102231.0,
+      "alpha2_cpm": 0.6247152664949429,
+      "giant_cpm": 2.694084586759441
+    },
+    {
+      "srr": "SRR11856095",
+      "arm": "RPMI_d41",
+      "alpha2_unique": 6,
+      "giant_unique": 20,
+      "uniq_mapped": 25359425.0,
+      "input_reads": 28715259.0,
+      "alpha2_cpm": 0.2365984244516585,
+      "giant_cpm": 0.7886614148388617
+    },
+    {
+      "srr": "SRR11856096",
+      "arm": "RPMI_d41",
+      "alpha2_unique": 10,
+      "giant_unique": 51,
+      "uniq_mapped": 16514158.0,
+      "input_reads": 18708414.0,
+      "alpha2_cpm": 0.6055410151701346,
+      "giant_cpm": 3.0882591773676866
+    },
+    {
+      "srr": "SRR11856097",
+      "arm": "MM_d41",
+      "alpha2_unique": 18,
+      "giant_unique": 62,
+      "uniq_mapped": 23579746.0,
+      "input_reads": 25801638.0,
+      "alpha2_cpm": 0.76336700149357,
+      "giant_cpm": 2.629375227366741
+    },
+    {
+      "srr": "SRR11856098",
+      "arm": "MM_d41",
+      "alpha2_unique": 24,
+      "giant_unique": 45,
+      "uniq_mapped": 22819108.0,
+      "input_reads": 25372279.0,
+      "alpha2_cpm": 1.0517501385242578,
+      "giant_cpm": 1.9720315097329835
+    },
+    {
+      "srr": "SRR11856099",
+      "arm": "MM_d41",
+      "alpha2_unique": 27,
+      "giant_unique": 46,
+      "uniq_mapped": 24490086.0,
+      "input_reads": 27350151.0,
+      "alpha2_cpm": 1.1024869410421834,
+      "giant_cpm": 1.8783110847385347
+    },
+    {
+      "srr": "SRR11856100",
+      "arm": "MM_d41",
+      "alpha2_unique": 27,
+      "giant_unique": 47,
+      "uniq_mapped": 20762296.0,
+      "input_reads": 22961570.0,
+      "alpha2_cpm": 1.3004342101663517,
+      "giant_cpm": 2.263718810289575
+    }
+  ],
+  "comparison": {
+    "ref": "RPMI_d41",
+    "test": "MM_d41",
+    "fold_pooled": 2.2089800622001436,
+    "giant_fold_pooled": 1.051895267714354,
+    "mwu_p_two_sided": 0.0571,
+    "mwu_p_one_sided": 0.0286
+  }
+}
