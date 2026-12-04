@@ -1,0 +1,66 @@
+{
+  "study": "PRJNA1481535",
+  "geo": "GSE336395",
+  "species": "human",
+  "layout": "paired",
+  "title": "hPSC-CM long-term culture maturation timecourse d30/d60/d113 (WTC11)",
+  "citation": "Multi-omic analysis reveals maturation programs in hPSC-CMs during long-term culture (GSE336395, PMID 42826860).",
+  "note": "Clean monotonic maturation timecourse; tests whether sustained culture keeps raising alpha2.",
+  "samples": [
+    {
+      "srr": "SRR39296864",
+      "title": "Day30 rep4",
+      "arm": "d30"
+    },
+    {
+      "srr": "SRR39296865",
+      "title": "Day30 rep3",
+      "arm": "d30"
+    },
+    {
+      "srr": "SRR39296866",
+      "title": "Day30 rep2",
+      "arm": "d30"
+    },
+    {
+      "srr": "SRR39296867",
+      "title": "Day30 rep1",
+      "arm": "d30"
+    },
+    {
+      "srr": "SRR39296861",
+      "title": "Day60 rep3",
+      "arm": "d60"
+    },
+    {
+      "srr": "SRR39296862",
+      "title": "Day60 rep2",
+      "arm": "d60"
+    },
+    {
+      "srr": "SRR39296863",
+      "title": "Day60 rep1",
+      "arm": "d60"
+    },
+    {
+      "srr": "SRR39296857",
+      "title": "Day113 rep4",
+      "arm": "d113"
+    },
+    {
+      "srr": "SRR39296858",
+      "title": "Day113 rep3",
+      "arm": "d113"
+    },
+    {
+      "srr": "SRR39296859",
+      "title": "Day113 rep2",
+      "arm": "d113"
+    },
+    {
+      "srr": "SRR39296860",
+      "title": "Day113 rep1",
+      "arm": "d113"
+    }
+  ]
+}

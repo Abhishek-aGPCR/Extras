@@ -1,0 +1,61 @@
+{
+  "study": "PRJNA635378",
+  "geo": "GSE151279",
+  "species": "human",
+  "layout": "paired",
+  "title": "hiPSC-CM metabolic Maturation Media (MM) vs RPMI/B27 (Feyen/Mercola 2020)",
+  "citation": "Feyen DAM, et al. Metabolic Maturation Media Improves Physiological Function of Human iPSC-Derived Cardiomyocytes. Cell Rep 2020 (GSE151279, PMID 32697997).",
+  "note": "3-arm: baseline d21 CM -> 3 weeks in RPMI/B27 vs 3 weeks in metabolic MM (both d41). Direct test of whether a maturation medium raises or (like Callaghan C16) suppresses alpha2.",
+  "samples": [
+    {
+      "srr": "SRR11856091",
+      "title": "Baseline cardiomyocyte rep 1",
+      "arm": "baseline_d21"
+    },
+    {
+      "srr": "SRR11856092",
+      "title": "Baseline cardiomyocyte rep 2",
+      "arm": "baseline_d21"
+    },
+    {
+      "srr": "SRR11856093",
+      "title": "Baseline cardiomyocyte rep 3",
+      "arm": "baseline_d21"
+    },
+    {
+      "srr": "SRR11856094",
+      "title": "3 weeks RPMI rep 1",
+      "arm": "RPMI_d41"
+    },
+    {
+      "srr": "SRR11856095",
+      "title": "3 weeks RPMI rep 2",
+      "arm": "RPMI_d41"
+    },
+    {
+      "srr": "SRR11856096",
+      "title": "3 weeks RPMI rep 3",
+      "arm": "RPMI_d41"
+    },
+    {
+      "srr": "SRR11856097",
+      "title": "3 weeks MM rep 1",
+      "arm": "MM_d41"
+    },
+    {
+      "srr": "SRR11856098",
+      "title": "3 weeks MM rep 2a",
+      "arm": "MM_d41"
+    },
+    {
+      "srr": "SRR11856099",
+      "title": "3 weeks MM rep 2b",
+      "arm": "MM_d41"
+    },
+    {
+      "srr": "SRR11856100",
+      "title": "3 weeks MM rep 3",
+      "arm": "MM_d41"
+    }
+  ]
+}

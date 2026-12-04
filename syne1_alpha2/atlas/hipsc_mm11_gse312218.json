@@ -1,0 +1,131 @@
+{
+  "study": "PRJNA1372691",
+  "geo": "GSE312218",
+  "species": "human",
+  "layout": "paired",
+  "title": "hiPSC-CM adult-like metabolism via MM11 medium + maturation + primary LV/RV (GSE312218)",
+  "citation": "Generation of human cardiomyocytes with adult-like metabolism by a chemically-defined medium (MM11) for mitochondrial disease modeling (GSE312218, PMID 43006183).",
+  "note": "Mixed design. Maturation contrasts: immature_ctrl vs mature_ctrl, d35 vs d100, and MM11. primary_LV/RV = adult-heart alpha2 ceiling reference. FRDA arms = disease (kept separate).",
+  "samples": [
+    {
+      "srr": "SRR36273512",
+      "title": "MM11_Sample1",
+      "arm": "MM11"
+    },
+    {
+      "srr": "SRR36273511",
+      "title": "MM11_Sample2",
+      "arm": "MM11"
+    },
+    {
+      "srr": "SRR36273510",
+      "title": "MM11_Sample3",
+      "arm": "MM11"
+    },
+    {
+      "srr": "SRR36273515",
+      "title": "Day35_Sample1",
+      "arm": "d35"
+    },
+    {
+      "srr": "SRR36273514",
+      "title": "Day35_Sample2",
+      "arm": "d35"
+    },
+    {
+      "srr": "SRR36273513",
+      "title": "Day35_Sample3",
+      "arm": "d35"
+    },
+    {
+      "srr": "SRR36273518",
+      "title": "Day100_Sample1",
+      "arm": "d100"
+    },
+    {
+      "srr": "SRR36273517",
+      "title": "Day100_Sample2",
+      "arm": "d100"
+    },
+    {
+      "srr": "SRR36273516",
+      "title": "Day100_Sample3",
+      "arm": "d100"
+    },
+    {
+      "srr": "SRR36273520",
+      "title": "RV_Sample1",
+      "arm": "primary_RV"
+    },
+    {
+      "srr": "SRR36273519",
+      "title": "RV_Sample2",
+      "arm": "primary_RV"
+    },
+    {
+      "srr": "SRR36273522",
+      "title": "LV_Sample1",
+      "arm": "primary_LV"
+    },
+    {
+      "srr": "SRR36273521",
+      "title": "LV_Sample2",
+      "arm": "primary_LV"
+    },
+    {
+      "srr": "SRR36555375",
+      "title": "Immature control_1",
+      "arm": "immature_ctrl"
+    },
+    {
+      "srr": "SRR36555373",
+      "title": "Immature control_2",
+      "arm": "immature_ctrl"
+    },
+    {
+      "srr": "SRR36555370",
+      "title": "Mature control_1",
+      "arm": "mature_ctrl"
+    },
+    {
+      "srr": "SRR36555365",
+      "title": "Mature control_2",
+      "arm": "mature_ctrl"
+    },
+    {
+      "srr": "SRR36555367",
+      "title": "Mature control_3",
+      "arm": "mature_ctrl"
+    },
+    {
+      "srr": "SRR36555374",
+      "title": "Immature FRDA_1",
+      "arm": "immature_FRDA"
+    },
+    {
+      "srr": "SRR36555372",
+      "title": "Immature FRDA_2",
+      "arm": "immature_FRDA"
+    },
+    {
+      "srr": "SRR36555371",
+      "title": "Immature FRDA_3",
+      "arm": "immature_FRDA"
+    },
+    {
+      "srr": "SRR36555369",
+      "title": "Mature FRDA_1",
+      "arm": "mature_FRDA"
+    },
+    {
+      "srr": "SRR36555366",
+      "title": "Mature FRDA_2",
+      "arm": "mature_FRDA"
+    },
+    {
+      "srr": "SRR36555368",
+      "title": "Mature FRDA_3",
+      "arm": "mature_FRDA"
+    }
+  ]
+}
