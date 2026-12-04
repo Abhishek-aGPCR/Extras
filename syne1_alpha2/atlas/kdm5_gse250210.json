@@ -1,0 +1,56 @@
+{
+  "study": "PRJNA950177",
+  "geo": "GSE250210",
+  "species": "human",
+  "layout": "paired",
+  "title": "KDM5 inhibitor (C70) vs DMSO vs untreated in hiPSC-CMs (GSE250210)",
+  "citation": "KDM5 (H3K4 demethylase) inhibition with C70 in human iPSC-cardiomyocytes (GSE250210, PRJNA950177).",
+  "note": "Loss-of-function on a maturation regulator: C70 (KDM5 inhibitor) vs DMSO (vehicle) vs Control (untreated). Question: does inhibiting KDM5 change the alpha2 junction? Key contrast C70 vs DMSO. NOTE: BioSample metadata is provider boilerplate (iPSC/fibroblast); treatment is in the sample title.",
+  "samples": [
+    {
+      "srr": "SRR24011030",
+      "title": "C70 (KDM5i) rep1",
+      "arm": "C70"
+    },
+    {
+      "srr": "SRR24011029",
+      "title": "C70 (KDM5i) rep2",
+      "arm": "C70"
+    },
+    {
+      "srr": "SRR24011028",
+      "title": "C70 (KDM5i) rep3",
+      "arm": "C70"
+    },
+    {
+      "srr": "SRR24011033",
+      "title": "DMSO vehicle rep1",
+      "arm": "DMSO"
+    },
+    {
+      "srr": "SRR24011032",
+      "title": "DMSO vehicle rep2",
+      "arm": "DMSO"
+    },
+    {
+      "srr": "SRR24011031",
+      "title": "DMSO vehicle rep3",
+      "arm": "DMSO"
+    },
+    {
+      "srr": "SRR24011036",
+      "title": "Control untreated rep1",
+      "arm": "Control"
+    },
+    {
+      "srr": "SRR24011035",
+      "title": "Control untreated rep2",
+      "arm": "Control"
+    },
+    {
+      "srr": "SRR24011034",
+      "title": "Control untreated rep3",
+      "arm": "Control"
+    }
+  ]
+}
