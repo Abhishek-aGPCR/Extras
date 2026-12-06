@@ -7,8 +7,69 @@
   "steps": {
     "fasterq": {
       "job": "4838ba20a6d867656246c2172e599976",
-      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2"
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555e08f9328f1d7e4ef9"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e3a1f5ca74d612ae1"
+        }
+      }
+    },
+    "known_sj": {
+      "id": "40160950115d555ebb6a47a904514aa7"
+    },
+    "star": {
+      "job": "4838ba20a6d8676542f28fc5af92953f",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555efd4c988d773fdb80",
+        "40160950115d555e86b55c95f18e3aef",
+        "40160950115d555e3294bcd155fa4688"
+      ],
+      "sj_id": "40160950115d555e86b55c95f18e3aef"
     }
   },
-  "created": "2026-12-06T15:56:52Z"
+  "created": "2026-12-06T15:56:52Z",
+  "result": {
+    "alpha2_unique": 0,
+    "alpha2_multi": 0,
+    "alpha2_motif": null,
+    "giant_unique": 38,
+    "giant_multi": 0,
+    "giant_motif": 2,
+    "alpha2_share_unique": 0.0,
+    "junction_reads_total": 38
+  },
+  "akap6": {
+    "alpha_marker": 1,
+    "alpha_marker_qc": 0,
+    "total": 2,
+    "beta": 1,
+    "alpha_share": 0.5,
+    "beta_share": 0.5
+  },
+  "pcnt": {
+    "b_marker": 13,
+    "b_marker_qc": 3,
+    "total": 11,
+    "shared": [
+      11,
+      11,
+      14,
+      6
+    ],
+    "total_robust": 11.0,
+    "shared_spread": 0.571,
+    "b_exceeds_shared": true,
+    "pcnt_s": 0,
+    "pcnt_b_share": 1.0,
+    "pcnt_s_share": 0.0
+  },
+  "completed": "2026-12-06T16:44:40Z"
 }
