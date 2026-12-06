@@ -22,6 +22,17 @@
     },
     "known_sj": {
       "id": "40160950115d555e8d9a41f847912431"
+    },
+    "star": {
+      "job": "4838ba20a6d86765ad3e3db880c4426e",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555eedb2bfdcb0c8c566",
+        "40160950115d555e0fe2ad490936c792",
+        "40160950115d555efd403495bb7c98df"
+      ],
+      "sj_id": "40160950115d555e0fe2ad490936c792"
     }
   },
   "created": "2026-12-06T13:44:35Z"
