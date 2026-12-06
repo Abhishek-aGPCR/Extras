@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-04",
+  "built": "2026-12-06",
   "metric": "a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). AKAP6 total = shared downstream junction (exon7->exon8) CPM = overall mAKAP (alpha+beta); AKAP6-beta (muscle/cardiac mAKAPbeta, the nesprin-1a partner) = total - alpha-marker (exon3->exon4, the alpha-only junction upstream of the beta start). The two junctions differ in mappability, so the absolute alpha-vs-beta split within a sample is approximate; the robust readout is each junction's fold across arms (same junctions, matched depth).",
   "n_datasets": 8,
   "datasets": [
@@ -549,5 +549,168 @@
     "spearman_beta_rho": 0.4814201589048808,
     "n_arms": 33,
     "note": "Cross-condition correlation of AKAP6 CPM vs a2 CPM across every arm of every dataset: tests whether the two NE-MTOC partners move together when a2 is perturbed. The muscle-isoform beta correlation (spearman_beta_rho) is the biologically pointed one, and it is LOWER than total -- isolating the muscle isoform strips out the neuronal alpha-marker that merely tracks library depth between datasets."
+  },
+  "pcnt_trio": {
+    "cov_floor": 40,
+    "timecourses": [
+      {
+        "geo": "GSE336395",
+        "title": "hPSC-CM maturation time course (WTC11)",
+        "arms": [
+          {
+            "n": 4,
+            "pcnt_b": 112,
+            "pcnt_total": 78.5,
+            "pcnt_s_share": 0.0,
+            "a2": 34,
+            "giant": 82,
+            "a2_share": 0.29310344827586204,
+            "beta": 268,
+            "akap6_total": 858,
+            "beta_share": 0.3123543123543124,
+            "low_cov": false,
+            "key": "d30",
+            "label": "day 30 (immature)",
+            "is_immature": true,
+            "is_mature": false
+          },
+          {
+            "n": 3,
+            "pcnt_b": 35,
+            "pcnt_total": 45.5,
+            "pcnt_s_share": 0.23076923076923073,
+            "a2": 107,
+            "giant": 146,
+            "a2_share": 0.42292490118577075,
+            "beta": 106,
+            "akap6_total": 667,
+            "beta_share": 0.15892053973013492,
+            "low_cov": false,
+            "key": "d60",
+            "label": "day 60",
+            "is_immature": false,
+            "is_mature": false
+          },
+          {
+            "n": 4,
+            "pcnt_b": 63,
+            "pcnt_total": 103.0,
+            "pcnt_s_share": 0.38834951456310685,
+            "a2": 395,
+            "giant": 434,
+            "a2_share": 0.4764776839565742,
+            "beta": 228,
+            "akap6_total": 874,
+            "beta_share": 0.2608695652173913,
+            "low_cov": false,
+            "key": "d113",
+            "label": "day 113 (mature)",
+            "is_immature": false,
+            "is_mature": true
+          }
+        ]
+      },
+      {
+        "geo": "GSE151279",
+        "title": "Feyen metabolic-maturation medium",
+        "arms": [
+          {
+            "n": 3,
+            "pcnt_b": 95,
+            "pcnt_total": 101.0,
+            "pcnt_s_share": 0.05940594059405946,
+            "a2": 4,
+            "giant": 113,
+            "a2_share": 0.03418803418803419,
+            "beta": 95,
+            "akap6_total": 283,
+            "beta_share": 0.33568904593639576,
+            "low_cov": false,
+            "key": "baseline_d21",
+            "label": "baseline d21 (immature)",
+            "is_immature": true,
+            "is_mature": false
+          },
+          {
+            "n": 3,
+            "pcnt_b": 53,
+            "pcnt_total": 71.0,
+            "pcnt_s_share": 0.2535211267605634,
+            "a2": 32,
+            "giant": 140,
+            "a2_share": 0.18604651162790697,
+            "beta": 135,
+            "akap6_total": 401,
+            "beta_share": 0.33665835411471323,
+            "low_cov": false,
+            "key": "RPMI_d41",
+            "label": "RPMI/B27 d41",
+            "is_immature": false,
+            "is_mature": false
+          },
+          {
+            "n": 4,
+            "pcnt_b": 91,
+            "pcnt_total": 119.0,
+            "pcnt_s_share": 0.23529411764705888,
+            "a2": 96,
+            "giant": 200,
+            "a2_share": 0.32432432432432434,
+            "beta": 162,
+            "akap6_total": 505,
+            "beta_share": 0.3207920792079208,
+            "low_cov": false,
+            "key": "MM_d41",
+            "label": "metabolic MM d41",
+            "is_immature": false,
+            "is_mature": true
+          }
+        ]
+      }
+    ],
+    "adult": {
+      "n": 2,
+      "pcnt_b": 48,
+      "pcnt_total": 70.0,
+      "pcnt_s_share": 0.3142857142857143,
+      "a2": 96,
+      "giant": 35,
+      "a2_share": 0.732824427480916,
+      "beta": 22,
+      "akap6_total": 107,
+      "beta_share": 0.205607476635514,
+      "low_cov": false,
+      "geo": "GSE312218",
+      "label": "adult heart \u2014 left ventricle"
+    },
+    "summary": {
+      "immature": {
+        "n": 7,
+        "pcnt_b": 207,
+        "pcnt_total": 179.5,
+        "pcnt_s_share": 0.0,
+        "a2": 38,
+        "giant": 195,
+        "a2_share": 0.1630901287553648,
+        "beta": 363,
+        "akap6_total": 1141,
+        "beta_share": 0.31814198071866784,
+        "low_cov": false
+      },
+      "mature": {
+        "n": 10,
+        "pcnt_b": 202,
+        "pcnt_total": 292.0,
+        "pcnt_s_share": 0.3082191780821918,
+        "a2": 587,
+        "giant": 669,
+        "a2_share": 0.46735668789808915,
+        "beta": 412,
+        "akap6_total": 1486,
+        "beta_share": 0.2772543741588156,
+        "low_cov": false
+      }
+    },
+    "note": "Pcnt S share = max(1 - b_marker/total_robust, 0); a2 share = a2/(a2+giant); mAKAPbeta share = (total-alpha)/total. All are within-gene isoform fractions from splice-junction reads pooled per arm (results/pcnt_existing_runs.json), so they do not depend on library size. PCNT is lowly expressed and has no Pcnt-S-specific junction, so Pcnt S is read from the subtraction and is reliable only where pooled coverage is adequate (total_robust >= cov_floor); low-coverage arms are flagged. The robust readout is the immature->mature trend, not any single arm."
   }
 }

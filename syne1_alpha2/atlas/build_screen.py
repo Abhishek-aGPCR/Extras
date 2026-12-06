@@ -84,6 +84,93 @@ ARM_LABELS = {
     "Control": "untreated", "DMSO": "DMSO vehicle", "C70": "C70 (KDM5i)",
 }
 
+# ---- PCNT Pcnt S "NE-MTOC trio" panel ---------------------------------------------------------
+# Pcnt S (short, muscle NE-MTOC pericentrin isoform) share alongside the within-gene shares of
+# nesprin-1a2 and mAKAPbeta, pooled per arm from the backfilled per-run PCNT junction counts
+# (results/pcnt_existing_runs.json). Pcnt S has no isoform-specific junction and PCNT is lowly
+# expressed, so per-arm Pcnt S is trustworthy only where pooled coverage is adequate.
+PCNT_BF = HERE.parent / "results" / "pcnt_existing_runs.json"
+PCNT_COV_FLOOR = 40  # pooled total_robust below this => low-confidence Pcnt S fraction (flagged)
+PCNT_TIMECOURSES = [
+    dict(geo="GSE336395", title="hPSC-CM maturation time course (WTC11)",
+         sheet="hipsc_maturation_gse336395.json", immature="d30", mature="d113",
+         arm_order=["d30", "d60", "d113"],
+         labels={"d30": "day 30 (immature)", "d60": "day 60", "d113": "day 113 (mature)"}),
+    dict(geo="GSE151279", title="Feyen metabolic-maturation medium",
+         sheet="hipsc_mm_gse151279.json", immature="baseline_d21", mature="MM_d41",
+         arm_order=["baseline_d21", "RPMI_d41", "MM_d41"],
+         labels={"baseline_d21": "baseline d21 (immature)", "RPMI_d41": "RPMI/B27 d41",
+                 "MM_d41": "metabolic MM d41"}),
+]
+# the deep adult cardiac-muscle endpoint both trajectories move toward
+PCNT_ADULT = dict(geo="GSE312218", sheet="hipsc_mm11_gse312218.json", arm="primary_LV",
+                  label="adult heart — left ventricle")
+
+
+def _pcnt_pool(bf, srrs):
+    """Pool PCNT/a2/giant/akap6 junction reads across srrs into within-gene shares."""
+    ss = [s for s in srrs if s in bf]
+    b = sum(bf[s].get("b_marker") or 0 for s in ss)
+    tot = sum((bf[s].get("total_robust") if bf[s].get("total_robust") is not None
+               else (bf[s].get("total") or 0)) for s in ss)
+    a2 = sum(bf[s].get("a2_unique") or 0 for s in ss)
+    gi = sum(bf[s].get("giant_unique") or 0 for s in ss)
+    aka = sum(bf[s].get("akap6_alpha") or 0 for s in ss)
+    akt = sum(bf[s].get("akap6_total") or 0 for s in ss)
+    beta = max(akt - aka, 0)
+    return dict(n=len(ss), pcnt_b=b, pcnt_total=round(tot, 1),
+                pcnt_s_share=(max(1 - b / tot, 0.0) if tot else None),
+                a2=a2, giant=gi, a2_share=(a2 / (a2 + gi) if (a2 + gi) else None),
+                beta=beta, akap6_total=akt, beta_share=(beta / akt if akt else None),
+                low_cov=(tot < PCNT_COV_FLOOR))
+
+
+def build_pcnt_trio():
+    if not PCNT_BF.exists():
+        print("  skip pcnt_trio (no backfill file)")
+        return None
+    bf = {r["srr"]: r for r in json.loads(PCNT_BF.read_text())["rows"]}
+
+    def arms_of(sheet):
+        g = {}
+        for s in json.loads((HERE / sheet).read_text())["samples"]:
+            g.setdefault(str(s.get("arm")), []).append(s["srr"])
+        return g
+
+    timecourses, imm_srrs, mat_srrs = [], [], []
+    for ds in PCNT_TIMECOURSES:
+        g = arms_of(ds["sheet"])
+        arms = []
+        for a in ds["arm_order"]:
+            if a not in g:
+                continue
+            row = _pcnt_pool(bf, g[a])
+            row.update(key=a, label=ds["labels"].get(a, a),
+                       is_immature=(a == ds["immature"]), is_mature=(a == ds["mature"]))
+            arms.append(row)
+            if a == ds["immature"]:
+                imm_srrs += g[a]
+            if a == ds["mature"]:
+                mat_srrs += g[a]
+        timecourses.append(dict(geo=ds["geo"], title=ds["title"], arms=arms))
+
+    adult = None
+    ga = arms_of(PCNT_ADULT["sheet"]).get(PCNT_ADULT["arm"])
+    if ga:
+        adult = _pcnt_pool(bf, ga)
+        adult.update(geo=PCNT_ADULT["geo"], label=PCNT_ADULT["label"])
+        mat_srrs += ga  # the adult heart is a mature endpoint too
+    return dict(
+        cov_floor=PCNT_COV_FLOOR, timecourses=timecourses, adult=adult,
+        summary=dict(immature=_pcnt_pool(bf, imm_srrs), mature=_pcnt_pool(bf, mat_srrs)),
+        note=("Pcnt S share = max(1 - b_marker/total_robust, 0); a2 share = a2/(a2+giant); "
+              "mAKAPbeta share = (total-alpha)/total. All are within-gene isoform fractions from "
+              "splice-junction reads pooled per arm (results/pcnt_existing_runs.json), so they do "
+              "not depend on library size. PCNT is lowly expressed and has no Pcnt-S-specific "
+              "junction, so Pcnt S is read from the subtraction and is reliable only where pooled "
+              "coverage is adequate (total_robust >= cov_floor); low-coverage arms are flagged. "
+              "The robust readout is the immature->mature trend, not any single arm."))
+
 
 def pool_akap6(per_sample):
     """Pool AKAP6 reads per arm from each sample's stored akap6 block + level uniq_mapped."""
@@ -184,6 +271,7 @@ def main():
 
     rho = spearman(all_a2, all_ak)
     rho_beta = spearman(all_a2, all_beta)
+    pcnt_trio = build_pcnt_trio()
     out = dict(
         built=__import__("datetime").date.today().isoformat(),
         metric=("a2 LEVEL = a2-unique junction reads per million uniquely-mapped (STAR). "
@@ -199,7 +287,8 @@ def main():
                   "tests whether the two NE-MTOC partners move together when a2 is perturbed. The "
                   "muscle-isoform beta correlation (spearman_beta_rho) is the biologically pointed one, and "
                   "it is LOWER than total -- isolating the muscle isoform strips out the neuronal "
-                  "alpha-marker that merely tracks library depth between datasets.")))
+                  "alpha-marker that merely tracks library depth between datasets.")),
+        pcnt_trio=pcnt_trio)
     (RES / "alpha2_upregulation_screen.json").write_text(json.dumps(out, indent=2) + "\n")
     print(f"\nAKAP6(total)-vs-a2 Spearman rho = {rho} over {len(all_a2)} arms")
     print(f"AKAP6-beta(muscle)-vs-a2 Spearman rho = {rho_beta}")

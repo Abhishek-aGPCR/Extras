@@ -1925,6 +1925,40 @@ function renderScreen() {
   const AV = S.akap6_vs_alpha2 || {};
   const rho = AV.spearman_rho, rhoB = AV.spearman_beta_rho;
 
+  // ---- PCNT Pcnt S: the third NE-MTOC anchor (muscle short pericentrin isoform) ----
+  const PT = S.pcnt_trio;
+  let pcntHTML = '';
+  if (PT && PT.timecourses && PT.timecourses.length) {
+    const VIOLET = '#8b5fbf';
+    const shp = v => v == null ? '–' : (v * 100).toFixed(0) + '%';
+    const sbar = (v, color) => `<div style="display:flex;align-items:center;gap:6px"><div style="flex:0 0 58px;height:12px;border-radius:3px;background:rgba(127,127,127,.12);overflow:hidden"><div style="width:${(Math.max(0, Math.min(1, (v || 0) / 0.5)) * 100).toFixed(1)}%;height:100%;background:${color}"></div></div><span class="mono small">${shp(v)}</span></div>`;
+    const sm = PT.summary || {};
+    const trioHead = `<thead><tr><th>Arm</th><th>Pcnt S <span class="small muted" style="font-weight:400">(muscle)</span></th><th>nesprin-1α2</th><th>mAKAPβ</th><th class="r">PCNT depth</th><th class="r">n</th></tr></thead>`;
+    const tcTables = PT.timecourses.map(tc => {
+      const rows = tc.arms.map(a => {
+        const mark = a.is_mature ? ' <span class="muted small">◄ mature</span>' : (a.is_immature ? ' <span class="muted small">· immature</span>' : '');
+        const dag = a.low_cov ? ' <span class="muted small" title="low PCNT coverage — Pcnt S low-confidence">†</span>' : '';
+        return `<tr><td>${esc(a.label)}${mark}</td><td>${sbar(a.pcnt_s_share, VIOLET)}</td><td>${sbar(a.a2_share, TEAL)}</td><td>${sbar(a.beta_share, GRAY)}</td><td class="r small muted">${a.pcnt_total}${dag}</td><td class="r small muted">${a.n}</td></tr>`;
+      }).join('');
+      return `<div style="margin-top:14px"><h4 style="font-size:13.5px;margin:0 0 4px">${esc(tc.geo)} · ${esc(tc.title)}</h4>
+        <div class="tablewrap"><table>${trioHead}<tbody>${rows}</tbody></table></div></div>`;
+    }).join('');
+    const ad = PT.adult;
+    const adRow = ad ? `<div class="prose"><p class="small" style="margin-top:12px"><b>Adult cardiac-muscle endpoint</b> — ${esc(ad.label)} (${esc(ad.geo)}): Pcnt S <b style="color:${VIOLET}">${shp(ad.pcnt_s_share)}</b>, nesprin-1α2 <b style="color:${TEAL}">${shp(ad.a2_share)}</b>, mAKAPβ ${shp(ad.beta_share)} <span class="muted">(PCNT depth ${ad.pcnt_total}, n=${ad.n})</span> — the deepest, cleanest adult-muscle point: the mature state both trajectories climb toward.</p></div>` : '';
+    const sumTable = (sm.immature && sm.mature) ? `<div class="tablewrap" style="max-width:600px"><table><thead><tr><th>Pooled state</th><th>Pcnt S</th><th>nesprin-1α2</th><th>mAKAPβ</th><th class="r">PCNT depth</th></tr></thead><tbody>
+      <tr><td>immature</td><td>${sbar(sm.immature.pcnt_s_share, VIOLET)}</td><td>${sbar(sm.immature.a2_share, TEAL)}</td><td>${sbar(sm.immature.beta_share, GRAY)}</td><td class="r small muted">${sm.immature.pcnt_total}</td></tr>
+      <tr><td><b>mature</b></td><td>${sbar(sm.mature.pcnt_s_share, VIOLET)}</td><td>${sbar(sm.mature.a2_share, TEAL)}</td><td>${sbar(sm.mature.beta_share, GRAY)}</td><td class="r small muted">${sm.mature.pcnt_total}</td></tr>
+      </tbody></table></div>` : '';
+    pcntHTML = `
+    <div class="prose"><h2 class="section-title" style="margin-top:24px">The third anchor — Pcnt S joins the NE-MTOC trio</h2>
+      <p>The nuclear-envelope MTOC needs a nucleation scaffold as well as an anchor. <b>Pericentrin</b> has a short, striated-muscle/testis isoform, <b>Pcnt S</b>, that is N-terminally truncated — it starts at an internal methionine through a muscle-specific promoter and keeps the C-terminal PACT domain — and localises to the NE-MTOC, exactly the architecture of nesprin-1α2 and mAKAPβ (Steinfeldt, Becker, <b>Vergarajauregui</b>, Engel, <i>J Cardiovasc Dev Dis</i> 2021). We read Pcnt S from the very same alignments with the same forced-junction subtraction (Pcnt S = shared downstream junction − a Pcnt-B-only junction upstream of the muscle start).</p>
+      <p><b>Pcnt S is maturation-gated, like α2 — and unlike the already-present mAKAPβ scaffold.</b> Pooling the immature vs mature arms of the two maturation time courses (plus adult heart), Pcnt S climbs from the detection floor to ~⅓ of PCNT and α2-share nearly triples, while mAKAPβ stays flat:</p></div>
+    ${sumTable}
+    ${tcTables}
+    ${adRow}
+    <div class="prose"><p class="small muted" style="margin-top:10px">Within-gene isoform shares (self-normalising, independent of library size); bars scaled to 0.5. <span style="color:${VIOLET}">■</span> Pcnt S · <span style="color:${TEAL}">■</span> nesprin-1α2 · <span style="color:${GRAY}">■</span> mAKAPβ. <span class="mono">†</span> = pooled PCNT coverage below ${PT.cov_floor} reads (Pcnt S floored / low-confidence). Pcnt S is lower-confidence than α2 and mAKAPβ: PCNT is lowly expressed and has no Pcnt-S-specific junction, so it needs deep, coverage-uniform libraries — the robust readout is the immature→mature trend, not any single arm.</p></div>`;
+  }
+
   $('#screenbox').innerHTML = `
   <div class="prose"><h2 class="section-title" style="margin-top:2px">α2 levers — the upregulation screen</h2>
     <p>Every powered intervention we ran through the α2-unique-junction pipeline, asking <b>what raises nesprin-1α2</b> — the nuclear-envelope anchor of the cardiomyocyte NE-MTOC. The readout is the <b>depth-normalized α2 level</b> (α2-unique reads per million uniquely-mapped), the denominator-free metric that is directly comparable across datasets. <b>AKAP6</b>, the NE-MTOC scaffold partner, is pulled from the same alignments and shown alongside to ask whether the two partners co-regulate.</p></div>
@@ -1940,6 +1974,7 @@ function renderScreen() {
     <p><b>No — the muscle scaffold mAKAPβ is constitutively present in iPSC-CMs and does not co-regulate with α2.</b> AKAP6 has two isoforms: the neuronal full-length <b>mAKAPα</b> and the striated-muscle/cardiac <b>mAKAPβ</b> — the N-terminally truncated form that docks the MTOC onto nesprin-1α at the cardiomyocyte nuclear envelope. Reading the <b>muscle β isoform specifically</b>, its fold stays near 1 (<b>0.55–1.1×</b>) in every dataset while α2 swings from 0.07× to 11×: when culture time drives α2 up <b>11×</b> (GSE336395), mAKAPβ is flat (0.83×); when MM11 medium or RBFOX2-Early overexpression suppress α2, β barely moves. Across all ${AV.n_arms || ''} arms the α2–β rank correlation is weak (Spearman ρ ≈ ${rhoB != null ? (+rhoB).toFixed(2) : '–'}) — and <i>lower</i> than α2 vs total mAKAP (ρ ≈ ${rho != null ? (+rho).toFixed(2) : '–'}), because isolating the muscle isoform strips out the neuronal α-marker that merely tracks library depth <i>between</i> datasets rather than co-regulation <i>within</i> a condition.</p>
     <p>So of the NE-MTOC's two parts, <b>nesprin-1α2 (the nuclear-envelope anchor) is the regulated, maturation-gated, limiting component; the mAKAPβ scaffold is already there.</b> The actionable step for assembling the NE-MTOC is to raise α2 — the muscle scaffold is not the bottleneck in cardiomyocytes.</p></div>
   <div class="tablewrap"><table><thead><tr><th>Study</th><th>Lever</th><th class="r">α2 fold</th><th class="r">mAKAPβ fold <span class="small muted" style="font-weight:400">(muscle)</span></th><th class="r">mAKAP total</th></tr></thead><tbody>${akRows}</tbody></table></div>
+  ${pcntHTML}
   <div class="prose"><p class="small muted" style="margin-top:10px">${esc(S.metric || '')} Built ${esc(S.built || '')}.</p></div>`;
 }
 
