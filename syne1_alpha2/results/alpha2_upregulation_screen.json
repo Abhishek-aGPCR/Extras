@@ -683,6 +683,36 @@
       "geo": "GSE312218",
       "label": "adult heart \u2014 left ventricle"
     },
+    "tissue": {
+      "skeletal_muscle": {
+        "n": 3,
+        "pcnt_b": 1098,
+        "pcnt_total": 1267.5,
+        "pcnt_s_share": 0.13372781065088757,
+        "a2": 327,
+        "giant": 276,
+        "a2_share": 0.5422885572139303,
+        "beta": 200,
+        "akap6_total": 672,
+        "beta_share": 0.2976190476190476,
+        "low_cov": false,
+        "label": "adult skeletal muscle (deep 2\u00d7150)"
+      },
+      "non_muscle": {
+        "n": 6,
+        "pcnt_b": 92,
+        "pcnt_total": 84.0,
+        "pcnt_s_share": 0.0,
+        "a2": 0,
+        "giant": 499,
+        "a2_share": 0.0,
+        "beta": 0,
+        "akap6_total": 50,
+        "beta_share": 0.0,
+        "low_cov": false,
+        "label": "non-muscle (adipose + fibroblast)"
+      }
+    },
     "summary": {
       "immature": {
         "n": 7,

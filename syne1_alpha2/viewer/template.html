@@ -1945,6 +1945,13 @@ function renderScreen() {
     }).join('');
     const ad = PT.adult;
     const adRow = ad ? `<div class="prose"><p class="small" style="margin-top:12px"><b>Adult cardiac-muscle endpoint</b> — ${esc(ad.label)} (${esc(ad.geo)}): Pcnt S <b style="color:${VIOLET}">${shp(ad.pcnt_s_share)}</b>, nesprin-1α2 <b style="color:${TEAL}">${shp(ad.a2_share)}</b>, mAKAPβ ${shp(ad.beta_share)} <span class="muted">(PCNT depth ${ad.pcnt_total}, n=${ad.n})</span> — the deepest, cleanest adult-muscle point: the mature state both trajectories climb toward.</p></div>` : '';
+    const ts = PT.tissue;
+    const tissueBlock = (ts && ts.skeletal_muscle && ts.non_muscle) ? `<div style="margin-top:14px"><h4 style="font-size:13.5px;margin:0 0 4px">Adult tissue cross-check — deep skeletal muscle vs non-muscle</h4>
+      <div class="tablewrap" style="max-width:660px"><table><thead><tr><th>Tissue (deep)</th><th>Pcnt S</th><th>nesprin-1α2 share</th><th class="r">PCNT depth</th><th class="r">n</th></tr></thead><tbody>
+      <tr><td>${esc(ts.skeletal_muscle.label)}</td><td>${sbar(ts.skeletal_muscle.pcnt_s_share, VIOLET)}</td><td>${sbar(ts.skeletal_muscle.a2_share, TEAL)}</td><td class="r small muted">${ts.skeletal_muscle.pcnt_total}</td><td class="r small muted">${ts.skeletal_muscle.n}</td></tr>
+      <tr><td>${esc(ts.non_muscle.label)}</td><td>${sbar(ts.non_muscle.pcnt_s_share, VIOLET)}</td><td>${sbar(ts.non_muscle.a2_share, TEAL)}</td><td class="r small muted">${ts.non_muscle.pcnt_total}</td><td class="r small muted">${ts.non_muscle.n}</td></tr>
+      </tbody></table></div>
+      <p class="prose small muted" style="margin-top:6px">A 12-sample deep contrast (<span class="mono">atlas/pcnt_skeletal_muscle.json</span>). The <b>α2 tissue contrast is definitive</b> — muscle ${shp(ts.skeletal_muscle.a2_share)} vs non-muscle ${shp(ts.non_muscle.a2_share)}. Skeletal-muscle Pcnt S is real but <b>lower and more variable than cardiac</b> (3 deep reps = 30% / 10% / 1%; one matches the cardiac ~30%), and the non-muscle references are PCNT-poor, so their Pcnt S "0" is partly a coverage floor. (PCNT Pcnt S also needs 2×150 reads — at 2×75 the upstream b-marker is over-counted and floors the fraction.)</p></div>` : '';
     const sumTable = (sm.immature && sm.mature) ? `<div class="tablewrap" style="max-width:600px"><table><thead><tr><th>Pooled state</th><th>Pcnt S</th><th>nesprin-1α2</th><th>mAKAPβ</th><th class="r">PCNT depth</th></tr></thead><tbody>
       <tr><td>immature</td><td>${sbar(sm.immature.pcnt_s_share, VIOLET)}</td><td>${sbar(sm.immature.a2_share, TEAL)}</td><td>${sbar(sm.immature.beta_share, GRAY)}</td><td class="r small muted">${sm.immature.pcnt_total}</td></tr>
       <tr><td><b>mature</b></td><td>${sbar(sm.mature.pcnt_s_share, VIOLET)}</td><td>${sbar(sm.mature.a2_share, TEAL)}</td><td>${sbar(sm.mature.beta_share, GRAY)}</td><td class="r small muted">${sm.mature.pcnt_total}</td></tr>
@@ -1956,6 +1963,7 @@ function renderScreen() {
     ${sumTable}
     ${tcTables}
     ${adRow}
+    ${tissueBlock}
     <div class="prose"><p class="small muted" style="margin-top:10px">Within-gene isoform shares (self-normalising, independent of library size); bars scaled to 0.5. <span style="color:${VIOLET}">■</span> Pcnt S · <span style="color:${TEAL}">■</span> nesprin-1α2 · <span style="color:${GRAY}">■</span> mAKAPβ. <span class="mono">†</span> = pooled PCNT coverage below ${PT.cov_floor} reads (Pcnt S floored / low-confidence). Pcnt S is lower-confidence than α2 and mAKAPβ: PCNT is lowly expressed and has no Pcnt-S-specific junction, so it needs deep, coverage-uniform libraries — the robust readout is the immature→mature trend, not any single arm.</p></div>`;
   }
 

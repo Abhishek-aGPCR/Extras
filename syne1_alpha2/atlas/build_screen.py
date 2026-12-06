@@ -160,8 +160,23 @@ def build_pcnt_trio():
         adult = _pcnt_pool(bf, ga)
         adult.update(geo=PCNT_ADULT["geo"], label=PCNT_ADULT["label"])
         mat_srrs += ga  # the adult heart is a mature endpoint too
+
+    # adult tissue cross-check: the definitive deep skeletal-muscle vs non-muscle contrast
+    tissue = None
+    tsh = HERE / "pcnt_skeletal_muscle.json"
+    if tsh.exists():
+        samp = json.loads(tsh.read_text())["samples"]
+        deep_mus = [s["srr"] for s in samp if s["arm"] == "muscle" and s["source"] == "GSE157585"]
+        nonmus = [s["srr"] for s in samp if s["arm"] == "non-muscle"]
+        tissue = {}
+        for key, srrs, label in [("skeletal_muscle", deep_mus, "adult skeletal muscle (deep 2×150)"),
+                                 ("non_muscle", nonmus, "non-muscle (adipose + fibroblast)")]:
+            if srrs:
+                tissue[key] = _pcnt_pool(bf, srrs)
+                tissue[key]["label"] = label
+
     return dict(
-        cov_floor=PCNT_COV_FLOOR, timecourses=timecourses, adult=adult,
+        cov_floor=PCNT_COV_FLOOR, timecourses=timecourses, adult=adult, tissue=tissue,
         summary=dict(immature=_pcnt_pool(bf, imm_srrs), mature=_pcnt_pool(bf, mat_srrs)),
         note=("Pcnt S share = max(1 - b_marker/total_robust, 0); a2 share = a2/(a2+giant); "
               "mAKAPbeta share = (total-alpha)/total. All are within-gene isoform fractions from "

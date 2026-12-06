@@ -74,17 +74,54 @@ low-expressed locus, *not* biology:
 So the muscle predisposition is established from the **deep maturation + adult-LV data**, not from this
 particular tissue triad.
 
+## Definitive deep tissue contrast — adult skeletal muscle vs non-muscle (added 2026-12-06)
+
+To test the muscle predisposition directly in adult tissue (the heart/brain/osteoclast triad above was
+too shallow / degraded at the PCNT locus), we ran a **12-sample contrast chosen for depth and
+coverage-uniform RNA quality**: two independent skeletal-muscle sources and two non-muscle references,
+including a **same-subject muscle-vs-adipose pair** as a same-prep batch control (sheet
+`atlas/pcnt_skeletal_muscle.json`; all 12 SRRs verified PAIRED human RNA-seq via SRA runinfo).
+
+**The α2 half of the contrast is crisp and definitive.** Pooled adult skeletal muscle α2-share ≈ **0.54**
+(a2 327 / giant 276) vs non-muscle (adipose + fibroblast) α2-share **0.00** (a2 0 / giant 499) — a clean
+tissue-level confirmation, in deep adult human RNA-seq, that nesprin-1α2 is muscle-specific.
+
+**The Pcnt S half is positive but weaker and more variable than cardiac muscle:**
+
+| tissue (deep) | Pcnt S | PCNT depth (totR) | α2-share | note |
+|---|---|---|---|---|
+| non-muscle fibroblast (GSE198675, 2×150) | ~0 (floor) | 27 | 0.00 | PCNT-poor |
+| non-muscle adipose (GSE175495, 2×75) | ~0 (floor) | 58 | 0.00 | PCNT-poor |
+| **adult skeletal muscle (GSE157585, 2×150)** | **0.13 (0.19 QC'd); range 0.01–0.30** | **1268** | **0.54** | deep, variable |
+| mature iPSC-CM d113 (prior) | 0.39 | 103 | 0.48 | cardiac |
+| adult heart LV (prior) | 0.31 | 70 | 0.73 | cardiac |
+
+So the ranking is **non-muscle/immature ~0 < adult skeletal muscle ~0.15 (one rep 0.30) < cardiac
+~0.31–0.39**: muscle does prefer Pcnt S, but the signal is **strongest in cardiac muscle**; adult
+skeletal muscle uses Pcnt S at a lower, sample-variable level (3 deep reps = 0.30 / 0.095 / 0.011). The
+non-muscle references confirm the α2-negative state but are themselves **PCNT-poor** (totR 27–58), so
+their Pcnt S "0" is partly a coverage floor — the depth-matched clean negatives remain the
+immature/baseline iPSC-CM arms (Pcnt S 0.00–0.06 at totR 78–101).
+
+**Methodological finding — PCNT needs 2×150 reads.** Unlike the SYNE1 α2/giant junctions (reliable at
+2×75), the Pcnt S subtraction is read-length-sensitive: in the 2×75 skeletal-muscle libraries (GSE175495)
+the upstream b_marker (exon16→17) is systematically over-counted vs the shared downstream junctions
+(pooled b 206 > total 134; per-sample b 68 vs shared ≈60, >3σ), flooring Pcnt S to 0 even though
+α2-share (0.52) confirms muscle identity. Only the 2×150 libraries give a biologically sensible b < total.
+This is the mechanism behind "PCNT is lower-confidence than α2/mAKAPβ": it needs deep **and** long-read,
+coverage-uniform libraries.
+
 ## Bottom line
 
-**Yes — muscle preferentially uses the short Pcnt S isoform**, just as it uses nesprin-1α2 and mAKAPβ.
-Pcnt S is near-absent in immature iPSC-CMs and the default (non-muscle) state and rises to ~0.3–0.4 of
-PCNT in mature cardiomyocytes and adult cardiac muscle, tracking α2. The effect is real but the
-splice-junction measurement is **lower-confidence than nesprin/AKAP6** because PCNT lacks an
-isoform-specific junction and is lowly expressed, so it needs deep, coverage-uniform libraries.
-
-**To make the tissue contrast definitive** (optional next step): run deep, good-quality **adult skeletal
-muscle** (the canonical Pcnt S tissue) vs a non-degraded non-muscle reference, where PCNT junction
-coverage is high enough for a clean per-tissue fraction.
+**Yes — muscle preferentially uses the short Pcnt S isoform**, just as it uses nesprin-1α2 and mAKAPβ,
+and in deep adult tissue the α2 tissue-contrast is unambiguous (muscle 0.54 vs non-muscle 0.00). Pcnt S is
+near-absent in immature iPSC-CMs and the non-muscle state and rises with cardiomyocyte maturation and in
+adult cardiac muscle (~0.3–0.4). The dedicated deep **skeletal-muscle** experiment confirms Pcnt S is used
+there too (up to 0.30) but at a **lower, more variable level than cardiac muscle** (pooled ~0.13–0.19), so
+the Pcnt S program is **strongest in cardiac muscle**. The splice-junction measurement remains
+**lower-confidence than nesprin/AKAP6**: PCNT lacks an isoform-specific junction, is lowly expressed, and
+(now shown) needs 2×150 reads — so the cardiac/maturation data, where coverage allows, carry the
+highest-confidence Pcnt S signal.
 
 ---
 Data: `results/pcnt_existing_runs.json` (PCNT re-extracted from every aligned human run, zero extra STAR
