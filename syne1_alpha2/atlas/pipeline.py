@@ -213,6 +213,7 @@ def extract_pcnt(sj_text, species):
     chrom = str(j["chrom"]).lstrip("chr")
     bm = tuple(j["b_marker"]); tot_i = tuple(j["total"])
     bmq = tuple(j["b_marker_qc"]) if j.get("b_marker_qc") else None
+    dn = [tuple(x) for x in j.get("downstream", [])]
     counts = {}
     for line in sj_text.splitlines():
         c = line.split("\t")
@@ -220,11 +221,21 @@ def extract_pcnt(sj_text, species):
             continue
         counts[(int(c[1]), int(c[2]))] = int(c[6])  # unique-mapping reads
     b = counts.get(bm, 0); total = counts.get(tot_i, 0)
-    s = max(total - b, 0)
+    # the shared junctions (exon17->18 + downstream exon18->19,19->20,20->21) all carry BOTH
+    # isoforms, so they should agree; their median is a coverage-robust "total" (immune to one
+    # flaky junction and to 3'-coverage bias), and the spread is a per-sample QC.
+    shared = [total] + [counts.get(d, 0) for d in dn]
+    ss = sorted(shared); m = len(ss)
+    total_robust = ss[m // 2] if m % 2 else (ss[m // 2 - 1] + ss[m // 2]) / 2
+    mx = max(shared); mn = min(shared)
+    spread = round((mx - mn) / mx, 3) if mx else None   # 0 = perfectly uniform; high = degraded/non-uniform
+    s = max(total_robust - b, 0)
     return {"b_marker": b, "b_marker_qc": (counts.get(bmq, 0) if bmq else None),
-            "total": total, "pcnt_s": s,
-            "pcnt_b_share": (b / total if total else None),
-            "pcnt_s_share": (s / total if total else None)}
+            "total": total, "shared": shared, "total_robust": total_robust,
+            "shared_spread": spread, "b_exceeds_shared": bool(b > total_robust),
+            "pcnt_s": s,
+            "pcnt_b_share": (min(b, total_robust) / total_robust if total_robust else None),
+            "pcnt_s_share": (s / total_robust if total_robust else None)}
 
 
 def advance(srr, species=None, layout=None, known=True):

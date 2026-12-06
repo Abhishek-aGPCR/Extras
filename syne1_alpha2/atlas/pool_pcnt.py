@@ -25,12 +25,15 @@ def pool(sheet, by, order):
         groups.setdefault(g, []).append(s["srr"])
     keys = [k for k in (order or []) if k in groups] + [k for k in groups if k not in (order or [])]
     print(f"\n### {d.get('geo', Path(sheet).stem)} — {d.get('title','')}")
-    print(f"{'arm':16} {'n':>2} {'PcntS_sh':>8} {'tot':>5} {'bmk':>5} | {'a2_sh':>6} {'a2':>4} {'giant':>5} | {'beta_sh':>7} {'beta':>5} {'akTot':>5}")
+    print(f"{'arm':16} {'n':>2} {'PcntS_sh':>8} {'totR':>5} {'bmk':>5} {'bad':>3} | {'a2_sh':>6} {'a2':>4} {'giant':>5} | {'beta_sh':>7} {'beta':>5} {'akTot':>5}")
     rowsout = {}
     for g in keys:
         srrs = groups[g]
+        # coverage-robust total (median of the shared junctions), falling back to legacy total
         b = sum((BF[s].get("b_marker") or 0) for s in srrs if s in BF)
-        tot = sum((BF[s].get("total") or 0) for s in srrs if s in BF)
+        tot = sum((BF[s].get("total_robust") if BF.get(s, {}).get("total_robust") is not None
+                   else (BF[s].get("total") or 0)) for s in srrs if s in BF)
+        nbad = sum(1 for s in srrs if s in BF and (BF[s].get("shared_spread") or 0) > 0.35)  # degraded/non-uniform coverage
         a2 = sum((BF[s].get("a2_unique") or 0) for s in srrs if s in BF)
         gi = sum((BF[s].get("giant_unique") or 0) for s in srrs if s in BF)
         aka = sum((BF[s].get("akap6_alpha") or 0) for s in srrs if s in BF)
@@ -43,7 +46,7 @@ def pool(sheet, by, order):
         rowsout[g] = dict(n=len(srrs), pcnt_s_share=ps, total=tot, b_marker=b, a2_share=a2s,
                           a2=a2, giant=gi, beta_share=bs, beta=beta, akap6_total=akt)
         f = lambda x, p=3: ("%.*f" % (p, x)) if x is not None else "  -  "
-        print(f"{g:16} {len(srrs):>2} {f(ps):>8} {tot:>5} {b:>5} | {f(a2s):>6} {a2:>4} {gi:>5} | {f(bs):>7} {beta:>5} {akt:>5}")
+        print(f"{g:16} {len(srrs):>2} {f(ps):>8} {tot:>5.0f} {b:>5} {nbad:>3} | {f(a2s):>6} {a2:>4} {gi:>5} | {f(bs):>7} {beta:>5} {akt:>5}")
     return rowsout
 
 

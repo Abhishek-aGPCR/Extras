@@ -12,6 +12,7 @@
     "b_marker": [46381841, 46385831],
     "b_marker_qc": [46367140, 46381693],
     "total": [46385984, 46388741],
+    "downstream": [[46388885, 46389198], [46389432, 46390669], [46390833, 46391163]],
     "note": "b_marker = exon16->exon17 (B-only, immediately upstream of the Pcnt S start inside exon 17); total = exon17->exon18 (shared: Pcnt S includes the last 37 bp of exon 17 from M1143 onward, then splices to exon 18 exactly like Pcnt B). Both GT-AG canonical (verified), unique-mapping. Pcnt S muscle fraction = max(1 - b_marker/total, 0). The robust readout is the TREND across tissues (same junctions, matched/pooled depth), as for akap6. QC: total (exon17->18) is validated by agreement with the downstream shared junctions exon18->19 [46388885,46389198] and exon19->20 [46389432,46390669]. NOTE: b_marker_qc (exon15->exon16 [46367140,46381693]) is NOT a reliable Pcnt-B proxy - the exon15-16-17 region carries alternative donors (e.g. 46375110->46381693) so exon15->16 does not track exon16->17; keep it only as a rough coverage sentinel, not for the S/B split."
   }
 }
