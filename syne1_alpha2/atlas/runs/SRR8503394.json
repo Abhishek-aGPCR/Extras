@@ -1,0 +1,28 @@
+{
+  "srr": "SRR8503394",
+  "species": "human",
+  "layout": "paired",
+  "known": true,
+  "history_id": "11ac94870d0bb33aa6d617aa717f423e",
+  "steps": {
+    "fasterq": {
+      "job": "4838ba20a6d86765ff6fb2a5b4a2a814",
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555eec904780e01bc67e"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e993380e90b97cbc2"
+        }
+      }
+    },
+    "known_sj": {
+      "id": "40160950115d555e8d9a41f847912431"
+    }
+  },
+  "created": "2026-12-06T13:44:35Z"
+}

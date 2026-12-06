@@ -1,0 +1,19 @@
+{
+  "study": "adult human tissue panel (reused from the nesprin cross-species RNA-seq panel, scripts/11)",
+  "species": "human",
+  "layout": "paired",
+  "title": "PCNT Pcnt B vs Pcnt S in adult human tissue: striated muscle (heart) vs non-muscle (brain, osteoclast)",
+  "citation": "Adult human RNA-seq: healthy left ventricle (GSM9484163-165), frontal cortex (PRJNA1517665), monocyte-derived osteoclasts (PRJNA1504327). Same libraries used for the nesprin-1a2 cross-species junction panel.",
+  "note": "Direct test of the user's question: do muscle tissues preferentially use the short, muscle-specific Pcnt S (= total - b_marker) over the default centrosomal Pcnt B? Mirrors the nesprin-1a2 human_heart/brain/osteoclast panel exactly. Pcnt S is reported muscle-specific (Steinfeldt, Vergarajauregui et al., JCDD 2021). STAR genome-wide unique-mapping gives the mappability-clean b_marker/total counts; b_marker_qc (exon15->16) is an independent B-only coverage control. Each run also yields nesprin-a2/giant and mAKAPbeta from the same alignment.",
+  "samples": [
+    {"srr": "SRR37034261", "title": "healthy adult left ventricle rep1", "arm": "muscle", "tissue": "heart (left ventricle)"},
+    {"srr": "SRR37034259", "title": "healthy adult left ventricle rep2", "arm": "muscle", "tissue": "heart (left ventricle)"},
+    {"srr": "SRR37034257", "title": "healthy adult left ventricle rep3", "arm": "muscle", "tissue": "heart (left ventricle)"},
+    {"srr": "SRR40332934", "title": "adult frontal cortex (control)", "arm": "non-muscle", "tissue": "brain (frontal cortex)"},
+    {"srr": "SRR40332935", "title": "adult frontal cortex rep2", "arm": "non-muscle", "tissue": "brain (frontal cortex)"},
+    {"srr": "SRR40332938", "title": "adult frontal cortex rep3", "arm": "non-muscle", "tissue": "brain (frontal cortex)"},
+    {"srr": "SRR39902634", "title": "monocyte-derived osteoclast rep1", "arm": "non-muscle", "tissue": "osteoclast (monocyte-derived)"},
+    {"srr": "SRR39902635", "title": "monocyte-derived osteoclast rep2", "arm": "non-muscle", "tissue": "osteoclast (monocyte-derived)"},
+    {"srr": "SRR39902636", "title": "monocyte-derived osteoclast rep3", "arm": "non-muscle", "tissue": "osteoclast (monocyte-derived)"}
+  ]
+}

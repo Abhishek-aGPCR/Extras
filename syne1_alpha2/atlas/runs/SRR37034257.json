@@ -1,0 +1,39 @@
+{
+  "srr": "SRR37034257",
+  "species": "human",
+  "layout": "paired",
+  "known": true,
+  "history_id": "11ac94870d0bb33a6861a4bdfe96719a",
+  "steps": {
+    "fasterq": {
+      "job": "4838ba20a6d867656ab57fc81f76c3ad",
+      "tool": "toolshed.g2.bx.psu.edu/repos/iuc/sra_tools/fasterq_dump/3.1.1+galaxy2",
+      "fastq_ref": {
+        "mode": "paired",
+        "input1": {
+          "src": "hda",
+          "id": "40160950115d555e47477fba55fbfd92"
+        },
+        "input2": {
+          "src": "hda",
+          "id": "40160950115d555e9c5ef930f7bd1c26"
+        }
+      }
+    },
+    "known_sj": {
+      "id": "40160950115d555e072839fb7813045f"
+    },
+    "star": {
+      "job": "4838ba20a6d867659ada53b32548dfd2",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555ee9905ca3e1823c26",
+        "40160950115d555ea6bf4f8dcf0f4cc9",
+        "40160950115d555ef9fc89ed29286826"
+      ],
+      "sj_id": "40160950115d555ea6bf4f8dcf0f4cc9"
+    }
+  },
+  "created": "2026-12-06T13:39:41Z"
+}

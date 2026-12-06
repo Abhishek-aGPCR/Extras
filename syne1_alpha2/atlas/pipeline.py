@@ -25,6 +25,7 @@ from galaxy_client import GX  # noqa: E402
 RUNS = HERE / "runs"
 JUNCTIONS = json.loads((HERE / "junctions.json").read_text())
 AKAP6 = json.loads((HERE / "akap6_junctions.json").read_text())
+PCNT = json.loads((HERE / "pcnt_junctions.json").read_text())
 # STAR built-in index: match the genomeDir option whose label contains one of these per species.
 # The built-in index assembly MUST equal the assembly the junction coords were derived on
 # (junctions.json), else SJ.out.tab coordinates won't line up. zebrafish/human/mouse match;
@@ -199,6 +200,33 @@ def extract_akap6(sj_text, species):
             "beta_share": (beta / total if total else None)}
 
 
+def extract_pcnt(sj_text, species):
+    """PCNT Pcnt B (big/kendrin, centrosomal) vs Pcnt S (short, striated-muscle NE-MTOC) from
+    SJ.out.tab: b_marker is a Pcnt-B-only junction upstream of the internal Pcnt S start (M1143),
+    total is a shared downstream junction, Pcnt S = total − b_marker (same subtraction as the
+    akap6 mAKAPβ and the nesprin-1α2 analyses). b_marker_qc is an independent, further-upstream
+    B-only junction for coverage/mappability QC. Coords in atlas/pcnt_junctions.json. Pcnt S is
+    muscle-specific (Steinfeldt, Vergarajauregui et al., JCDD 2021). Returns None where undefined."""
+    j = PCNT.get(species)
+    if not j:
+        return None
+    chrom = str(j["chrom"]).lstrip("chr")
+    bm = tuple(j["b_marker"]); tot_i = tuple(j["total"])
+    bmq = tuple(j["b_marker_qc"]) if j.get("b_marker_qc") else None
+    counts = {}
+    for line in sj_text.splitlines():
+        c = line.split("\t")
+        if len(c) < 9 or c[0].lstrip("chr") != chrom:
+            continue
+        counts[(int(c[1]), int(c[2]))] = int(c[6])  # unique-mapping reads
+    b = counts.get(bm, 0); total = counts.get(tot_i, 0)
+    s = max(total - b, 0)
+    return {"b_marker": b, "b_marker_qc": (counts.get(bmq, 0) if bmq else None),
+            "total": total, "pcnt_s": s,
+            "pcnt_b_share": (b / total if total else None),
+            "pcnt_s_share": (s / total if total else None)}
+
+
 def advance(srr, species=None, layout=None, known=True):
     gx = GX()
     st = load(srr)
@@ -285,6 +313,9 @@ def advance(srr, species=None, layout=None, known=True):
     ak = extract_akap6(sj_text, species)      # mAKAPα/β usage from the same alignment (canonical junctions)
     if ak is not None:
         st["akap6"] = ak
+    pc = extract_pcnt(sj_text, species)       # PCNT Pcnt B/Pcnt S from the same alignment (canonical junctions)
+    if pc is not None:
+        st["pcnt"] = pc
     st["completed"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     save(st)
     print(f"[done] {srr} α2={res['alpha2_unique']} (motif {res['alpha2_motif']}) "

@@ -1,0 +1,20 @@
+{
+  "study": "SRP182844",
+  "geo": "GSE125862",
+  "species": "human",
+  "layout": "paired",
+  "title": "hiPSC-CM maturation cocktail containing T3 + dexamethasone (TDI) vs DMSO vs adult LV (GSE125862)",
+  "citation": "Gentillon C, Xu C et al., J Mol Cell Cardiol 2019, doi:10.1016/j.yjmcc.2019.05.003. IMR90 hiPSC-CM 3D cardiac spheres, day 28.",
+  "note": "BEST-AVAILABLE PROXY for the user's +/-T3/+/-dexamethasone question (the decisive +/-T3/+/-dex factorial or mature-then-add-hormone timecourse does NOT exist as public hiPSC-CM RNA-seq; Parikh 2017 Circ Res is the gold 2x2 but functional-only, no deposit). Here the 'Treat' arm is a 5-factor cocktail = T3 + dexamethasone + IGF-1 + HIF-1a inhibitor + PPARa agonist (WY-14643), applied DURING maturation. So it informs the BLOCK/gating side only (hormones present throughout; no high-a2 starting point to repress) and T3/dex are NOT isolated from the metabolic factors. Value: it is the only hiPSC-CM RNA-seq with T3+dex actually present in a treatment arm, and it has an adult-LV anchor processed identically -> reads the immature(DMSO) -> cocktail(Treat) -> adult(LV) ladder for a2, Pcnt S and mAKAPbeta together. One lane per biosample (3 more lanes each exist: DMSO 370-381, LV 382-393, Treat 394-405 -> add lanes if depth is marginal).",
+  "samples": [
+    {"srr": "SRR8503370", "title": "DMSO vehicle rep1", "arm": "DMSO", "biosample": "SAMN10841542"},
+    {"srr": "SRR8503374", "title": "DMSO vehicle rep2", "arm": "DMSO", "biosample": "SAMN10841541"},
+    {"srr": "SRR8503378", "title": "DMSO vehicle rep3", "arm": "DMSO", "biosample": "SAMN10841540"},
+    {"srr": "SRR8503394", "title": "Treat (T3+Dex+IGF1+HIF1a-i+PPARa-ag) rep1", "arm": "Treat", "biosample": "SAMN10841530"},
+    {"srr": "SRR8503398", "title": "Treat (T3+Dex+IGF1+HIF1a-i+PPARa-ag) rep2", "arm": "Treat", "biosample": "SAMN10841529"},
+    {"srr": "SRR8503402", "title": "Treat (T3+Dex+IGF1+HIF1a-i+PPARa-ag) rep3", "arm": "Treat", "biosample": "SAMN10841528"},
+    {"srr": "SRR8503382", "title": "adult left ventricle rep1", "arm": "LV", "biosample": "SAMN10841538"},
+    {"srr": "SRR8503386", "title": "adult left ventricle rep2", "arm": "LV", "biosample": "SAMN10841537"},
+    {"srr": "SRR8503390", "title": "adult left ventricle rep3", "arm": "LV", "biosample": "SAMN10841536"}
+  ]
+}
