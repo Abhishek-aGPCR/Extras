@@ -1,0 +1,22 @@
+{
+  "study": "deep adult human skeletal-muscle vs non-muscle PCNT contrast (definitive Pcnt S/B tissue test)",
+  "species": "human",
+  "layout": "paired",
+  "title": "PCNT Pcnt S vs Pcnt B in deep adult human skeletal muscle vs non-muscle (fibroblast, adipose)",
+  "citation": "Skeletal muscle (vastus lateralis): GSE175495 young healthy adults (Divergent immunometabolic changes in adipose and skeletal muscle with ageing; same subjects as the adipose arm) and GSE157585 placebo pre-training baseline (Metformin alters skeletal-muscle transcriptome adaptations to resistance training in older adults). Non-muscle: GSE175495 subcutaneous adipose (same subjects as muscle) and GSE198675 untreated healthy-donor primary dermal fibroblasts (WT controls). All open-access on SRA; PAIRED Illumina RNA-seq, polyA/cDNA.",
+  "note": "Makes the PCNT tissue contrast DEFINITIVE after the earlier adult triad (heart/brain/osteoclast) proved underpowered or degraded at the lowly-expressed PCNT locus. Two independent skeletal-muscle sources (the canonical Pcnt S tissue; Steinfeldt, Vergarajauregui et al., JCDD 2021) and two independent non-muscle references, chosen for DEPTH and coverage-uniform RNA quality (fresh biopsy / cultured primary cells, never post-mortem). GSE175495 muscle and adipose are the SAME healthy subjects -> same-prep batch control. Readout is the within-gene Pcnt S share (= max(1 - b_marker/total_robust, 0)), self-normalising so cross-study prep differences do not bias it; coverage-robust total (median of shared junctions) + shared_spread QC flag any non-uniform sample. Each run also yields nesprin-a2/giant and mAKAPbeta from the same alignment (NE-MTOC trio). Depths (read pairs): GSE175495 ~51-55M (2x75); GSE157585 ~67-83M (2x150); GSE198675 ~50-63M (2x150). All verified PAIRED human RNA-Seq cDNA via SRA runinfo 2026-12-06.",
+  "samples": [
+    {"srr": "SRR14639329", "title": "vastus lateralis, young healthy adult rep1", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE175495"},
+    {"srr": "SRR14639333", "title": "vastus lateralis, young healthy adult rep2", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE175495"},
+    {"srr": "SRR14639330", "title": "vastus lateralis, young healthy adult rep3", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE175495"},
+    {"srr": "SRR14639360", "title": "subcutaneous adipose, young healthy adult rep1 (same subjects as muscle)", "arm": "non-muscle", "tissue": "subcutaneous adipose", "source": "GSE175495"},
+    {"srr": "SRR14639358", "title": "subcutaneous adipose, young healthy adult rep2 (same subjects as muscle)", "arm": "non-muscle", "tissue": "subcutaneous adipose", "source": "GSE175495"},
+    {"srr": "SRR14639350", "title": "subcutaneous adipose, young healthy adult rep3 (same subjects as muscle)", "arm": "non-muscle", "tissue": "subcutaneous adipose", "source": "GSE175495"},
+    {"srr": "SRR12604139", "title": "vastus lateralis, placebo pre-training baseline rep1", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE157585"},
+    {"srr": "SRR12604137", "title": "vastus lateralis, placebo pre-training baseline rep2", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE157585"},
+    {"srr": "SRR12604184", "title": "vastus lateralis, placebo pre-training baseline rep3", "arm": "muscle", "tissue": "skeletal muscle (vastus lateralis)", "source": "GSE157585"},
+    {"srr": "SRR18331473", "title": "primary dermal fibroblast, healthy donor (WT control) rep1", "arm": "non-muscle", "tissue": "dermal fibroblast (primary, cultured)", "source": "GSE198675"},
+    {"srr": "SRR18331472", "title": "primary dermal fibroblast, healthy donor (WT control) rep2", "arm": "non-muscle", "tissue": "dermal fibroblast (primary, cultured)", "source": "GSE198675"},
+    {"srr": "SRR18331471", "title": "primary dermal fibroblast, healthy donor (WT control) rep3", "arm": "non-muscle", "tissue": "dermal fibroblast (primary, cultured)", "source": "GSE198675"}
+  ]
+}
