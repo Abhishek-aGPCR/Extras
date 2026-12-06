@@ -35,5 +35,32 @@
       "sj_id": "40160950115d555ed7982cf1715e5f57"
     }
   },
-  "created": "2026-12-06T13:44:29Z"
+  "created": "2026-12-06T13:44:29Z",
+  "result": {
+    "alpha2_unique": 0,
+    "alpha2_multi": 0,
+    "alpha2_motif": null,
+    "giant_unique": 1,
+    "giant_multi": 0,
+    "giant_motif": 2,
+    "alpha2_share_unique": 0.0,
+    "junction_reads_total": 1
+  },
+  "akap6": {
+    "alpha_marker": 3,
+    "alpha_marker_qc": 0,
+    "total": 6,
+    "beta": 3,
+    "alpha_share": 0.5,
+    "beta_share": 0.5
+  },
+  "pcnt": {
+    "b_marker": 4,
+    "b_marker_qc": 1,
+    "total": 1,
+    "pcnt_s": 0,
+    "pcnt_b_share": 4.0,
+    "pcnt_s_share": 0.0
+  },
+  "completed": "2026-12-06T13:58:14Z"
 }
