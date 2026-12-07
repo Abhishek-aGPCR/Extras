@@ -22,7 +22,54 @@
     },
     "known_sj": {
       "id": "40160950115d555e9e1d83fe8de853dd"
+    },
+    "star": {
+      "job": "4838ba20a6d867655484b50772d53092",
+      "genomeDir": "hg38canon",
+      "known": true,
+      "outputs": [
+        "40160950115d555e71a601c2885b97ce",
+        "40160950115d555ee50931fac6a1d7f3",
+        "40160950115d555e16f22eaa2e29e29d"
+      ],
+      "sj_id": "40160950115d555ee50931fac6a1d7f3"
     }
   },
-  "created": "2026-12-07T08:28:36Z"
+  "created": "2026-12-07T08:28:36Z",
+  "result": {
+    "alpha2_unique": 39,
+    "alpha2_multi": 0,
+    "alpha2_motif": 4,
+    "giant_unique": 100,
+    "giant_multi": 2,
+    "giant_motif": 2,
+    "alpha2_share_unique": 0.2805755395683453,
+    "junction_reads_total": 139
+  },
+  "akap6": {
+    "alpha_marker": 463,
+    "alpha_marker_qc": 125,
+    "total": 496,
+    "beta": 33,
+    "alpha_share": 0.9334677419354839,
+    "beta_share": 0.06653225806451613
+  },
+  "pcnt": {
+    "b_marker": 96,
+    "b_marker_qc": 57,
+    "total": 51,
+    "shared": [
+      51,
+      68,
+      86,
+      46
+    ],
+    "total_robust": 59.5,
+    "shared_spread": 0.465,
+    "b_exceeds_shared": true,
+    "pcnt_s": 0,
+    "pcnt_b_share": 1.0,
+    "pcnt_s_share": 0.0
+  },
+  "completed": "2026-12-07T11:44:44Z"
 }

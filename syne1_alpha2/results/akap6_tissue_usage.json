@@ -9,20 +9,37 @@
   ],
   "tissues": {
     "neuronal (iPSC cortical neuron)": {
-      "n": 1,
-      "alpha": 370,
-      "total": 425,
-      "beta": 55,
-      "alpha_qc": 365,
-      "alpha_frac": 0.871,
-      "beta_frac": 0.129,
+      "n": 3,
+      "alpha": 1113,
+      "total": 1297,
+      "beta": 184,
+      "alpha_e3e4_shared": 1168,
+      "alpha_frac": 0.858,
+      "beta_frac": 0.142,
       "per_sample": [
         {
+          "srr": "SRR33374987",
+          "alpha": 396,
+          "total": 490,
+          "beta": 94,
+          "alpha_e3e4_shared": 426,
+          "beta_frac": 0.192
+        },
+        {
+          "srr": "SRR33375005",
+          "alpha": 352,
+          "total": 382,
+          "beta": 30,
+          "alpha_e3e4_shared": 372,
+          "beta_frac": 0.079
+        },
+        {
           "srr": "SRR33374973",
-          "alpha": 370,
+          "alpha": 365,
           "total": 425,
-          "beta": 55,
-          "beta_frac": 0.129
+          "beta": 60,
+          "alpha_e3e4_shared": 370,
+          "beta_frac": 0.141
         }
       ],
       "label": "neuronal \u2014 iPSC cortical neuron",
@@ -31,20 +48,37 @@
       "source": "SRP582221"
     },
     "heart (non-failing donor LV)": {
-      "n": 1,
-      "alpha": 421,
-      "total": 519,
-      "beta": 98,
-      "alpha_qc": 173,
-      "alpha_frac": 0.811,
-      "beta_frac": 0.189,
+      "n": 3,
+      "alpha": 471,
+      "total": 1624,
+      "beta": 1153,
+      "alpha_e3e4_shared": 1500,
+      "alpha_frac": 0.29,
+      "beta_frac": 0.71,
       "per_sample": [
         {
+          "srr": "SRR28574091",
+          "alpha": 125,
+          "total": 496,
+          "beta": 371,
+          "alpha_e3e4_shared": 463,
+          "beta_frac": 0.748
+        },
+        {
+          "srr": "SRR28574088",
+          "alpha": 173,
+          "total": 609,
+          "beta": 436,
+          "alpha_e3e4_shared": 616,
+          "beta_frac": 0.716
+        },
+        {
           "srr": "SRR28574092",
-          "alpha": 421,
+          "alpha": 173,
           "total": 519,
-          "beta": 98,
-          "beta_frac": 0.189
+          "beta": 346,
+          "alpha_e3e4_shared": 421,
+          "beta_frac": 0.667
         }
       ],
       "label": "heart \u2014 non-failing donor LV",
@@ -54,33 +88,36 @@
     },
     "skeletal muscle (vastus lateralis)": {
       "n": 3,
-      "alpha": 472,
+      "alpha": 91,
       "total": 672,
-      "beta": 200,
-      "alpha_qc": 91,
-      "alpha_frac": 0.702,
-      "beta_frac": 0.298,
+      "beta": 581,
+      "alpha_e3e4_shared": 472,
+      "alpha_frac": 0.135,
+      "beta_frac": 0.865,
       "per_sample": [
         {
           "srr": "SRR12604139",
-          "alpha": 119,
+          "alpha": 46,
           "total": 192,
-          "beta": 73,
-          "beta_frac": 0.38
+          "beta": 146,
+          "alpha_e3e4_shared": 119,
+          "beta_frac": 0.76
         },
         {
           "srr": "SRR12604137",
-          "alpha": 195,
+          "alpha": 24,
           "total": 261,
-          "beta": 66,
-          "beta_frac": 0.253
+          "beta": 237,
+          "alpha_e3e4_shared": 195,
+          "beta_frac": 0.908
         },
         {
           "srr": "SRR12604184",
-          "alpha": 158,
+          "alpha": 21,
           "total": 219,
-          "beta": 61,
-          "beta_frac": 0.279
+          "beta": 198,
+          "alpha_e3e4_shared": 158,
+          "beta_frac": 0.904
         }
       ],
       "label": "skeletal muscle \u2014 vastus lateralis",
@@ -90,33 +127,36 @@
     },
     "osteoclast (mature, multinucleated)": {
       "n": 3,
-      "alpha": 254,
+      "alpha": 0,
       "total": 410,
-      "beta": 156,
-      "alpha_qc": 0,
-      "alpha_frac": 0.62,
-      "beta_frac": 0.38,
+      "beta": 410,
+      "alpha_e3e4_shared": 254,
+      "alpha_frac": 0.0,
+      "beta_frac": 1.0,
       "per_sample": [
         {
           "srr": "SRR22473268",
-          "alpha": 53,
+          "alpha": 0,
           "total": 92,
-          "beta": 39,
-          "beta_frac": 0.424
+          "beta": 92,
+          "alpha_e3e4_shared": 53,
+          "beta_frac": 1.0
         },
         {
           "srr": "SRR22473275",
-          "alpha": 178,
+          "alpha": 0,
           "total": 285,
-          "beta": 107,
-          "beta_frac": 0.375
+          "beta": 285,
+          "alpha_e3e4_shared": 178,
+          "beta_frac": 1.0
         },
         {
           "srr": "SRR22473272",
-          "alpha": 23,
+          "alpha": 0,
           "total": 33,
-          "beta": 10,
-          "beta_frac": 0.303
+          "beta": 33,
+          "alpha_e3e4_shared": 23,
+          "beta_frac": 1.0
         }
       ],
       "label": "osteoclast \u2014 mature multinucleated",
@@ -125,5 +165,5 @@
       "source": "GSE219114"
     }
   },
-  "method": "alpha_marker = AKAP6 exon3->exon4 (mAKAPalpha-only, upstream of the mAKAPbeta internal start); total = exon7->exon8 (shared). beta = total - alpha_marker. alpha_frac = alpha/total, beta_frac = beta/total: within-gene isoform fractions from STAR splice-junction reads, pooled per tissue (no library-size normalisation). Deep 2x150 libraries only -- the ratio is read-length/depth-sensitive (2x75 over-counts the alpha_marker). Cross-junction mappability makes the ABSOLUTE split approximate; the robust readout is the TREND across these matched tissues."
+  "method": "alpha = AKAP6 alpha_marker_qc, the upstream alpha-ONLY junction; total = exon7->exon8 (shared by both isoforms). beta = total - alpha; alpha_frac = alpha/total, beta_frac = beta/total: within-gene isoform fractions from STAR splice-junction reads, pooled per tissue (no library-size normalisation). The exon3->exon4 junction (alpha_e3e4_shared, diagnostic) is NOT alpha-specific: mAKAPbeta's internal translation start (residue 245) lies 157 bp into exon4, so beta mRNA still splices exon3->exon4 -- osteoclast reads 0 alpha_marker_qc but nonzero exon3->exon4, proving the latter is shared. Cross-junction mappability makes the ABSOLUTE split approximate; the robust readout is the tissue ordering (neuronal alpha-dominant; heart/skeletal/osteoclast beta-dominant)."
 }
