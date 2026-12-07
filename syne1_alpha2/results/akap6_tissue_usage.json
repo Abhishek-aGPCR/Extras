@@ -1,0 +1,129 @@
+{
+  "built": "2026-12-07",
+  "title": "AKAP6 mAKAP\u03b1 (neuronal) vs mAKAP\u03b2 (muscle/osteoclast) isoform usage \u2014 human tissues",
+  "tissue_order": [
+    "neuronal (iPSC cortical neuron)",
+    "heart (non-failing donor LV)",
+    "skeletal muscle (vastus lateralis)",
+    "osteoclast (mature, multinucleated)"
+  ],
+  "tissues": {
+    "neuronal (iPSC cortical neuron)": {
+      "n": 1,
+      "alpha": 370,
+      "total": 425,
+      "beta": 55,
+      "alpha_qc": 365,
+      "alpha_frac": 0.871,
+      "beta_frac": 0.129,
+      "per_sample": [
+        {
+          "srr": "SRR33374973",
+          "alpha": 370,
+          "total": 425,
+          "beta": 55,
+          "beta_frac": 0.129
+        }
+      ],
+      "label": "neuronal \u2014 iPSC cortical neuron",
+      "arm": "neuronal",
+      "readlen": "2x150",
+      "source": "SRP582221"
+    },
+    "heart (non-failing donor LV)": {
+      "n": 1,
+      "alpha": 421,
+      "total": 519,
+      "beta": 98,
+      "alpha_qc": 173,
+      "alpha_frac": 0.811,
+      "beta_frac": 0.189,
+      "per_sample": [
+        {
+          "srr": "SRR28574092",
+          "alpha": 421,
+          "total": 519,
+          "beta": 98,
+          "beta_frac": 0.189
+        }
+      ],
+      "label": "heart \u2014 non-failing donor LV",
+      "arm": "muscle",
+      "readlen": "2x145",
+      "source": "GSE263297"
+    },
+    "skeletal muscle (vastus lateralis)": {
+      "n": 3,
+      "alpha": 472,
+      "total": 672,
+      "beta": 200,
+      "alpha_qc": 91,
+      "alpha_frac": 0.702,
+      "beta_frac": 0.298,
+      "per_sample": [
+        {
+          "srr": "SRR12604139",
+          "alpha": 119,
+          "total": 192,
+          "beta": 73,
+          "beta_frac": 0.38
+        },
+        {
+          "srr": "SRR12604137",
+          "alpha": 195,
+          "total": 261,
+          "beta": 66,
+          "beta_frac": 0.253
+        },
+        {
+          "srr": "SRR12604184",
+          "alpha": 158,
+          "total": 219,
+          "beta": 61,
+          "beta_frac": 0.279
+        }
+      ],
+      "label": "skeletal muscle \u2014 vastus lateralis",
+      "arm": "muscle",
+      "readlen": "2x150",
+      "source": "GSE157585"
+    },
+    "osteoclast (mature, multinucleated)": {
+      "n": 3,
+      "alpha": 254,
+      "total": 410,
+      "beta": 156,
+      "alpha_qc": 0,
+      "alpha_frac": 0.62,
+      "beta_frac": 0.38,
+      "per_sample": [
+        {
+          "srr": "SRR22473268",
+          "alpha": 53,
+          "total": 92,
+          "beta": 39,
+          "beta_frac": 0.424
+        },
+        {
+          "srr": "SRR22473275",
+          "alpha": 178,
+          "total": 285,
+          "beta": 107,
+          "beta_frac": 0.375
+        },
+        {
+          "srr": "SRR22473272",
+          "alpha": 23,
+          "total": 33,
+          "beta": 10,
+          "beta_frac": 0.303
+        }
+      ],
+      "label": "osteoclast \u2014 mature multinucleated",
+      "arm": "osteoclast",
+      "readlen": "2x100",
+      "source": "GSE219114"
+    }
+  },
+  "method": "alpha_marker = AKAP6 exon3->exon4 (mAKAPalpha-only, upstream of the mAKAPbeta internal start); total = exon7->exon8 (shared). beta = total - alpha_marker. alpha_frac = alpha/total, beta_frac = beta/total: within-gene isoform fractions from STAR splice-junction reads, pooled per tissue (no library-size normalisation). Deep 2x150 libraries only -- the ratio is read-length/depth-sensitive (2x75 over-counts the alpha_marker). Cross-junction mappability makes the ABSOLUTE split approximate; the robust readout is the TREND across these matched tissues."
+}

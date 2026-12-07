@@ -1774,13 +1774,36 @@ function renderAkap6() {
       <div class="tablewrap"><table><thead><tr><th>Tissue</th><th>α / β</th><th class="r">split</th><th class="r">junction reads</th></tr></thead><tbody>${isoRows}</tbody></table></div>
       <p class="small muted prose"><b>Brain is α-dominant and skeletal muscle is β-only</b> — the same neuron-α / muscle-β split as mammals, and the skeletal-muscle β is exactly the isoform that binds nesprin-1α. (The brain's residual ~29% β is not a real second isoform: it comes almost entirely from one of five replicates, and that library carries <b>no muscle/cardiac markers</b> — it is the most neuronal of the five — so this is low-count noise in the β = total − α subtraction, <b>not muscle contamination</b>.) <b>Larval heart tells a different story once the four replicates are pooled</b>: akap6 there is low and <b>α-biased with no β excess above the noise floor</b> (the α-specific e2→e3 and total e3→e4 junctions are read-for-read equal, 32 vs 32; the single-library "50/50" was sampling noise). With neuronal signal in the 48 hpf dissected-heart prep (elavl3 high), this is most consistent with <b>neuronal mAKAPα carryover, not a cardiomyocyte-intrinsic β program</b> — and adult ventricle has akap6 off entirely. So the muscle mAKAPβ program — the nesprin-1α partner — is robustly present in <b>skeletal muscle but not in the zebrafish heart</b>, while nesprin-1α2 is cardiac: the mammalian cardiac mAKAPβ–nesprin-1α2 module is rewired in fish down to the isoform level. ${esc(IS.caveats || '')}</p>`;
   }
+  // ---- human AKAP6 α/β usage across tissues (deep 2x150) ----
+  const HT = DATA.akap6_human_tissue;
+  let humanTissueHTML = '';
+  if (HT && HT.tissues) {
+    const htOrder = (HT.tissue_order && HT.tissue_order.length) ? HT.tissue_order : Object.keys(HT.tissues);
+    const htRows = htOrder.filter(t => HT.tissues[t]).map(t => {
+      const d = HT.tissues[t];
+      const n = d.n || (d.per_sample ? d.per_sample.length : 0);
+      if (d.alpha_frac == null) return `<tr><td>${esc(d.label || t)}</td><td colspan="3" class="muted small">AKAP6 junctions not detected (n=${n})</td></tr>`;
+      const af = Math.round(d.alpha_frac * 100), bf = 100 - af;
+      const rl = d.readlen ? `<span class="small muted">${esc(d.readlen)}</span>` : '';
+      const floor = (d.readlen && /2x(75|100)/i.test(d.readlen)) ? ' <span class="small" style="color:#b07aa1" title="shorter reads over-count the 5′ α junction, so true β is ≥ shown">▲β floor</span>' : '';
+      return `<tr><td>${esc(d.label || t)}<br>${rl}</td>
+        <td style="min-width:160px"><div style="display:flex;height:15px;border-radius:3px;overflow:hidden;border:1px solid rgba(127,127,127,.3)">
+          <div style="width:${af}%;background:#4e79a7" title="mAKAPα ${af}%"></div><div style="width:${bf}%;background:#e15759" title="mAKAPβ ${bf}%"></div></div></td>
+        <td class="r mono">${af}%&nbsp;α / ${bf}%&nbsp;β${floor}</td>
+        <td class="r small muted">${d.alpha}&nbsp;α, ${d.beta}&nbsp;β&nbsp;(n=${n})</td></tr>`;
+    }).join('');
+    humanTissueHTML = `<div class="prose" style="margin-top:20px"><h2 class="section-title">Human AKAP6 — mAKAPα vs mAKAPβ across tissues</h2>
+      <p>The same α/β split in human, read from deep 2×150-class RNA-seq: <b>mAKAPα</b> (neuronal, full-length) vs <b>mAKAPβ</b> (muscle/cardiac internal-start isoform — the <b>nesprin-1α2 partner</b>, also the osteoclast isoform). We read the α-only <span class="mono">exon3→exon4</span> junction (upstream of the β start at residue 245) against the shared <span class="mono">exon7→exon8</span>; β = total − α (<span style="color:#4e79a7">■</span> α, <span style="color:#e15759">■</span> β).</p></div>
+      <div class="tablewrap"><table><thead><tr><th>Tissue</th><th>α / β</th><th class="r">split</th><th class="r">junction reads</th></tr></thead><tbody>${htRows}</tbody></table></div>
+      <p class="small muted prose"><b>Neuronal is the most mAKAPα-dominant; heart, skeletal muscle and osteoclast all carry more mAKAPβ</b> — the neuron-α / muscle-β split of the mammalian literature, now extended to the <b>osteoclast</b>, the third AKAP6–nesprin-1α2 tissue. The absolute split is mappability- and read-length-approximate: the α junction is 5′ and is over-counted in shorter libraries (▲β floor on the 2×100 osteoclast), so osteoclast's true β is an <b>underestimate</b> — it already shows the most β despite that floor. The robust readout is the <b>trend across these matched deep libraries</b>, not the exact percentages. ${esc(HT.method_note || '')}</p>`;
+  }
   $('#akap6box').innerHTML = `
   <div class="prose"><h2 class="section-title" style="margin-top:2px">AKAP6 &amp; nesprin-1α2 — a rewiring from mammals</h2>
   <p>In mammals, AKAP6 (mAKAP) is the nuclear-envelope scaffold that binds nesprin-1α at the striated-muscle and cardiomyocyte nuclear envelope, and the AKAP6–nesprin-1α2 module also occurs in osteoclasts. We measured <b>akap6</b> (RPKM-like, from gene-specific cDNA 25-mers) across zebrafish tissues, next to where the α2 junction is used.</p>
   <p><b>The two partners sit in different zebrafish tissues.</b> akap6 is skeletal-muscle-biased and markedly lower in the ventricle, whereas nesprin-1α2 is cardiac-specific (strong in ventricle, ≈0 in skeletal muscle — see the Cross-species tab). So in the zebrafish heart α2 is <b>orphaned</b> (no akap6 partner), and in skeletal muscle akap6 must partner a different nesprin-1 isoform: the mammalian cardiac mAKAP–nesprin module is not conserved. By contrast, <b>human osteoclasts express abundant AKAP6 (RPKM ≈ 250) and detectable α2</b>, so there the mammalian complex has both partners.</p>
   <p><b>And in the heart the two partners are anti-phased in time.</b> akap6 is present in the <b>larval</b> heart (48 hpf, ${n1(akLH)}) yet switched off in the <b>adult</b> ventricle (${n1(akVen)}) — the mirror image of nesprin-1α2, which is absent at 48 hpf and strong in the adult ventricle. So within the cardiac lineage the two partners are <b>never co-expressed at the same stage</b>; the one place both coincide is <b>larval skeletal muscle</b> (akap6 ${n1(akLM)} alongside α2 ≈ 95 %), a transient developmental window. <span class="muted">Caveat: the 48 hpf dissected-heart library carries some neuronal signal (elavl3), and AKAP6/mAKAPα is itself neuronally expressed, so the larval-heart value is an upper bound pending a purer cardiomyocyte prep; the cardiac markers myl7/mybpc3 confirm the sample is heart-enriched.</span></p></div>
   <div class="tablewrap"><table><thead><tr><th>Gene</th>${tissues.map(t => `<th class="r">${esc(t)}</th>`).join('')}<th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>${isoHTML}`;
+  <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>${isoHTML}${humanTissueHTML}`;
 }
 
 function hipscCondLabel(key) {
