@@ -1,0 +1,28 @@
+{
+  "study": "AKAP6 mAKAPalpha vs mAKAPbeta isoform usage across human tissues (deep 2x150 matched)",
+  "species": "human",
+  "layout": "paired",
+  "title": "AKAP6 mAKAPα (neuronal) vs mAKAPβ (muscle/osteoclast) isoform usage — human tissues",
+  "citation": "Neuronal: SRP582221/PRJNA1256902 iPSC-derived cortical i3Neurons, control genotype + non-targeting gRNA (2x150, 71-84M). Heart: SRP500055/GSE263297 non-failing donor left ventricle, pre-mortem/fresh (2x145, 83-95M). Skeletal muscle: GSE157585 vastus lateralis placebo baseline (2x150, reused from the PCNT skeletal-muscle sheet). Osteoclast: SRP410711/GSE219114 donor-derived mature multinucleated osteoclasts, RANKL-differentiated (2x100, 29-36M). All open-access SRA; verified PAIRED human RNA-Seq via runinfo 2026-12-07.",
+  "note": "Reads AKAP6 mAKAPalpha (neuronal full-length) vs mAKAPbeta (muscle/cardiac internal-start isoform, the nesprin-1a partner) from each alignment's stored akap6 block: alpha_marker = exon3->exon4 (alpha-only, upstream of the beta start), total = exon7->exon8 (shared), beta = total - alpha_marker. The absolute alpha/beta split is mappability-approximate and read-length/depth-sensitive (at 2x75 alpha_marker is over-counted and floors beta -- proven on shallow heart + 2x75 skeletal muscle), so this sheet uses DEEP 2x150 libraries for the neuronal/heart/skeletal arms; the osteoclast arm is the biologically faithful mature multinucleated cell but only 2x100/~30M (flagged). The robust readout is the TREND across these matched tissues: neuronal mAKAPalpha-dominant vs muscle/osteoclast mAKAPbeta-containing. Skeletal muscle SRRs already aligned (reused); the driver skips them. Each run also yields nesprin-a2/giant and Pcnt S from the same alignment.",
+  "tissue_order": [
+    "neuronal (iPSC cortical neuron)",
+    "heart (non-failing donor LV)",
+    "skeletal muscle (vastus lateralis)",
+    "osteoclast (mature, multinucleated)"
+  ],
+  "samples": [
+    {"srr": "SRR33374987", "tissue": "neuronal (iPSC cortical neuron)", "arm": "neuronal", "label": "neuronal — iPSC cortical neuron", "source": "SRP582221", "readlen": "2x150"},
+    {"srr": "SRR33375005", "tissue": "neuronal (iPSC cortical neuron)", "arm": "neuronal", "label": "neuronal — iPSC cortical neuron", "source": "SRP582221", "readlen": "2x150"},
+    {"srr": "SRR33374973", "tissue": "neuronal (iPSC cortical neuron)", "arm": "neuronal", "label": "neuronal — iPSC cortical neuron", "source": "SRP582221", "readlen": "2x150"},
+    {"srr": "SRR28574091", "tissue": "heart (non-failing donor LV)", "arm": "muscle", "label": "heart — non-failing donor LV", "source": "GSE263297", "readlen": "2x145"},
+    {"srr": "SRR28574088", "tissue": "heart (non-failing donor LV)", "arm": "muscle", "label": "heart — non-failing donor LV", "source": "GSE263297", "readlen": "2x145"},
+    {"srr": "SRR28574092", "tissue": "heart (non-failing donor LV)", "arm": "muscle", "label": "heart — non-failing donor LV", "source": "GSE263297", "readlen": "2x145"},
+    {"srr": "SRR12604139", "tissue": "skeletal muscle (vastus lateralis)", "arm": "muscle", "label": "skeletal muscle — vastus lateralis", "source": "GSE157585", "readlen": "2x150"},
+    {"srr": "SRR12604137", "tissue": "skeletal muscle (vastus lateralis)", "arm": "muscle", "label": "skeletal muscle — vastus lateralis", "source": "GSE157585", "readlen": "2x150"},
+    {"srr": "SRR12604184", "tissue": "skeletal muscle (vastus lateralis)", "arm": "muscle", "label": "skeletal muscle — vastus lateralis", "source": "GSE157585", "readlen": "2x150"},
+    {"srr": "SRR22473268", "tissue": "osteoclast (mature, multinucleated)", "arm": "osteoclast", "label": "osteoclast — mature multinucleated", "source": "GSE219114", "readlen": "2x100"},
+    {"srr": "SRR22473275", "tissue": "osteoclast (mature, multinucleated)", "arm": "osteoclast", "label": "osteoclast — mature multinucleated", "source": "GSE219114", "readlen": "2x100"},
+    {"srr": "SRR22473272", "tissue": "osteoclast (mature, multinucleated)", "arm": "osteoclast", "label": "osteoclast — mature multinucleated", "source": "GSE219114", "readlen": "2x100"}
+  ]
+}
