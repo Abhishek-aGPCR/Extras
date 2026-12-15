@@ -1720,6 +1720,9 @@ function renderKeyFindings() {
     `Sorted <b>72 hpf differentiating muscle</b> is almost entirely α2 (<b>${lmusc.alpha2_junction}</b> vs giant ${lmusc.giant_junction}; ${pctf(lmusc.alpha2_fraction)}) — the highest α2 share anywhere, above the adult ventricle. Yet adult skeletal muscle is ≈0: α2 marks active myogenesis, then switches off as muscle matures and is kept only by the heart.` });
   cards.push({ t: 'The AKAP6–nesprin-1α2 complex is rewired in fish', tab: 'akap6', c:
     `In zebrafish <b>akap6</b> is skeletal-muscle-biased${(akF != null && akV != null) ? ` (${akF.toFixed(1)}/${akS != null ? akS.toFixed(1) : '–'} in muscle vs ${akV.toFixed(2)} in ventricle)` : ''} while α2 is cardiac — the two partners sit in <b>different tissues</b>, and in the heart they are <b>anti-phased in time</b>${(akLH != null && akV != null) ? ` (akap6 ${akLH.toFixed(1)} in the 48 hpf larval heart → ${akV.toFixed(2)} in the adult, the mirror of α2)` : ''}, so the mammalian cardiac module is never co-assembled. Human osteoclasts${hosteo ? ` (α2 ${hosteo.alpha2_junction})` : ''} carry both partners.` });
+  if (DATA.gimpel_bioid) { const Gk = DATA.gimpel_bioid, zp = Gk.primary_zip7, ak6 = (Gk.controls || {}).Akap6;
+    cards.push({ t: 'A zinc switch for the complex — ZIP7 + CK2 already sit in the Nesprin-1α interactome', tab: 'complex', c:
+    `The α2–AKAP6 zinc clasp needs labile Zn²⁺. In the published Nesprin-1α BioID (Gimpel 2017), <b>both</b> the ER/SR zinc gate <b>ZIP7</b> (MT/MB ${(+zp.mt_over_mb).toFixed(2)}) and its activating kinase <b>CK2α/α′</b> are present and myotube-enriched, while <b>ZnT7 and all other zinc transporters are absent</b>${ak6 ? `, and the modelled partner Akap6/mAKAP is a strong hit (#${ak6.rank_by_myotube_ratio})` : ''} — independent support that <b>CK2 → ZIP7</b> could gate NE-MTOC assembly.` }); }
   if (DATA.screen) cards.push({ t: 'How to raise nesprin-1α2 — a lever screen', tab: 'screen', c:
     `Across ${DATA.screen.n_datasets || 'several'} hiPSC-CM α2-lever datasets, α2 is driven by <b>integrative maturation</b> — culture time (up to <b>11×</b>), 3D context and permissive media — and is <b>unmoved by single knobs</b>: metabolic-maturation media (MM11) suppress it; RBFOX2 dosage/overexpression, physical cues (e-stim, pacing, Ca²⁺, nanopattern) and KDM5 inhibition do nothing — and KDM5 itself <i>drives</i> maturation, so inhibiting it is the wrong direction. The <b>muscle scaffold mAKAPβ</b> is constitutively present and does <b>not</b> track α2 — so α2 is the limiting NE-MTOC part.` });
   cards.push({ t: 'SYNE1 c.23560G>T, resolved per isoform', tab: 'variant', c:
@@ -1856,6 +1859,40 @@ function renderComplex() {
       <p class="small muted">Full synthesis, precedent survey (DOIs) and falsifiable predictions: <span class="mono">${esc(TC.note_file)}</span>.</p></div></div>
   </div>
   <div class="prose"><p class="small muted" style="margin-top:14px;border-top:1px solid #eee;padding-top:10px"><b>Caveat.</b> ${esc(TC.caveat)}</p></div>`;
+
+  // ---- Candidate regulation: ZIP7/CK2 zinc switch + Gimpel 2017 BioID support ----
+  const G = DATA.gimpel_bioid;
+  if (G) {
+    const lab = { Slc39a7: 'ZIP7 / Slc39a7', Csnk2a1: 'CK2α / Csnk2a1', Csnk2a2: 'CK2α′ / Csnk2a2' };
+    const ppc = p => `${p.peptides} / ${p.psms} / ${(+p.coverage_pct).toFixed(1)}%`;
+    const bioRow = (p, hot) => `<tr${hot ? ' style="background:rgba(42,157,143,.10)"' : ''}>`
+      + `<td>${esc(lab[p.gene] || p.gene)}</td><td class="mono muted">${esc(p.uniprot)}</td>`
+      + `<td class="r mono">${(+p.mb_ratio).toFixed(2)}</td><td class="r mono">${(+p.mt_ratio).toFixed(2)}</td>`
+      + `<td class="r mono" style="font-weight:700">${(+p.mt_over_mb).toFixed(2)}</td>`
+      + `<td class="r mono muted">${ppc(p)}</td><td class="r">${p.mt_over_mb > 1 ? '<b>yes</b>' : 'no'}</td></tr>`;
+    const bioRows = [bioRow(G.primary_zip7, true)].concat((G.ck2_subunits || []).map(p => bioRow(p, false))).join('');
+    const ctrl = k => (G.controls || {})[k];
+    const cstr = (k, name) => { const c = ctrl(k); return c ? `${name} #${c.rank_by_myotube_ratio} (MT/MB ${(+c.mt_over_mb).toFixed(1)}, ${c.peptides} pep)` : name; };
+    const znAbsentN = (G.zinc_transporter_family && G.zinc_transporter_family.absent) ? G.zinc_transporter_family.absent.length : 0;
+    box.innerHTML += `
+    <div class="prose" style="margin-top:28px;border-top:2px solid #e3e3e3;padding-top:18px">
+      <h2 class="section-title">Candidate regulation — a ZIP7 / CK2 zinc switch</h2>
+      <p>Contact 2 needs <b>labile Zn²⁺</b>, so the question is what sets local [Zn²⁺] at the NE. The outer nuclear membrane is continuous with the ER/SR — the cell's main zinc store — so the ER/SR zinc machinery is positioned to gate the clasp. <b>ZIP7 (SLC39A7)</b> is the ER/SR transporter that releases Zn²⁺ into the cytosol, switched on by <b>CK2 phosphorylation at Ser275/276</b> (Taylor 2012); its antagonist <b>ZnT7 (SLC30A7)</b> reloads the store. Minimal model: CK2 → phospho-ZIP7 → Zn²⁺ at the NE face → clasp assembles; a phosphatase (<b>PP2A</b> is a documented mAKAP-signalosome component) would reset it. ZIP7 and CK2 are ubiquitous, so the NE-MTOC's tissue restriction is expected to come from <b>α2 / AKAP6 expression</b>, not a muscle-only zinc cofactor.</p>
+    </div>
+    <div class="prose"><h3 style="margin:16px 0 6px;font-size:16px">Independent support — both regulators are in the Gimpel 2017 Nesprin-1α BioID</h3>
+      <p class="small">BioID with Nesprin-1α as bait in C2C12 (myoblast → myotube); Data S1 lists <b>${G.totals.proteins_listed} proteins</b>, <b>${G.totals.myotube_enriched_MTMB_gt1} myotube-enriched</b> (MT/MB &gt; 1). Both the zinc gate and its kinase are present and rise with differentiation:</p></div>
+    <div class="tablewrap"><table><thead><tr><th>protein</th><th>UniProt</th><th class="r">myoblast</th><th class="r">myotube</th><th class="r">MT/MB</th><th class="r">pep / PSM / cov</th><th class="r">in the ${G.totals.myotube_enriched_MTMB_gt1}?</th></tr></thead><tbody>${bioRows}</tbody></table></div>
+    <div class="prose"><p class="small muted" style="margin-top:8px"><b>Specificity:</b> ZnT7 (Slc30a7) and every other SLC30/SLC39 member are <b>absent</b> (${znAbsentN} searched, none found), as are metallothioneins — not a blanket zinc-protein pulldown. <b>The list behaves:</b> ${cstr('Syne1', 'bait Syne1')}, ${cstr('Akap9', 'Akap9/Akap450')}, and <b>${cstr('Akap6', 'Akap6/mAKAP')}</b> — an independent strong capture of the modelled partner. ZIP7 is a weak hit (2 peptides, bottom of the enriched list); the CK2 subunits are solid IDs.</p></div>
+    <div class="prose"><h3 style="margin:18px 0 6px;font-size:16px">CK2-perturbation toolkit (experimental handles)</h3></div>
+    <div class="tablewrap"><table><thead><tr><th>inhibitor</th><th>CK2 potency</th><th>role</th></tr></thead><tbody>
+      <tr><td>TBB</td><td class="mono">IC₅₀ ≈ 0.9 µM</td><td class="small">classic tool; CK2-V66A = on-target genetic control</td></tr>
+      <tr><td>DMAT</td><td class="mono">IC₅₀ ≈ 0.1 µM</td><td class="small">classic tool, promiscuous (PIM / DYRK1A / HIPK2)</td></tr>
+      <tr><td>CX-4945 (silmitasertib)</td><td class="mono">Ki = 0.38 nM, oral</td><td class="small">potent, in-vivo-capable; CLK / DYRK off-targets</td></tr>
+      <tr><td>SGC-CK2-1 (+ SGC-CK2-1N)</td><td class="mono">low-nM, CK2-selective</td><td class="small">cleanest probe + matched negative control</td></tr>
+    </tbody></table></div>
+    <div class="prose"><p class="small">Suggested causal test: <b>SGC-CK2-1 (+ SGC-CK2-1N) + CX-4945</b> as orthogonal chemotypes, plus a CK2α genetic arm (siRNA or TBB-resistant CK2-V66A), reading <b>phospho-ZIP7(S275/276)</b>, cytosolic [Zn²⁺], and clasp-dependent AKAP6 NE retention.</p>
+      <p class="small muted" style="margin-top:12px;border-top:1px solid #eee;padding-top:9px"><b>Caveat.</b> ${esc(G.caveats)} Source: Gimpel et al., <i>Curr Biol</i> 2017 (<a href="https://doi.org/${esc(G.source.doi)}" target="_blank" rel="noopener">doi:${esc(G.source.doi)}</a>), Data S1 — values extracted in <span class="mono">complex/gimpel2017_bioid_results.json</span>; the source spreadsheet is not redistributed.</p></div>`;
+  }
 }
 
 function hipscCondLabel(key) {

@@ -140,6 +140,8 @@ def main() -> None:
     screen = load_json(screen_path) if screen_path.exists() else None
     two_contact_path = RESULTS / "two_contact_model.json"
     two_contact = load_json(two_contact_path) if two_contact_path.exists() else None
+    gimpel_path = ROOT / "complex" / "gimpel2017_bioid_results.json"
+    gimpel_bioid = load_json(gimpel_path) if gimpel_path.exists() else None
     hipsc_tc_path = RESULTS / "human_hipsc_timecourse_alpha2.json"
     hipsc_cond_path = RESULTS / "human_hipsc_conditions_alpha2.json"
     hipsc = dict(timecourse=load_json(hipsc_tc_path) if hipsc_tc_path.exists() else None,
@@ -399,7 +401,7 @@ def main() -> None:
         giant_msa_views=GIANT_MSA_VIEWS, domains_source=domains["source"], variant_check=vcheck, rnaseq=rnaseq, rnaseq_cross=rnaseq_cross,
         akap6=akap6, akap6_isoforms=akap6_isoforms, akap6_human_tissue=akap6_human_tissue,
         hipsc=hipsc, mammalian_primers=mammalian_primers,
-        screen=screen, two_contact=two_contact)
+        screen=screen, two_contact=two_contact, gimpel_bioid=gimpel_bioid)
     raw = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     (DATA / "viewer_data.json").write_text(raw)
     js = raw.replace("</", "<\\/")
