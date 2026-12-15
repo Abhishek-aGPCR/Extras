@@ -331,6 +331,7 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
       <button role="tab" id="t-evidence" aria-controls="tab-evidence" aria-selected="false" data-tab="evidence">Zebrafish α2 evidence</button>
       <button role="tab" id="t-crossspecies" aria-controls="tab-crossspecies" aria-selected="false" data-tab="crossspecies">Cross-species &amp; development</button>
       <button role="tab" id="t-akap6" aria-controls="tab-akap6" aria-selected="false" data-tab="akap6">AKAP6 rewiring</button>
+      <button role="tab" id="t-complex" aria-controls="tab-complex" aria-selected="false" data-tab="complex">α2–AKAP6 structure</button>
       <button role="tab" id="t-hipsc" aria-controls="tab-hipsc" aria-selected="false" data-tab="hipsc">hiPSC-CM maturation</button>
       <button role="tab" id="t-screen" aria-controls="tab-screen" aria-selected="false" data-tab="screen">α2 levers</button>
       <button role="tab" id="t-primers" aria-controls="tab-primers" aria-selected="false" data-tab="primers">Primers</button>
@@ -483,6 +484,11 @@ details.alltx > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
     <!-- AKAP6 rewiring -->
     <section class="tabpanel" id="tab-akap6" role="tabpanel" aria-labelledby="t-akap6" hidden>
       <div id="akap6box"></div>
+    </section>
+
+    <!-- α2–AKAP6 complex structure (two-contact model) -->
+    <section class="tabpanel" id="tab-complex" role="tabpanel" aria-labelledby="t-complex" hidden>
+      <div id="complexbox"></div>
     </section>
 
     <!-- hiPSC-CM maturation -->
@@ -679,6 +685,7 @@ function setTab(name, push = true) {
   if (name === 'keyfindings' && !kfDone) renderKeyFindings();
   if (name === 'crossspecies' && !csDone) renderCrossSpeciesTab();
   if (name === 'akap6' && !akDone) renderAkap6();
+  if (name === 'complex' && !complexDone) renderComplex();
   if (name === 'hipsc' && !hipscDone) renderHipsc();
   if (name === 'screen' && !screenDone) renderScreen();
   if (name === 'primers' && !prDone) renderPrimersTab();
@@ -1680,7 +1687,7 @@ function litBlock(V) {
 /* =====================================================================
    findings tabs: key findings · cross-species · akap6 · primers
    ===================================================================== */
-let kfDone = false, csDone = false, akDone = false, prDone = false, hipscDone = false, screenDone = false;
+let kfDone = false, csDone = false, akDone = false, prDone = false, hipscDone = false, screenDone = false, complexDone = false;
 function csGroup(panel, name) {
   const P = (DATA.rnaseq_cross || {})[panel];
   if (!P || !P.groups || !P.groups.length) return null;
@@ -1804,6 +1811,51 @@ function renderAkap6() {
   <p><b>And in the heart the two partners are anti-phased in time.</b> akap6 is present in the <b>larval</b> heart (48 hpf, ${n1(akLH)}) yet switched off in the <b>adult</b> ventricle (${n1(akVen)}) — the mirror image of nesprin-1α2, which is absent at 48 hpf and strong in the adult ventricle. So within the cardiac lineage the two partners are <b>never co-expressed at the same stage</b>; the one place both coincide is <b>larval skeletal muscle</b> (akap6 ${n1(akLM)} alongside α2 ≈ 95 %), a transient developmental window. <span class="muted">Caveat: the 48 hpf dissected-heart library carries some neuronal signal (elavl3), and AKAP6/mAKAPα is itself neuronally expressed, so the larval-heart value is an upper bound pending a purer cardiomyocyte prep; the cardiac markers myl7/mybpc3 confirm the sample is heart-enriched.</span></p></div>
   <div class="tablewrap"><table><thead><tr><th>Gene</th>${tissues.map(t => `<th class="r">${esc(t)}</th>`).join('')}<th>Role</th></tr></thead><tbody>${rows}</tbody></table></div>
   <p class="small muted prose">RPKM-like (reads/kb/million) from gene-specific cDNA 25-mers. Tissue markers (myl7/mybpc3 cardiac, mylpfa fast, smyhc1 slow, ctsk osteoclast) confirm identity; rpl13a normalises; elavl3 (neuronal) is a negative control. ${esc(A.note || '')}</p>${isoHTML}${humanTissueHTML}`;
+}
+
+function renderComplex() {
+  complexDone = true;
+  const TC = DATA.two_contact;
+  const box = $('#complexbox');
+  if (!TC) { box.innerHTML = '<div class="prose"><h2 class="section-title">α2–AKAP6 complex — two-contact model</h2><p class="muted">Model data not available in this build.</p></div>'; return; }
+  const c1 = TC.contacts[0], c2 = TC.contacts[1];
+  const yn = v => v ? '<b>yes</b>' : 'no';
+  // bipartite comparison (property × contact)
+  const cmp = [
+    ['nesprin-1α2 element', c1.nesprin, c2.nesprin],
+    ['AKAP6 element', c1.akap6, c2.akap6],
+    ['interaction', c1.bond, c2.bond],
+    ['zinc-dependent?', yn(c1.zinc), yn(c2.zinc)],
+    ['needs α2 N-terminus?', 'no', '<b>yes</b>'],
+    ['literature', c1.source, c2.source],
+  ].map(r => `<tr><td class="muted">${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+  const patchRows = (TC.patches || []).map(p => {
+    const nes = p.nesprin ? p.nesprin.join('–') : '–', ak = p.akap6 ? p.akap6.join('–') : '–';
+    const hot = /SR2|^SR1 /.test(p.region);
+    return `<tr${hot ? ' style="background:rgba(42,157,143,.08)"' : ''}><td>${esc(p.region)}</td><td class="r">${p.pairs}</td><td class="r mono">${nes}</td><td class="r mono">${ak}</td><td class="r mono" style="font-weight:600">${p.best_pae.toFixed(1)}</td><td class="r mono muted">${p.median_pae.toFixed(1)}</td></tr>`;
+  }).join('');
+  const znRows = (TC.zn_shell || []).map(z => `<tr><td class="mono">${esc(z.residue)}</td><td class="mono muted">${esc(z.atom)}</td><td class="r mono" style="font-weight:600">${z.dist.toFixed(2)} Å</td></tr>`).join('');
+  box.innerHTML = `
+  <div class="prose"><h2 class="section-title" style="margin-top:2px">${esc(TC.title)}</h2>
+  <p>${esc(TC.subtitle)} The two tethers share <b>no residues</b> and sit <b>${TC.separation_A} Å apart</b>, so they are genuine independent contacts — a constitutive spectrin anchor plus a zinc-gated, α2-specific reinforcement.</p></div>
+  <img alt="Two-contact model: overview + zinc clasp" src="data:image/jpeg;base64,${TC.figure_jpg_b64}" style="width:100%;max-width:1120px;height:auto;border:1px solid #e3e3e3;border-radius:8px;display:block;margin:12px 0 4px">
+  <p class="small muted" style="margin:0 0 16px">Left: the whole complex (opaque = the two contact patches). Right: the zinc clasp — nesprin Cys25/Cys27 + AKAP6 His822/His879 coordinating one Zn²⁺. An interactive, rotatable version is in the repo at <span class="mono">${esc(TC.interactive_file)}</span>.</p>
+
+  <div class="prose"><h3 style="margin:6px 0 6px;font-size:16px">The interface is bipartite</h3></div>
+  <div class="tablewrap"><table><thead><tr><th></th><th>Contact 1 — constitutive</th><th>Contact 2 — α2-specific</th></tr></thead><tbody>${cmp}</tbody></table></div>
+
+  <div class="prose"><h3 style="margin:18px 0 6px;font-size:16px">AF3 per-residue interface (585–1187 model)</h3>
+  <p class="small">Heavy-atom contacts &lt; 4.5 Å, classified along AKAP6; inter-chain PAE (Å) from the token matrix. <b>Contact 2</b> is the zinc clasp at <b>SR1 (Spectrin-1)</b>; <b>Contact 1</b> is the spectrin–spectrin patch at <b>SR2 (Spectrin-2)</b> — ~135 Å away, best PAE 1.7 Å, no zinc. ${esc(TC.iptm_note)}</p></div>
+  <div class="tablewrap"><table><thead><tr><th>AKAP6 region</th><th class="r">pairs</th><th class="r">nesprin</th><th class="r">AKAP6</th><th class="r">best PAE</th><th class="r">median</th></tr></thead><tbody>${patchRows}</tbody></table></div>
+
+  <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:18px">
+    <div style="flex:1;min-width:260px"><div class="prose"><h3 style="margin:0 0 6px;font-size:16px">Zn²⁺ coordination shell</h3><p class="small muted" style="margin:0 0 6px">Tetrahedral 2-Cys / 2-His, intermolecular.</p></div>
+      <div class="tablewrap"><table><thead><tr><th>ligand</th><th>atom</th><th class="r">Zn distance</th></tr></thead><tbody>${znRows}</tbody></table></div></div>
+    <div style="flex:1;min-width:260px"><div class="prose"><h3 style="margin:0 0 6px;font-size:16px">Why it's novel</h3>
+      <p class="small">${esc(TC.novelty)}</p>
+      <p class="small muted">Full synthesis, precedent survey (DOIs) and falsifiable predictions: <span class="mono">${esc(TC.note_file)}</span>.</p></div></div>
+  </div>
+  <div class="prose"><p class="small muted" style="margin-top:14px;border-top:1px solid #eee;padding-top:10px"><b>Caveat.</b> ${esc(TC.caveat)}</p></div>`;
 }
 
 function hipscCondLabel(key) {
