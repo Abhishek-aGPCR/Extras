@@ -187,3 +187,11 @@ rewards interface size and isolated spectrin repeats pack readily in AF3, so som
 generic SR packing — but the zinc staying coordinated *and* the interface tightening to 1.7 Å argue
 for a specific, zinc-anchored arrangement. Model 0 / one seed; more seeds, and reading which SRs
 contact nesprin from the model, would firm it up.
+
+**Resolved (2026-12-15):** reading the per-residue interface of the long model (coordinates now in
+hand) shows the "SR-extended interface" is a **second, distinct contact** — nesprin's spectrin region
+(~res 277–449) packing against AKAP6 **Spectrin-2 (1036–1150)**, ~135 Å from the zinc clasp and using
+no N-terminal/zinc residues. This is the published Pare 2005 spectrin–spectrin contact; the zinc clasp
+at SR1 is the novel, α2-specific second tether. Full analysis + the two-contact synthesis:
+**`complex/alpha2_akap6_two_contact_model.md`** (tool: `complex/interface_two_contact.py` →
+`complex/af3_interface_two_contact.json`).
