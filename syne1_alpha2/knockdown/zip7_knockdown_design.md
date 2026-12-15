@@ -63,14 +63,49 @@ pLKO.1 fwd: 5'-CCGGAAGAGGACTTCCATGGCCACACTCGAGTGTGGCCATGGAAGTCCTCTTTTTTTG-3'
 pLKO.1 rev: 5'-AATTCAAAAAAAGAGGACTTCCATGGCCACACTCGAGTGTGGCCATGGAAGTCCTCTT-3'
 ```
 
-### C. miR-E / miR-30 (shRNAmir) — 22-nt guides
+### C. miR-E (optimized miR-30) shRNAmir — full 97-nt hairpin cassettes
 
-For potent single-copy / in-vivo knockdown (LT3GEPIR etc.), feed the 22-nt guide into the miR-E
-(SplashRNA) 97-mer template:
+For potent single-copy / inducible / in-vivo knockdown (LT3GEPIR, SGEP, etc.). These are the
+**functional miR-E hairpins only** — the mature cassette that gets transcribed and processed,
+with **no XhoI/EcoRI PCR or cloning arms** (add those for your vector when you clone).
 
-- **sh1:** `GCCAAGUCAGCAGCCAGAUUCA`
-- **sh2:** `GUGAAGUUGUGUGCCAAGUCAG`
-- **sh3:** `CUGUGGCCAUGGAAGUCCUCUU`
+**Architecture** (DNA, 5′→3′, each exactly **97 nt**):
+
+```
+[5′ arm 18]        [passenger 22]          [loop 19]            [guide 22]            [3′ arm 16]
+TGCTGTTGACAGTGAGCG — passenger — TAGTGAAGCCACAGATGTA — guide — TGCCTACTGCCTCGGA
+```
+
+The **passenger** = reverse-complement of the guide, with its 5′-most base swapped to create the
+single **base-of-stem mismatch** that mimics endogenous miR-30 (needed for correct Drosha/Dicer
+processing): guide-3′ = A/T → passenger starts `C`; guide-3′ = C/G → passenger starts `A`.
+Constants and rule taken verbatim from the published miR-E 97-mer template and verified against
+three independent published miR-E constructs (shLuc, shNFAT5, miGPIbα).
+
+**ZIP7-sh1** *(lead)*  — guide `GCCAAGUCAGCAGCCAGAUUCA`
+```
+TGCTGTTGACAGTGAGCGCGAATCTGGCTGCTGACTTGGCTAGTGAAGCCACAGATGTAGCCAAGTCAGCAGCCAGATTCATGCCTACTGCCTCGGA
+```
+**ZIP7-sh2**  — guide `GUGAAGUUGUGUGCCAAGUCAG`
+```
+TGCTGTTGACAGTGAGCGATGACTTGGCACACAACTTCACTAGTGAAGCCACAGATGTAGTGAAGTTGTGTGCCAAGTCAGTGCCTACTGCCTCGGA
+```
+**ZIP7-sh3** *(independent region)*  — guide `CUGUGGCCAUGGAAGUCCUCUU`
+```
+TGCTGTTGACAGTGAGCGCAGAGGACTTCCATGGCCACAGTAGTGAAGCCACAGATGTACTGTGGCCATGGAAGTCCTCTTTGCCTACTGCCTCGGA
+```
+
+**Controls (miR-E):**
+```
+shSCR (22-nt shuffle of sh1 guide; BLAST before use):
+TGCTGTTGACAGTGAGCGATCGGTTCCTCGAAATGGTGTCTAGTGAAGCCACAGATGTAGACACCATTTCGAGGAACCGACTGCCTACTGCCTCGGA
+
+shLuc (luciferase-directed, field-standard neutral control; verbatim from a published miR-E):
+TGCTGTTGACAGTGAGCGCCCGCCTGAAGTCTCTGATTAATAGTGAAGCCACAGATGTATTAATCAGAGACTTCAGGCGGTTGCCTACTGCCTCGGA
+```
+
+To go into a vector these 97-mers are normally PCR-amplified with the standard miR-E primers
+(`miRE-Xho-fw` / `miRE-EcoR-rev`), which add the XhoI/EcoRI arms — intentionally **omitted here**.
 
 ## Caveats — read before ordering
 
@@ -101,5 +136,9 @@ For potent single-copy / in-vivo knockdown (LT3GEPIR etc.), feed the 22-nt guide
   `knockdown/fetch_cds.sh`).
 - `python3 -I knockdown/zip7_conserved_knockdown.py knockdown/cds > knockdown/zip7_knockdown_constructs.json`
   regenerates the full ranked list + all construct sequences (incl. pLKO.1 oligos + scramble).
-- Design rules: Ui-Tei et al. 2004; Reynolds et al. 2004. Vector format: Addgene pLKO.1-TRC;
-  miR-E: Fellmann et al. 2013 / SplashRNA (Pelossof et al. 2017).
+- Design rules: Ui-Tei et al. 2004; Reynolds et al. 2004. Vector format: Addgene pLKO.1-TRC.
+- miR-E backbone (5′ arm `TGCTGTTGACAGTGAGCG`, loop `TAGTGAAGCCACAGATGTA`, 3′ arm
+  `TGCCTACTGCCTCGGA`; 18+22+19+22+16 = 97) and the base-of-stem passenger mismatch rule are
+  from Fellmann et al. 2013 *Cell Rep* (doi:10.1016/j.celrep.2013.11.020) and the Nat-Protoc
+  shRNA-transgenic-mouse pipeline, cross-checked against three independent published miR-E/miR-30
+  constructs. SplashRNA guide prediction: Pelossof et al. 2017.

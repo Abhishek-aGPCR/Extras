@@ -6,7 +6,8 @@ Strategy: a single construct that works in all three species must target a site 
 CDS for exactly-conserved, transcript-unique 21-mers, score them against standard siRNA
 rules (Ui-Tei asymmetry/AU, Reynolds GC, no poly-runs, no UGUGU immunostim motif), pick a
 non-overlapping panel, and emit siRNA duplexes, pol-III shRNA hairpins + pLKO.1 cloning
-oligos, and 22-nt miR-E (miR-30) guides, plus a GC-matched scramble control.
+oligos, and full miR-E (optimized miR-30) 97-mer shRNAmir cassettes, plus scramble +
+published luciferase miR-E controls.
 
 Inputs (knockdown/cds/, NCBI RefSeq, fetched via E-utilities — see fetch_cds.sh):
   human  SLC39A7  NM_006979.3    (isoform 1, 469 aa)      human iso2 NM_001288777.2 (344 aa)
@@ -22,6 +23,13 @@ is NOT — BLAST each guide (and check SLC39A paralogs) before ordering.
 import sys, re, json, random, glob, os
 
 LOOP = "CTCGAG"                 # pLKO.1 / pSUPER-compatible 6-nt loop
+# miR-E (optimized miR-30) backbone constants (DNA, 5'->3'), verbatim from the published
+# 97-mer template (Fellmann et al. 2013 Cell Rep 10.1016/j.celrep.2013.11.020; Nat Protoc
+# shRNA-transgenic-mouse pipeline). Cross-checked against >=3 independent PMC full-text
+# miR-E/miR-30 constructs (shLuc, shNFAT5, miGPIbA): 18 + 22 + 19 + 22 + 16 = 97 nt.
+MIRE_ARM5 = "TGCTGTTGACAGTGAGCG"   # 5' basal stem / miR-30 context (18 nt)
+MIRE_LOOP = "TAGTGAAGCCACAGATGTA"  # miR-E loop (19 nt)
+MIRE_ARM3 = "TGCCTACTGCCTCGGA"     # 3' basal-stem element — the miR-E optimization (16 nt)
 # chosen panel: two sites in the conserved aa~321-325 patch (hit both human isoforms + m + r),
 # plus one independent site at aa~39 that also retains human isoform-2 coverage.
 CHOSEN = [961, 973, 115]        # 0-based start in the HUMAN NM_006979.3 CDS
@@ -33,6 +41,23 @@ rna = lambda s: s.replace("T", "U")
 gc = lambda s: 100.0 * (s.count("G") + s.count("C")) / len(s)
 maxrun = lambda s: max((len(m.group(0)) for m in re.finditer(r"(.)\1*", s)), default=0)
 immuno = lambda s: any(m in s for m in ("TGTGT", "GTCCTTCAA", "TATAAA"))
+
+
+def mir_e_97mer(guide22):
+    """Authentic miR-E (optimized miR-30) 97-mer shRNAmir cassette (DNA, 5'->3').
+
+    Layout: 5'arm + passenger(22) + loop + guide(22) + 3'arm, NO XhoI/EcoRI PCR/cloning arms.
+    The passenger is revcomp(guide) with its 5'-most base swapped to create ONE mismatch at
+    the base of the stem (the endogenous-miR-30 mimic required for correct Drosha/Dicer
+    processing). Swap rule (Nat Protoc pipeline, verified against published miR-E constructs):
+    guide 3' base A/T -> passenger[0]=C ; guide 3' base C/G -> passenger[0]=A."""
+    g = guide22.upper().replace("U", "T")
+    assert len(g) == 22, "miR-E guide must be 22 nt"
+    passenger = ("C" if g[-1] in "AT" else "A") + rc(g)[1:]   # base-of-stem mismatch at pos 1
+    cassette = MIRE_ARM5 + passenger + MIRE_LOOP + g + MIRE_ARM3
+    return dict(passenger22_5to3=passenger, guide22_5to3=g,
+                arm5=MIRE_ARM5, loop=MIRE_LOOP, arm3=MIRE_ARM3,
+                mir_e_97mer_DNA_5to3=cassette, length_nt=len(cassette))
 
 
 def read_one(path):
@@ -97,8 +122,12 @@ def construct(H, M, R, H2, i):
         shRNA_hairpin=dict(sense21=t21, loop=LOOP, antisense21=as21, terminator="TTTTT",
                            expressed_hairpin_DNA=f"{t21}{LOOP}{as21}TTTTT",
                            pLKO1_oligo_fwd_5to3=fwd, pLKO1_oligo_rev_5to3=rev),
-        miR_E_shRNAmir=dict(target22=t22, guide22_5to3=rna(rc(t22)),
-                            note="feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"),
+        miR_E_shRNAmir={**dict(target22=t22, guide22_5to3=rna(rc(t22))),
+                        **mir_e_97mer(rc(t22)),
+                        "note": ("97-mer = 5'arm + passenger22(base-of-stem mismatch) + loop + "
+                                 "guide22 + 3'arm; the functional miR-E hairpin only, NO XhoI/"
+                                 "EcoRI PCR arms. Express from an RNA-pol-II / miR-E vector "
+                                 "(e.g. LT3GEPIR, SGEP).")},
     )
 
 
@@ -122,7 +151,8 @@ def main():
     H, M, R, H2 = load(cdsdir)
     rows = scan(H, M, R, H2)
     panel = [construct(H, M, R, H2, i) for i in CHOSEN]
-    scr = scramble(rc(H[961:980]), H + M + R + H2)
+    scr = scramble(rc(H[961:980]), H + M + R + H2)          # 19-nt siRNA/shRNA scramble
+    scr22 = scramble(rc(H[961:983]), H + M + R + H2)        # 22-nt scramble for the miR-E control
     control = None
     if scr:
         control = dict(name="shSCR (control, GC-matched to ZIP7-sh1)",
@@ -130,6 +160,18 @@ def main():
                        sense_passenger_5to3=rna(rc(scr)) + "dTdT",
                        shRNA_sense21=rc(scr) + "GG",
                        note="Shuffled sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use.")
+        if scr22:
+            control["miR_E_shRNAmir"] = {
+                **mir_e_97mer(scr22),
+                "note": "22-nt shuffle of the sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use."}
+        control["published_reference_control_miR_E"] = dict(
+            name="luciferase-directed non-targeting miR-E (field-standard, recommended)",
+            guide22_5to3="TTAATCAGAGACTTCAGGCGGT",
+            mir_e_97mer_DNA_5to3=("TGCTGTTGACAGTGAGCG" "CCCGCCTGAAGTCTCTGATTAA"
+                                  "TAGTGAAGCCACAGATGTA" "TTAATCAGAGACTTCAGGCGGT"
+                                  "TGCCTACTGCCTCGGA"),
+            note="Luciferase has no mammalian target; sequence taken verbatim from a published "
+                 "miR-E construct. Use as a neutral control alongside shSCR.")
     out = dict(
         gene="SLC39A7 / Slc39a7 (ZIP7)",
         cds_refs=dict(human="NM_006979.3", mouse="NM_008202.2", rat="NM_001008885.2",

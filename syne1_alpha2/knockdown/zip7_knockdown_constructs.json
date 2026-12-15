@@ -170,8 +170,14 @@
       },
       "miR_E_shRNAmir": {
         "target22": "TGAATCTGGCTGCTGACTTGGC",
-        "guide22_5to3": "GCCAAGUCAGCAGCCAGAUUCA",
-        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+        "guide22_5to3": "GCCAAGTCAGCAGCCAGATTCA",
+        "passenger22_5to3": "CGAATCTGGCTGCTGACTTGGC",
+        "arm5": "TGCTGTTGACAGTGAGCG",
+        "loop": "TAGTGAAGCCACAGATGTA",
+        "arm3": "TGCCTACTGCCTCGGA",
+        "mir_e_97mer_DNA_5to3": "TGCTGTTGACAGTGAGCGCGAATCTGGCTGCTGACTTGGCTAGTGAAGCCACAGATGTAGCCAAGTCAGCAGCCAGATTCATGCCTACTGCCTCGGA",
+        "length_nt": 97,
+        "note": "97-mer = 5'arm + passenger22(base-of-stem mismatch) + loop + guide22 + 3'arm; the functional miR-E hairpin only, NO XhoI/EcoRI PCR arms. Express from an RNA-pol-II / miR-E vector (e.g. LT3GEPIR, SGEP)."
       }
     },
     {
@@ -203,8 +209,14 @@
       },
       "miR_E_shRNAmir": {
         "target22": "CTGACTTGGCACACAACTTCAC",
-        "guide22_5to3": "GUGAAGUUGUGUGCCAAGUCAG",
-        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+        "guide22_5to3": "GTGAAGTTGTGTGCCAAGTCAG",
+        "passenger22_5to3": "ATGACTTGGCACACAACTTCAC",
+        "arm5": "TGCTGTTGACAGTGAGCG",
+        "loop": "TAGTGAAGCCACAGATGTA",
+        "arm3": "TGCCTACTGCCTCGGA",
+        "mir_e_97mer_DNA_5to3": "TGCTGTTGACAGTGAGCGATGACTTGGCACACAACTTCACTAGTGAAGCCACAGATGTAGTGAAGTTGTGTGCCAAGTCAGTGCCTACTGCCTCGGA",
+        "length_nt": 97,
+        "note": "97-mer = 5'arm + passenger22(base-of-stem mismatch) + loop + guide22 + 3'arm; the functional miR-E hairpin only, NO XhoI/EcoRI PCR arms. Express from an RNA-pol-II / miR-E vector (e.g. LT3GEPIR, SGEP)."
       }
     },
     {
@@ -236,8 +248,14 @@
       },
       "miR_E_shRNAmir": {
         "target22": "AAGAGGACTTCCATGGCCACAG",
-        "guide22_5to3": "CUGUGGCCAUGGAAGUCCUCUU",
-        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+        "guide22_5to3": "CTGTGGCCATGGAAGTCCTCTT",
+        "passenger22_5to3": "CAGAGGACTTCCATGGCCACAG",
+        "arm5": "TGCTGTTGACAGTGAGCG",
+        "loop": "TAGTGAAGCCACAGATGTA",
+        "arm3": "TGCCTACTGCCTCGGA",
+        "mir_e_97mer_DNA_5to3": "TGCTGTTGACAGTGAGCGCAGAGGACTTCCATGGCCACAGTAGTGAAGCCACAGATGTACTGTGGCCATGGAAGTCCTCTTTGCCTACTGCCTCGGA",
+        "length_nt": 97,
+        "note": "97-mer = 5'arm + passenger22(base-of-stem mismatch) + loop + guide22 + 3'arm; the functional miR-E hairpin only, NO XhoI/EcoRI PCR arms. Express from an RNA-pol-II / miR-E vector (e.g. LT3GEPIR, SGEP)."
       }
     }
   ],
@@ -246,7 +264,23 @@
     "antisense_guide_5to3": "CGACCGUUAGAAAGUAACCdTdT",
     "sense_passenger_5to3": "GGUUACUUUCUAACGGUCGdTdT",
     "shRNA_sense21": "GGTTACTTTCTAACGGTCGGG",
-    "note": "Shuffled sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use."
+    "note": "Shuffled sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use.",
+    "miR_E_shRNAmir": {
+      "passenger22_5to3": "ATCGGTTCCTCGAAATGGTGTC",
+      "guide22_5to3": "GACACCATTTCGAGGAACCGAC",
+      "arm5": "TGCTGTTGACAGTGAGCG",
+      "loop": "TAGTGAAGCCACAGATGTA",
+      "arm3": "TGCCTACTGCCTCGGA",
+      "mir_e_97mer_DNA_5to3": "TGCTGTTGACAGTGAGCGATCGGTTCCTCGAAATGGTGTCTAGTGAAGCCACAGATGTAGACACCATTTCGAGGAACCGACTGCCTACTGCCTCGGA",
+      "length_nt": 97,
+      "note": "22-nt shuffle of the sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use."
+    },
+    "published_reference_control_miR_E": {
+      "name": "luciferase-directed non-targeting miR-E (field-standard, recommended)",
+      "guide22_5to3": "TTAATCAGAGACTTCAGGCGGT",
+      "mir_e_97mer_DNA_5to3": "TGCTGTTGACAGTGAGCGCCCGCCTGAAGTCTCTGATTAATAGTGAAGCCACAGATGTATTAATCAGAGACTTCAGGCGGTTGCCTACTGCCTCGGA",
+      "note": "Luciferase has no mammalian target; sequence taken verbatim from a published miR-E construct. Use as a neutral control alongside shSCR."
+    }
   },
   "caveats": [
     "On-target pan-species identity guaranteed; genome-wide off-target is NOT — BLAST each 19-mer guide against human/mouse/rat RefSeq and check SLC39A paralogs.",
