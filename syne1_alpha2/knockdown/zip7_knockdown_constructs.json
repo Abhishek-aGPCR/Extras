@@ -1,0 +1,256 @@
+{
+  "gene": "SLC39A7 / Slc39a7 (ZIP7)",
+  "cds_refs": {
+    "human": "NM_006979.3",
+    "mouse": "NM_008202.2",
+    "rat": "NM_001008885.2",
+    "human_isoform2": "NM_001288777.2"
+  },
+  "strategy": "single construct per site; 19-21 nt identical in human+mouse+rat (and human iso2)",
+  "n_conserved_unique_filtered": 33,
+  "ranked_candidates": [
+    {
+      "i": 961,
+      "hpos_cds": 962,
+      "aa": 321,
+      "target21": "TGAATCTGGCTGCTGACTTGG",
+      "sense19": "TGAATCTGGCTGCTGACTT",
+      "guide19": "AAGTCAGCAGCCAGATTCA",
+      "gc19": 47.4,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": true,
+      "score": 8
+    },
+    {
+      "i": 973,
+      "hpos_cds": 974,
+      "aa": 325,
+      "target21": "CTGACTTGGCACACAACTTCA",
+      "sense19": "CTGACTTGGCACACAACTT",
+      "guide19": "AAGTTGTGTGCCAAGTCAG",
+      "gc19": 47.4,
+      "uitei_4of4": true,
+      "guide_UGUGU": true,
+      "in_human_iso2": true,
+      "score": 7
+    },
+    {
+      "i": 956,
+      "hpos_cds": 957,
+      "aa": 319,
+      "target21": "GTACCTGAATCTGGCTGCTGA",
+      "sense19": "GTACCTGAATCTGGCTGCT",
+      "guide19": "AGCAGCCAGATTCAGGTAC",
+      "gc19": 52.6,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": true,
+      "score": 6
+    },
+    {
+      "i": 960,
+      "hpos_cds": 961,
+      "aa": 321,
+      "target21": "CTGAATCTGGCTGCTGACTTG",
+      "sense19": "CTGAATCTGGCTGCTGACT",
+      "guide19": "AGTCAGCAGCCAGATTCAG",
+      "gc19": 52.6,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": true,
+      "score": 6
+    },
+    {
+      "i": 962,
+      "hpos_cds": 963,
+      "aa": 321,
+      "target21": "GAATCTGGCTGCTGACTTGGC",
+      "sense19": "GAATCTGGCTGCTGACTTG",
+      "guide19": "CAAGTCAGCAGCCAGATTC",
+      "gc19": 52.6,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": true,
+      "score": 6
+    },
+    {
+      "i": 970,
+      "hpos_cds": 971,
+      "aa": 324,
+      "target21": "CTGCTGACTTGGCACACAACT",
+      "sense19": "CTGCTGACTTGGCACACAA",
+      "guide19": "TTGTGTGCCAAGTCAGCAG",
+      "gc19": 52.6,
+      "uitei_4of4": true,
+      "guide_UGUGU": true,
+      "in_human_iso2": true,
+      "score": 6
+    },
+    {
+      "i": 972,
+      "hpos_cds": 973,
+      "aa": 325,
+      "target21": "GCTGACTTGGCACACAACTTC",
+      "sense19": "GCTGACTTGGCACACAACT",
+      "guide19": "AGTTGTGTGCCAAGTCAGC",
+      "gc19": 52.6,
+      "uitei_4of4": true,
+      "guide_UGUGU": true,
+      "in_human_iso2": true,
+      "score": 6
+    },
+    {
+      "i": 144,
+      "hpos_cds": 145,
+      "aa": 49,
+      "target21": "CACTCACATGAAGATTTCCAC",
+      "sense19": "CACTCACATGAAGATTTCC",
+      "guide19": "GGAAATCTTCATGTGAGTG",
+      "gc19": 42.1,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": false,
+      "score": 5
+    },
+    {
+      "i": 146,
+      "hpos_cds": 147,
+      "aa": 49,
+      "target21": "CTCACATGAAGATTTCCACCA",
+      "sense19": "CTCACATGAAGATTTCCAC",
+      "guide19": "GTGGAAATCTTCATGTGAG",
+      "gc19": 42.1,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": false,
+      "score": 5
+    },
+    {
+      "i": 148,
+      "hpos_cds": 149,
+      "aa": 50,
+      "target21": "CACATGAAGATTTCCACCATG",
+      "sense19": "CACATGAAGATTTCCACCA",
+      "guide19": "TGGTGGAAATCTTCATGTG",
+      "gc19": 42.1,
+      "uitei_4of4": false,
+      "guide_UGUGU": false,
+      "in_human_iso2": false,
+      "score": 5
+    }
+  ],
+  "panel": [
+    {
+      "name": "ZIP7-sh1",
+      "human_cds_pos": 962,
+      "aa_approx": 321,
+      "conserved": {
+        "human": true,
+        "mouse": true,
+        "rat": true,
+        "human_iso2": true
+      },
+      "target_mRNA_19_5to3": "UGAAUCUGGCUGCUGACUU",
+      "gc_pct": 47.4,
+      "siRNA_duplex": {
+        "sense_passenger_5to3": "UGAAUCUGGCUGCUGACUUdTdT",
+        "antisense_guide_5to3": "AAGUCAGCAGCCAGAUUCAdTdT",
+        "guide_5prime": "A",
+        "seed_g2_8": "AGUCAGC"
+      },
+      "shRNA_hairpin": {
+        "sense21": "TGAATCTGGCTGCTGACTTGG",
+        "loop": "CTCGAG",
+        "antisense21": "CCAAGTCAGCAGCCAGATTCA",
+        "terminator": "TTTTT",
+        "expressed_hairpin_DNA": "TGAATCTGGCTGCTGACTTGGCTCGAGCCAAGTCAGCAGCCAGATTCATTTTT",
+        "pLKO1_oligo_fwd_5to3": "CCGGTGAATCTGGCTGCTGACTTGGCTCGAGCCAAGTCAGCAGCCAGATTCATTTTTG",
+        "pLKO1_oligo_rev_5to3": "AATTCAAAAATGAATCTGGCTGCTGACTTGGCTCGAGCCAAGTCAGCAGCCAGATTCA"
+      },
+      "miR_E_shRNAmir": {
+        "target22": "TGAATCTGGCTGCTGACTTGGC",
+        "guide22_5to3": "GCCAAGUCAGCAGCCAGAUUCA",
+        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+      }
+    },
+    {
+      "name": "ZIP7-sh2",
+      "human_cds_pos": 974,
+      "aa_approx": 325,
+      "conserved": {
+        "human": true,
+        "mouse": true,
+        "rat": true,
+        "human_iso2": true
+      },
+      "target_mRNA_19_5to3": "CUGACUUGGCACACAACUU",
+      "gc_pct": 47.4,
+      "siRNA_duplex": {
+        "sense_passenger_5to3": "CUGACUUGGCACACAACUUdTdT",
+        "antisense_guide_5to3": "AAGUUGUGUGCCAAGUCAGdTdT",
+        "guide_5prime": "A",
+        "seed_g2_8": "AGUUGUG"
+      },
+      "shRNA_hairpin": {
+        "sense21": "CTGACTTGGCACACAACTTCA",
+        "loop": "CTCGAG",
+        "antisense21": "TGAAGTTGTGTGCCAAGTCAG",
+        "terminator": "TTTTT",
+        "expressed_hairpin_DNA": "CTGACTTGGCACACAACTTCACTCGAGTGAAGTTGTGTGCCAAGTCAGTTTTT",
+        "pLKO1_oligo_fwd_5to3": "CCGGCTGACTTGGCACACAACTTCACTCGAGTGAAGTTGTGTGCCAAGTCAGTTTTTG",
+        "pLKO1_oligo_rev_5to3": "AATTCAAAAACTGACTTGGCACACAACTTCACTCGAGTGAAGTTGTGTGCCAAGTCAG"
+      },
+      "miR_E_shRNAmir": {
+        "target22": "CTGACTTGGCACACAACTTCAC",
+        "guide22_5to3": "GUGAAGUUGUGUGCCAAGUCAG",
+        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+      }
+    },
+    {
+      "name": "ZIP7-sh3",
+      "human_cds_pos": 116,
+      "aa_approx": 39,
+      "conserved": {
+        "human": true,
+        "mouse": true,
+        "rat": true,
+        "human_iso2": true
+      },
+      "target_mRNA_19_5to3": "AAGAGGACUUCCAUGGCCA",
+      "gc_pct": 52.6,
+      "siRNA_duplex": {
+        "sense_passenger_5to3": "AAGAGGACUUCCAUGGCCAdTdT",
+        "antisense_guide_5to3": "UGGCCAUGGAAGUCCUCUUdTdT",
+        "guide_5prime": "T",
+        "seed_g2_8": "GGCCAUG"
+      },
+      "shRNA_hairpin": {
+        "sense21": "AAGAGGACTTCCATGGCCACA",
+        "loop": "CTCGAG",
+        "antisense21": "TGTGGCCATGGAAGTCCTCTT",
+        "terminator": "TTTTT",
+        "expressed_hairpin_DNA": "AAGAGGACTTCCATGGCCACACTCGAGTGTGGCCATGGAAGTCCTCTTTTTTT",
+        "pLKO1_oligo_fwd_5to3": "CCGGAAGAGGACTTCCATGGCCACACTCGAGTGTGGCCATGGAAGTCCTCTTTTTTTG",
+        "pLKO1_oligo_rev_5to3": "AATTCAAAAAAAGAGGACTTCCATGGCCACACTCGAGTGTGGCCATGGAAGTCCTCTT"
+      },
+      "miR_E_shRNAmir": {
+        "target22": "AAGAGGACTTCCATGGCCACAG",
+        "guide22_5to3": "CUGUGGCCAUGGAAGUCCUCUU",
+        "note": "feed guide22 into the miR-30/miR-E (SplashRNA) 97-mer template"
+      }
+    }
+  ],
+  "control": {
+    "name": "shSCR (control, GC-matched to ZIP7-sh1)",
+    "antisense_guide_5to3": "CGACCGUUAGAAAGUAACCdTdT",
+    "sense_passenger_5to3": "GGUUACUUUCUAACGGUCGdTdT",
+    "shRNA_sense21": "GGTTACTTTCTAACGGTCGGG",
+    "note": "Shuffled sh1 guide; no 15-mer match to h/m/r/iso2 ZIP7 CDS. BLAST before use."
+  },
+  "caveats": [
+    "On-target pan-species identity guaranteed; genome-wide off-target is NOT — BLAST each 19-mer guide against human/mouse/rat RefSeq and check SLC39A paralogs.",
+    "ZIP7-sh2 guide contains a UGUGU motif (minor TLR concern for synthetic siRNA; negligible for expressed shRNA). Prefer ZIP7-sh1 as lead.",
+    "Validate knockdown by RT-qPCR and ZIP7 Western; functional readouts: cytosolic Zn2+ (FluoZin-3), phospho-ZIP7(S275/276)."
+  ]
+}
