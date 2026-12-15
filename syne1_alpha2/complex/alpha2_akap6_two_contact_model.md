@@ -124,6 +124,76 @@ isoform-specific signature carried by no other reviewed protein.
    AKAP6 contact — it is the **isoform-specific, zinc-gated upgrade** that distinguishes α2 from other
    nesprin-1 isoforms. A clean answer to "why α2."
 
+## Candidate regulation: a ZIP7/CK2 zinc switch — with independent BioID support
+
+Contact 2 needs **labile Zn²⁺**, so the regulatory question is *what sets local [Zn²⁺] at the NE*.
+The outer nuclear membrane is continuous with the ER/SR, and the ER/SR is the cell's main
+intracellular zinc store — so the machinery that gates ER/SR zinc release is positioned to gate the
+clasp.
+
+**The gate: ZIP7 (SLC39A7).** According to PubMed, ZIP7 is the ER/SR-membrane transporter that
+releases stored Zn²⁺ into the cytosol, and it is switched on by **CK2 phosphorylation at
+Ser275/Ser276** (Taylor et al., *Sci Signal* 2012, [DOI](https://doi.org/10.1126/scisignal.2002585);
+the S275A/S276A mutant abolishes activation). Its antagonist **ZnT7 (SLC30A7)** reloads the store. In
+cardiomyocytes the ZIP7↔ZnT7 balance across the S(E)R is CK2α-gated (Tuncay et al., *Diabetes* 2017,
+[DOI](https://doi.org/10.2337/db16-1099)), and CK2α itself relocates from nucleus toward the S(E)R
+(Bitirim et al., *Mol Cell Biochem* 2018, [DOI](https://doi.org/10.1007/s11010-017-3207-6)). A minimal
+**write** model follows: CK2 → phospho-ZIP7 → Zn²⁺ into the cytosolic/NE face → clasp (Contact 2)
+assembles. A phosphatase **erase** branch would reset it; the specific ZIP7 phosphatase is
+unidentified, but **PP2A is a documented component of the mAKAP signalosome** (Pare et al. 2005) — if
+it is the eraser, the switch would be sensitive to okadaic-acid-class inhibitors (hypothesis, untested).
+
+**Ubiquity ⇒ specificity lives in the partners, not the metal.** ZIP7 and CK2 are ubiquitous and the
+clasp partners cofold autonomously (LINC/KASH-driven; the Pare spectrin contact reconstitutes in COS
+cells). So the tissue restriction of the NE-MTOC is expected to come from **α2/AKAP6 expression**, not
+from a muscle-only zinc cofactor — heterologous co-expression should assemble the docking complex in
+non-muscle cells (caveat: *docking* ≠ a *functional* NE-MTOC, and the clasp itself is untested in cells).
+
+### Independent support: ZIP7 *and* CK2 are in the Gimpel 2017 Nesprin-1α BioID
+
+The muscle Nesprin-1α proximity interactome has already been measured, and it contains the proposed
+regulators. Gimpel et al., *Curr Biol* 2017 ([DOI](https://doi.org/10.1016/j.cub.2017.08.031)) ran
+BioID with **Nesprin-1α as bait** in C2C12 (myoblast → myotube); Data S1 lists 471 proteins, **446
+myotube-enriched** (MT/MB > 1, the paper's "preferentially associated in myotubes" set). Searching
+that table (`complex/gimpel2017_bioid_check.py`):
+
+| gene (UniProt) | myoblast +DOX/−DOX | myotube +DOX/−DOX | MT/MB | peptides / PSMs / cov | in the 446? |
+|---|---|---|---|---|---|
+| **Slc39a7 / ZIP7** (Q31125) | 0.94 | 1.36 | **1.44** | 2 / 4 / 3.6% | **yes** |
+| **Csnk2a1 / CK2α** (Q60737) | 0.97 | 1.23 | 1.27 | 8 / 15 / 27.6% | yes |
+| **Csnk2a2 / CK2α′** (Q545V8) | 1.05 | 1.14 | 1.09 | 7 / 13 / 23.7% | yes |
+
+- **Both the gate (ZIP7) and its kinase (CK2α/α′) sit in the Nesprin-1α NE neighborhood and rise with
+  differentiation** — orthogonal support for the zinc-switch idea, in exactly the right system. ZIP7 is
+  a weak, low-abundance hit (2 peptides, bottom of the enriched list); the CK2 subunits are solid IDs
+  (~25 % coverage). CK2β (Csnk2b) was not detected.
+- **Specificity counter-point:** **ZnT7 (Slc30a7) and every other SLC30/SLC39 family member are
+  absent**, as are metallothioneins — so this is not a blanket pulldown of zinc proteins; the importer
+  and its kinase appear, the loader does not.
+- **The list behaves** (confidence check): bait Syne1 #9; Akap9/Akap450 #11; **Akap6/mAKAP #14 —
+  MT/MB 3.2, 24 peptides / 67 PSMs**, a strong independent capture of the very partner modelled here;
+  Klc1/2, Kif5b, Pcm1, Cep170, Pcnt all where expected.
+- **Caveats:** BioID reports proximity + labelable-lysine accessibility, not complex membership;
+  MT/MB ≈ 1.1–1.4 with 2–8 peptides is a weak-to-moderate signal; absence (ZnT7) ≠ not present.
+
+### CK2-perturbation toolkit (experimental handles)
+
+If CK2 → ZIP7 gates the clasp, CK2 is the cleanest pharmacological entry point. Options, with potency
+from primary literature:
+
+| inhibitor | CK2 potency | key off-targets | role |
+|---|---|---|---|
+| **TBB** | IC₅₀ ≈ 0.9 µM (Sarno 2001, [DOI](https://doi.org/10.1016/s0014-5793%2801%2902404-8)) | GSK3β, CDK2, PIM1/3 | classic tool; CK2-V66A = on-target genetic control |
+| **DMAT** | IC₅₀ ≈ 0.1 µM | PIM1/2/3, DYRK1A, HIPK2, PKD1 — promiscuous (Pagano 2008, [DOI](https://doi.org/10.1042/BJ20080309)) | classic tool, dirtier |
+| **CX-4945 (silmitasertib)** | Ki = 0.38 nM, oral (Pierre 2011, [DOI](https://doi.org/10.1021/jm101251q); Siddiqui-Jain 2010, [DOI](https://doi.org/10.1158/0008-5472.CAN-10-1893)) | CLK1/2, DYRK1A/B, PIM, HIPK | potent, in vivo-capable |
+| **SGC-CK2-1 (+ SGC-CK2-1N)** | low-nM, exclusively CK2-selective (Wells 2021, [DOI](https://doi.org/10.1016/j.chembiol.2020.12.013)) | — (cleanest probe; matched negative control) | causal probe of choice |
+
+Suggested design: **SGC-CK2-1 (with SGC-CK2-1N) + CX-4945** as orthogonal chemotypes, plus a **CK2α
+genetic arm** (siRNA, or the TBB-resistant CK2-V66A), reading out **phospho-ZIP7(S275/276)** and
+**cytosolic [Zn²⁺]**, and downstream clasp-dependent AKAP6 NE retention. (The older-inhibitor
+literature's "CK2 is essential" claims were partly off-target; Licciardello & Workman 2021,
+[DOI](https://doi.org/10.1016/j.tips.2021.02.002).)
+
 ## Falsifiable predictions
 
 - **Separability.** Deleting the α2 N-terminus (Δ1–29) or mutating C25A/C27A should **abolish Contact
@@ -133,6 +203,11 @@ isoform-specific signature carried by no other reviewed protein.
   nesprin **C25A/C27A** — a 2+2 prediction orthogonal to zinc chelation (EDTA/TPEN) co-IP.
 - **Zinc-titratable saturable binding** of the α2 N-terminal peptide to AKAP6-SR1 by the same
   biophysics used for CD4–Lck (ITC/fluorescence under buffered Zn).
+- **Zinc-switch test.** If CK2 → ZIP7 gates Contact 2, CK2 inhibition (SGC-CK2-1; orthogonally
+  CX-4945) or ZIP7 loss should **lower clasp-dependent AKAP6 NE retention without abolishing the Pare
+  spectrin contact** — the Contact-2-only signature predicted for C25A/C27A. A phosphatase inhibitor
+  (okadaic acid) would, if PP2A is the eraser, **prolong** the active phospho-ZIP7 state (directional,
+  testable). ZIP7 and CK2α/α′ being in the Gimpel BioID means these can be read on the native complex.
 
 ## Caveats
 
@@ -157,5 +232,10 @@ isoform-specific signature carried by no other reviewed protein.
   `complex/af3_zinc_coordination.json`, `complex/af3_zinc_geometry.json`; narrative in
   `complex/af3_zinc_results.md`. α2 N-terminus features: `domains/alpha2_nterm_analysis.md`.
 - AKAP6 spectrin-repeat boundaries: UniProt Q13023 (Spectrin-1 762–848, Spectrin-2 1036–1150).
+- Gimpel BioID check: `python3 -I complex/gimpel2017_bioid_check.py <Data_S1.xlsx>` →
+  `complex/gimpel2017_bioid_results.json` (the committed JSON is that script's output). Data S1 is
+  Gimpel et al. 2017 *Curr Biol* supplementary `mmc5.xlsx` (Elsevier open access,
+  PII S0960982217310692; PMC5640514). The source file is **not** redistributed here — download it
+  separately and pass the path; the JSON holds only the extracted per-protein values (facts).
 
 *Literature accessed via PubMed; DOIs linked inline.*
