@@ -125,8 +125,9 @@ To go into a vector these 97-mers are normally PCR-amplified with the standard m
 
 ## Validation plan
 
-- **Knockdown:** RT-qPCR (ZIP7, pan-species primers in the conserved CDS) + ZIP7 Western; expect
-   both sh1 and sh3 to drop it (two independent sites ⇒ on-target).
+- **Knockdown:** RT-qPCR with the **pan-species (h/m/r) ZIP7 primers in `knockdown/qpcr/`** (lead
+   assay: 103 bp, spans the exon 6/7 junction, 0 in-silico off-targets) + ZIP7 Western; expect both
+   sh1 and sh3 to drop it (two independent sites ⇒ on-target).
 - **Mechanistic readouts tied to the model:** cytosolic labile Zn²⁺ (FluoZin-3), phospho-ZIP7
    (Ser275/276), and clasp-dependent AKAP6 nuclear-envelope retention / NE-MTOC MT regrowth.
 - **Controls:** shSCR above (GC-matched, no 15-mer match to h/m/r ZIP7 CDS); rescue with an

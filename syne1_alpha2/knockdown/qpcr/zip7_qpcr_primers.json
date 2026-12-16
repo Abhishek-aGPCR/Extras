@@ -1,0 +1,156 @@
+[
+  {
+    "name": "ZIP7-qPCR-A (lead, intron-F / exon6-7 spanning)",
+    "fwd_5to3": "TTGGTCCAGTCTGGCTGCAG",
+    "rev_5to3": "CTCCTTCAGTGAGAAGGGCACAG",
+    "fwd_len": 20,
+    "rev_len": 23,
+    "tm_fwd": 58.8,
+    "tm_rev": 58.8,
+    "gc_fwd": 60.0,
+    "gc_rev": 56.5,
+    "human_cds_fwd": "1108-1127",
+    "human_cds_rev": "1188-1210",
+    "amplicon_bp": {
+      "human": 103,
+      "mouse": 103,
+      "rat": 103
+    },
+    "intron_spanned": "F",
+    "intron_between_primers_per_species": {
+      "human": true,
+      "mouse": true,
+      "rat": true
+    },
+    "fwd_mismatch_pos_vs_human": {
+      "mouse": [
+        1
+      ],
+      "rat": []
+    },
+    "rev_mismatch_pos_vs_human(site_coords)": {
+      "mouse": [
+        16,
+        19
+      ],
+      "rat": [
+        19
+      ]
+    },
+    "fwd_degenerate": "YTGGTCCAGTCTGGCTGCAG",
+    "rev_degenerate_5to3": "CTCCRTCYGTGAGAAGGGCACAG",
+    "insilico_products": [
+      {
+        "species": "human",
+        "acc": "NM_006979",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "human",
+        "acc": "NM_001288777",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "human",
+        "acc": "NM_001077516",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "mouse",
+        "acc": "NM_001077709",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "mouse",
+        "acc": "NM_008202",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "rat",
+        "acc": "NM_001164744",
+        "size": 103,
+        "zip7": true
+      },
+      {
+        "species": "rat",
+        "acc": "NM_001008885",
+        "size": 103,
+        "zip7": true
+      }
+    ],
+    "offtarget_products": []
+  },
+  {
+    "name": "ZIP7-qPCR-B (within-exon 6; -RT control)",
+    "fwd_5to3": "GAATCTGGCTGCTGACTTGGC",
+    "rev_5to3": "ACAGTCATTGTGGTCAGGATCCC",
+    "fwd_len": 21,
+    "rev_len": 23,
+    "tm_fwd": 58.2,
+    "tm_rev": 58.2,
+    "gc_fwd": 57.1,
+    "gc_rev": 52.2,
+    "human_cds_fwd": "963-983",
+    "human_cds_rev": "1042-1064",
+    "amplicon_bp": {
+      "human": 102,
+      "mouse": 102,
+      "rat": 102
+    },
+    "intron_spanned": null,
+    "intron_between_primers_per_species": "within-exon (no intron; use -RT control)",
+    "fwd_mismatch_pos_vs_human": {
+      "mouse": [],
+      "rat": []
+    },
+    "rev_mismatch_pos_vs_human(site_coords)": {
+      "mouse": [
+        21
+      ],
+      "rat": [
+        15,
+        21
+      ]
+    },
+    "fwd_degenerate": "GAATCTGGCTGCTGACTTGGC",
+    "rev_degenerate_5to3": "ACWGTCATRGTGGTCAGGATCCC",
+    "insilico_products": [
+      {
+        "species": "human",
+        "acc": "NM_006979",
+        "size": 102,
+        "zip7": true
+      },
+      {
+        "species": "human",
+        "acc": "NM_001288777",
+        "size": 102,
+        "zip7": true
+      },
+      {
+        "species": "human",
+        "acc": "NM_001077516",
+        "size": 102,
+        "zip7": true
+      },
+      {
+        "species": "mouse",
+        "acc": "NM_001077709",
+        "size": 102,
+        "zip7": true
+      },
+      {
+        "species": "mouse",
+        "acc": "NM_008202",
+        "size": 102,
+        "zip7": true
+      }
+    ],
+    "offtarget_products": []
+  }
+]
