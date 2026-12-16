@@ -1,0 +1,271 @@
+{
+  "analysis": "ZIP7 miR-E guide off-target screen (cleavage-pathway / near-perfect antisense axis)",
+  "date": "2026-12-16",
+  "method": "Exhaustive <=3-mismatch search of each 22-nt guide's sense target (revcomp of guide) against every RefSeq mRNA. Pigeonhole chunk-seed (4 blocks 6/6/5/5) guarantees all <=3-mm matches are found. Seed = guide positions 2-8.",
+  "databases": {
+    "human": "UCSC hg38 refMrna.fa.gz (70,866 RefSeq mRNAs)",
+    "mouse": "UCSC mm10 refMrna.fa.gz (42,995 RefSeq mRNAs)",
+    "rat": "UCSC rn6 refMrna.fa.gz (18,451 RefSeq mRNAs)"
+  },
+  "mismatch_cutoff": 3,
+  "guides": {
+    "ZIP7-sh1": {
+      "guide22_5to3": "GCCAAGTCAGCAGCCAGATTCA",
+      "sense_target22": "TGAATCTGGCTGCTGACTTGGC",
+      "on_target_ZIP7_transcripts_0mm": [
+        {
+          "species": "human",
+          "acc": "NM_001077516",
+          "gene": "SLC39A7 var2 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_001288777",
+          "gene": "SLC39A7 var3 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_006979",
+          "gene": "SLC39A7 var1 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_001077709",
+          "gene": "Slc39a7 var (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_008202",
+          "gene": "Slc39a7 (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001008885",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001164744",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        }
+      ],
+      "off_targets_le3mm": [],
+      "verdict": "CLEAN \u2014 no non-ZIP7 transcript within 3 mismatches in human/mouse/rat"
+    },
+    "ZIP7-sh2": {
+      "guide22_5to3": "GTGAAGTTGTGTGCCAAGTCAG",
+      "sense_target22": "CTGACTTGGCACACAACTTCAC",
+      "on_target_ZIP7_transcripts_0mm": [
+        {
+          "species": "human",
+          "acc": "NM_001077516",
+          "gene": "SLC39A7 var2 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_001288777",
+          "gene": "SLC39A7 var3 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_006979",
+          "gene": "SLC39A7 var1 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_001077709",
+          "gene": "Slc39a7 var (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_008202",
+          "gene": "Slc39a7 (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001008885",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001164744",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        }
+      ],
+      "off_targets_le3mm": [],
+      "verdict": "CLEAN \u2014 no non-ZIP7 transcript within 3 mismatches in human/mouse/rat"
+    },
+    "ZIP7-sh3": {
+      "guide22_5to3": "CTGTGGCCATGGAAGTCCTCTT",
+      "sense_target22": "AAGAGGACTTCCATGGCCACAG",
+      "on_target_ZIP7_transcripts_0mm": [
+        {
+          "species": "human",
+          "acc": "NM_001077516",
+          "gene": "SLC39A7 var2 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_001288777",
+          "gene": "SLC39A7 var3 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "human",
+          "acc": "NM_006979",
+          "gene": "SLC39A7 var1 (human)",
+          "organism": "Homo sapiens",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_001077709",
+          "gene": "Slc39a7 var (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_008202",
+          "gene": "Slc39a7 (mouse)",
+          "organism": "Mus musculus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001008885",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001164744",
+          "gene": "Slc39a7 var (rat)",
+          "organism": "Rattus norvegicus",
+          "mismatches": 0,
+          "guide_mismatch_positions": [],
+          "seed_2_8_intact": true
+        }
+      ],
+      "off_targets_le3mm": [
+        {
+          "species": "rat",
+          "acc": "NM_001100520",
+          "gene": "Ric8a",
+          "organism": "Rattus norvegicus",
+          "mismatches": 3,
+          "guide_mismatch_positions": [
+            1,
+            15,
+            22
+          ],
+          "seed_2_8_intact": true
+        },
+        {
+          "species": "mouse",
+          "acc": "NM_009936",
+          "gene": "Col9a3",
+          "organism": "Mus musculus",
+          "mismatches": 3,
+          "guide_mismatch_positions": [
+            1,
+            2,
+            9
+          ],
+          "seed_2_8_intact": false
+        },
+        {
+          "species": "rat",
+          "acc": "NM_001025423",
+          "gene": "Adhfe1",
+          "organism": "Rattus norvegicus",
+          "mismatches": 3,
+          "guide_mismatch_positions": [
+            4,
+            13,
+            21
+          ],
+          "seed_2_8_intact": false
+        }
+      ],
+      "verdict": "3 non-ZIP7 hit(s), all at >=3 mm; none are SLC39A paralogs"
+    }
+  },
+  "scramble_control_shSCR": {
+    "guide22_5to3": "GACACCATTTCGAGGAACCGAC",
+    "hits_le3mm_human_mouse_rat": 0,
+    "note": "no transcript within 3 mm in any species \u2014 validates both the control and the scan"
+  }
+}

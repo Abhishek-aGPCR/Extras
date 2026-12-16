@@ -109,10 +109,13 @@ To go into a vector these 97-mers are normally PCR-amplified with the standard m
 
 ## Caveats — read before ordering
 
-1. **On-target conservation is guaranteed; genome-wide specificity is NOT.** BLAST each 19-mer
-   guide against human/mouse/rat RefSeq RNA and **check the SLC39A paralogs (ZIP1–14)** — this scan
-   only enforced identity to *ZIP7* and uniqueness within the ZIP7 transcript. Consider a seed-based
-   off-target tool (siSPOTR / Dharmacon) too.
+1. **Genome-wide specificity — screened (`knockdown/offtarget/`).** Each 22-nt guide was searched
+   exhaustively (≤3 mismatches) against the full human + mouse + rat RefSeq mRNA transcriptome.
+   **sh1 and sh2 are clean** — no non-ZIP7 transcript within 3 mm in any species; **sh3** has only 3
+   off-targets, all at 3 mm, none human, **none an SLC39A paralog** (one seed-intact rat *Ric8a*).
+   All three hit **all seven ZIP7 transcripts** (human SLC39A7 var 1/2/3 + mouse ×2 + rat ×2) at 0 mm.
+   Still **not** screened: seed-mediated (miRNA-like) 3′UTR off-targets — use siSPOTR/TargetScan for
+   that. See `knockdown/offtarget/zip7_offtarget_report.md`.
 2. **sh2 guide contains `UGUGU`** (a TLR7/8 motif). Minor for an *expressed* shRNA; more relevant for
    *synthetic* siRNA, where a 2′-OMe on the passenger or choosing sh1 avoids it. **sh1 is the lead.**
 3. **Isoform coverage:** all three target CDS, so they hit both annotated human isoforms + mouse +
