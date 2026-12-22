@@ -138,7 +138,31 @@ The mutant re‑docks almost entirely through Contact 1; the N‑terminal clasp 
    one mechanism. Worth checking His822/His879 conservation in mouse/rat AKAP6 (the KD panel is
    pan‑species).
 
-## 7. Caveats (honest)
+## 7. Does the mutation change AKAP6's conformation? (noise-floor control)
+
+**No — the global AKAP6 shape difference between WT and mutant is run-to-run AF3 noise, not a
+mutation-induced refold.** The only reproducible effect is *local ordering* at the His face.
+(Compare AKAP6 chain B across WT model_0 + all 5 mutant models; `akap6_conformation.py`.)
+
+- **Noise floor.** The 5 mutant models (identical sequence, different seeds only) already disagree on
+  global AKAP6 CA position by **40.5 Å mean (27–53)**. WT-vs-mutant is **54.1 Å (46–62)** — barely above
+  that floor. AKAP6(585–1187) is a 3-spectrin-repeat rod; AF3 strings the repeats at different hinge
+  angles every run.
+- **Fold unchanged.** Superposed on each repeat *separately*, WT = mutant and = within-mutant spread:
+  SR1/His face **4.7 Å** (within-MUT 4.3), SR2/Pare **2.0 Å** (2.3), C-term **1.2 Å** (1.8). Only the
+  inter-repeat bending differs (the 40–54 Å global number), and that is noise.
+- **Low confidence anyway.** AKAP6 mean pLDDT ≈ 59–62 in every model, ~36% of CA < 50 — its global
+  arrangement is not reliably predicted, so the curvature is not interpretable.
+- **The real, local effect.** The His-face loop (model 178–300, His822/His879) is **consistently
+  ~9 pLDDT points more ordered in WT (81.5) than in all 5 mutant models (71–74)** — the clasp staples
+  and orders that loop; losing it lets the loop relax. A local ordering effect at the clasp, not a
+  domain refold.
+
+Caveat: only 1 WT model is in hand (n=1 on the WT side), so WT's own spread is unmeasured; the
+per-repeat and within-mutant results are robust regardless. The 5 WT models would make the His-face
+ordering claim airtight.
+
+## 8. Caveats (honest)
 - WT and mutant are **independent** AF3 predictions (different jobs/seeds). The robust,
   model‑averaged readouts are the **Zn coordination chemistry** (coordinate level, all 5 models),
   the **Zn↔AKAP6 PAE collapse** (all 5), and the **interface composition** (Contact 1 shared,
@@ -149,7 +173,7 @@ The mutant re‑docks almost entirely through Contact 1; the N‑terminal clasp 
   (Cys₂His₂, 1.8–2.9 Å) but the His822/His879 assignment is a **prediction** for the bench.
 - Only WT model_0 was available for coordinate comparison (repo); all 5 mutant models were analyzed.
 
-## 8. Reproduce
+## 9. Reproduce
 ```
 python3 -I complex/cys_mutant_clasp_analysis.py \
     complex/af3_output/nes2CA_AKAP6_585_1180_Zn \
@@ -158,6 +182,10 @@ python3 -I complex/cys_mutant_clasp_analysis.py \
 python3 -I complex/zn_coordination_scan.py \
     complex/af3_output/nes2CA_AKAP6_585_1180_Zn \
     complex/af3_output/nesWT_AKAP6_585_1180_Zn/model_0.cif
+# AKAP6 conformation: mutation effect vs run-to-run noise (§7)
+python3 -I complex/akap6_conformation.py \
+    complex/af3_output/nesWT_AKAP6_585_1180_Zn/model_0.cif \
+    complex/af3_output/nes2CA_AKAP6_585_1180_Zn
 ```
 Archived: `af3_output/nes2CA_AKAP6_585_1180_Zn/` holds the 5 model cif + 5 summary_confidences +
 job_request.json (full_data / MSA / templates omitted for size; regenerable). Results:
