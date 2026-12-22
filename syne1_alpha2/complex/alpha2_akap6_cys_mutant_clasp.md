@@ -138,29 +138,39 @@ The mutant re‑docks almost entirely through Contact 1; the N‑terminal clasp 
    one mechanism. Worth checking His822/His879 conservation in mouse/rat AKAP6 (the KD panel is
    pan‑species).
 
-## 7. Does the mutation change AKAP6's conformation? (noise-floor control)
+## 7. Does the mutation change AKAP6's conformation? (WT n=5 vs mutant n=5)
 
-**No — the global AKAP6 shape difference between WT and mutant is run-to-run AF3 noise, not a
-mutation-induced refold.** The only reproducible effect is *local ordering* at the His face.
-(Compare AKAP6 chain B across WT model_0 + all 5 mutant models; `akap6_conformation.py`.)
+Full ensemble comparison — 5 WT + 5 mutant models, each a single-seed AF3 job (`akap6_ensemble.py`,
+`nes2CA_vs_WT_ensemble.json`). Answer in three parts: **the fold does not change; both halves of the
+clasp site are reproducibly more ordered in WT; and AKAP6's overall *extension* does change
+reproducibly (a tethering effect, not a refold).**
 
-- **Noise floor.** The 5 mutant models (identical sequence, different seeds only) already disagree on
-  global AKAP6 CA position by **40.5 Å mean (27–53)**. WT-vs-mutant is **54.1 Å (46–62)** — barely above
-  that floor. AKAP6(585–1187) is a 3-spectrin-repeat rod; AF3 strings the repeats at different hinge
-  angles every run.
-- **Fold unchanged.** Superposed on each repeat *separately*, WT = mutant and = within-mutant spread:
-  SR1/His face **4.7 Å** (within-MUT 4.3), SR2/Pare **2.0 Å** (2.3), C-term **1.2 Å** (1.8). Only the
-  inter-repeat bending differs (the 40–54 Å global number), and that is noise.
-- **Low confidence anyway.** AKAP6 mean pLDDT ≈ 59–62 in every model, ~36% of CA < 50 — its global
-  arrangement is not reliably predicted, so the curvature is not interpretable.
-- **The real, local effect.** The His-face loop (model 178–300, His822/His879) is **consistently
-  ~9 pLDDT points more ordered in WT (81.5) than in all 5 mutant models (71–74)** — the clasp staples
-  and orders that loop; losing it lets the loop relax. A local ordering effect at the clasp, not a
-  domain refold.
+**Clasp is reproducible, not a single-model artifact.**
+- Zn bridges *both* chains (nesprin Cys25/Cys27 + AKAP6 His822/His879) in **5/5 WT** models; in
+  **0/5 mutant** models (Zn → AKAP6 backbone, internal nesprin Cys, or free).
+- Zn↔AKAP6 PAE_min: WT **2.1–2.4 Å** (all 5) vs mutant **10.6–24.7 Å** (all 5) — non-overlapping.
+- nesprin N-term (res 5–53) residues contacting AKAP6: WT **18–22** per model, mutant **0–1**.
 
-Caveat: only 1 WT model is in hand (n=1 on the WT side), so WT's own spread is unmeasured; the
-per-repeat and within-mutant results are robust regardless. The 5 WT models would make the His-face
-ordering claim airtight.
+**AKAP6 fold unchanged; global 3D RMSD is noise.** Per spectrin repeat, superposed separately:
+SR1/His face within-WT **1.2 Å**, within-MUT 4.3, between 4.4; SR2/Pare within-WT **1.0**, within-MUT
+2.3, between 1.9. Each repeat keeps its structure. Global AKAP6 CA RMSD is dominated by sampling:
+within-WT **37 Å**, within-MUT **40 Å**, between **54 Å** — the floppy 3-repeat rod is strung at
+different hinge angles in every sample, so no global-shape claim is made from RMSD.
+
+**Both clasp halves are reproducibly more ordered in WT (now airtight, non-overlapping n=5):**
+- His-face loop (178–300) pLDDT: WT **79.6–81.9** vs mutant **71.0–73.6** (min WT > max MUT).
+- nesprin N-term (5–43) pLDDT: WT **66.0–69.8** vs mutant **59.5–62.5** (min WT > max MUT).
+The clasp orders *its own binding site on both sides*; removing it loosens both.
+
+**AKAP6 is reproducibly more extended in WT than in the mutant** — the kernel of truth in "the
+cysteines change AKAP6": AKAP6 radius of gyration (chain B alone) WT **61.3–65.9 Å** (mean 62.8) vs
+mutant **40.7–47.6 Å** (mean 45.0) — fully separated across 5+5 models. The fold is identical
+(above), so this is a change in **overall extension**, not structure: most plausibly, bivalent
+tethering (clasp at SR1 *and* spectrin contact at SR2) holds the AKAP6 rod splayed out in WT, and
+losing the clasp lets it relax into a more compact rod. Interpretation, not established structure —
+AKAP6's global arrangement is low-confidence (mean pLDDT ≈ 59–62), so treat the extension change as a
+reproducible AF3 tendency to test, not proof. It is a *consequence of losing one of two tethers*, not
+the cysteines refolding AKAP6.
 
 ## 8. Caveats (honest)
 - WT and mutant are **independent** AF3 predictions (different jobs/seeds). The robust,
@@ -171,7 +181,9 @@ ordering claim airtight.
   between runs), so no RMSD / "nesprin moved X Å" claim is made.
 - AF3 models a lone Zn²⁺ ion **heuristically** (not QM); the WT site is chemically sensible
   (Cys₂His₂, 1.8–2.9 Å) but the His822/His879 assignment is a **prediction** for the bench.
-- Only WT model_0 was available for coordinate comparison (repo); all 5 mutant models were analyzed.
+- Full ensembles now in hand: **5 WT + 5 mutant** models (each a single-seed job; §7). The §3/§4
+  coordinate tables quote WT model_0 / mutant best, but the clasp and ordering results hold across all
+  5+5 (§7).
 
 ## 9. Reproduce
 ```
@@ -182,10 +194,15 @@ python3 -I complex/cys_mutant_clasp_analysis.py \
 python3 -I complex/zn_coordination_scan.py \
     complex/af3_output/nes2CA_AKAP6_585_1180_Zn \
     complex/af3_output/nesWT_AKAP6_585_1180_Zn/model_0.cif
-# AKAP6 conformation: mutation effect vs run-to-run noise (§7)
+# AKAP6 conformation: mutation effect vs run-to-run noise (§7, single WT model)
 python3 -I complex/akap6_conformation.py \
     complex/af3_output/nesWT_AKAP6_585_1180_Zn/model_0.cif \
     complex/af3_output/nes2CA_AKAP6_585_1180_Zn
+# Full ensemble: 5 WT vs 5 mutant (§7, clasp reproducibility + extension)
+python3 -I complex/akap6_ensemble.py \
+    complex/af3_output/nesWT_AKAP6_585_1180_Zn \
+    complex/af3_output/nes2CA_AKAP6_585_1180_Zn \
+    complex/nes2CA_vs_WT_ensemble.json
 ```
 Archived: `af3_output/nes2CA_AKAP6_585_1180_Zn/` holds the 5 model cif + 5 summary_confidences +
 job_request.json (full_data / MSA / templates omitted for size; regenerable). Results:
