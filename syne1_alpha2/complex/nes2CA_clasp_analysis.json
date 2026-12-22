@@ -1,0 +1,981 @@
+{
+ "mutant_summaries_all5": [
+  {
+   "model": 2,
+   "ranking_score": 0.63,
+   "iptm": 0.52,
+   "ptm": 0.45,
+   "fraction_disordered": 0.25,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.52,
+   "iptm_nes_Zn": 0.63,
+   "iptm_AKAP6_Zn": 0.21,
+   "paemin_nes_AKAP6": 1.53,
+   "paemin_nes_Zn": 8.94,
+   "paemin_AKAP6_Zn": 21.35
+  },
+  {
+   "model": 0,
+   "ranking_score": 0.63,
+   "iptm": 0.52,
+   "ptm": 0.45,
+   "fraction_disordered": 0.25,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.52,
+   "iptm_nes_Zn": 0.5,
+   "iptm_AKAP6_Zn": 0.61,
+   "paemin_nes_AKAP6": 1.47,
+   "paemin_nes_Zn": 11.43,
+   "paemin_AKAP6_Zn": 10.57
+  },
+  {
+   "model": 1,
+   "ranking_score": 0.63,
+   "iptm": 0.52,
+   "ptm": 0.45,
+   "fraction_disordered": 0.25,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.52,
+   "iptm_nes_Zn": 0.52,
+   "iptm_AKAP6_Zn": 0.26,
+   "paemin_nes_AKAP6": 1.44,
+   "paemin_nes_Zn": 10.92,
+   "paemin_AKAP6_Zn": 19.28
+  },
+  {
+   "model": 3,
+   "ranking_score": 0.62,
+   "iptm": 0.5,
+   "ptm": 0.44,
+   "fraction_disordered": 0.26,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.5,
+   "iptm_nes_Zn": 0.72,
+   "iptm_AKAP6_Zn": 0.33,
+   "paemin_nes_AKAP6": 1.63,
+   "paemin_nes_Zn": 7.14,
+   "paemin_AKAP6_Zn": 16.59
+  },
+  {
+   "model": 4,
+   "ranking_score": 0.58,
+   "iptm": 0.46,
+   "ptm": 0.44,
+   "fraction_disordered": 0.25,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.46,
+   "iptm_nes_Zn": 0.5,
+   "iptm_AKAP6_Zn": 0.16,
+   "paemin_nes_AKAP6": 1.59,
+   "paemin_nes_Zn": 12.09,
+   "paemin_AKAP6_Zn": 24.65
+  }
+ ],
+ "wt_summary": [
+  {
+   "model": 0,
+   "ranking_score": 0.67,
+   "iptm": 0.5,
+   "ptm": 0.51,
+   "fraction_disordered": 0.33,
+   "has_clash": 0.0,
+   "iptm_nes_AKAP6": 0.5,
+   "iptm_nes_Zn": 0.86,
+   "iptm_AKAP6_Zn": 0.93,
+   "paemin_nes_AKAP6": 1.7,
+   "paemin_nes_Zn": 3.13,
+   "paemin_AKAP6_Zn": 2.17
+  }
+ ],
+ "best_mutant_model": 2,
+ "MUTANT": {
+  "cif": "fold_nes2ca_akap6_585_1180_zn_model_2.cif",
+  "chains": [
+   "A",
+   "B"
+  ],
+  "n_prot_heavy": 8517,
+  "has_Zn": true,
+  "zn_coordinating_atoms_<=4.0A": [
+   {
+    "chain": "A",
+    "resi": "115",
+    "comp": "CYS",
+    "atom": "CB",
+    "elem": "C",
+    "dist": 3.57
+   },
+   {
+    "chain": "A",
+    "resi": "112",
+    "comp": "CYS",
+    "atom": "CA",
+    "elem": "C",
+    "dist": 3.98
+   }
+  ],
+  "zn_coord_chains": [
+   "A"
+  ],
+  "interface_AB_atom_contacts_<=4.0A": 389,
+  "interface_res_nesprin(A)": [
+   34,
+   88,
+   107,
+   111,
+   136,
+   143,
+   147,
+   151,
+   153,
+   154,
+   158,
+   161,
+   205,
+   206,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   215,
+   216,
+   217,
+   219,
+   220,
+   222,
+   223,
+   234,
+   237,
+   238,
+   241,
+   242,
+   244,
+   245,
+   248,
+   252,
+   263,
+   264,
+   267,
+   274,
+   277,
+   281,
+   284,
+   285,
+   287,
+   288,
+   289,
+   291,
+   292,
+   294,
+   295,
+   299,
+   302,
+   303,
+   306,
+   307,
+   310,
+   313,
+   314,
+   317,
+   327,
+   331,
+   438,
+   440,
+   442,
+   446,
+   450
+  ],
+  "interface_res_AKAP6(B,model#)": [
+   41,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   88,
+   92,
+   103,
+   108,
+   264,
+   278,
+   282,
+   286,
+   289,
+   392,
+   393,
+   396,
+   397,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   409,
+   410,
+   413,
+   414,
+   417,
+   418,
+   495,
+   511,
+   514,
+   515,
+   517,
+   518,
+   521,
+   525,
+   550,
+   554,
+   558,
+   562,
+   575,
+   576,
+   580,
+   581,
+   584,
+   585,
+   588,
+   589,
+   591,
+   592,
+   595,
+   596,
+   599,
+   601,
+   603
+  ],
+  "interface_res_AKAP6(B,native=+584)": [
+   625,
+   662,
+   663,
+   664,
+   665,
+   666,
+   667,
+   668,
+   669,
+   670,
+   672,
+   676,
+   687,
+   692,
+   848,
+   862,
+   866,
+   870,
+   873,
+   976,
+   977,
+   980,
+   981,
+   986,
+   987,
+   988,
+   989,
+   990,
+   991,
+   993,
+   994,
+   997,
+   998,
+   1001,
+   1002,
+   1079,
+   1095,
+   1098,
+   1099,
+   1101,
+   1102,
+   1105,
+   1109,
+   1134,
+   1138,
+   1142,
+   1146,
+   1159,
+   1160,
+   1164,
+   1165,
+   1168,
+   1169,
+   1172,
+   1173,
+   1175,
+   1176,
+   1179,
+   1180,
+   1183,
+   1185,
+   1187
+  ],
+  "tightest_AB_contacts": [
+   {
+    "A": "GLU212:OE1",
+    "B": "TYR418:OH",
+    "B_native": 1002,
+    "d": 1.85
+   },
+   {
+    "A": "CYS295:SG",
+    "B": "GLN599:OE1",
+    "B_native": 1183,
+    "d": 2.14
+   },
+   {
+    "A": "ASP111:CB",
+    "B": "TYR41:OH",
+    "B_native": 625,
+    "d": 2.15
+   },
+   {
+    "A": "ASP111:CG",
+    "B": "TYR41:OH",
+    "B_native": 625,
+    "d": 2.27
+   },
+   {
+    "A": "LEU446:O",
+    "B": "ARG550:NH1",
+    "B_native": 1134,
+    "d": 2.32
+   },
+   {
+    "A": "GLU294:CB",
+    "B": "GLN599:NE2",
+    "B_native": 1183,
+    "d": 2.35
+   },
+   {
+    "A": "GLU294:C",
+    "B": "GLN599:NE2",
+    "B_native": 1183,
+    "d": 2.39
+   },
+   {
+    "A": "ARG223:NH2",
+    "B": "ASP393:OD1",
+    "B_native": 977,
+    "d": 2.43
+   },
+   {
+    "A": "ASP111:OD2",
+    "B": "TYR41:OH",
+    "B_native": 625,
+    "d": 2.45
+   },
+   {
+    "A": "LYS216:NZ",
+    "B": "GLU86:OE1",
+    "B_native": 670,
+    "d": 2.47
+   },
+   {
+    "A": "GLN327:NE2",
+    "B": "ARG108:NH1",
+    "B_native": 692,
+    "d": 2.5
+   },
+   {
+    "A": "CYS295:N",
+    "B": "GLN599:NE2",
+    "B_native": 1183,
+    "d": 2.5
+   }
+  ],
+  "nesprin_site_17_28": {
+   "17": {
+    "comp": "CYS",
+    "plddt": 32.3,
+    "key_atom": "SG",
+    "dist_to_Zn": 40.82
+   },
+   "24": {
+    "comp": "ASP",
+    "plddt": 54.5,
+    "key_atom": "CB",
+    "dist_to_Zn": 25.69
+   },
+   "25": {
+    "comp": "ALA",
+    "plddt": 65.0,
+    "key_atom": "CB",
+    "dist_to_Zn": 26.81
+   },
+   "26": {
+    "comp": "ASN",
+    "plddt": 63.8,
+    "key_atom": "CB",
+    "dist_to_Zn": 24.83
+   },
+   "27": {
+    "comp": "ALA",
+    "plddt": 69.9,
+    "key_atom": "CB",
+    "dist_to_Zn": 20.74
+   },
+   "28": {
+    "comp": "ASP",
+    "plddt": 67.4,
+    "key_atom": "CB",
+    "dist_to_Zn": 21.33
+   }
+  },
+  "nesprin_CysSG_to_Zn": [
+   {
+    "resi": "115",
+    "dist": 4.58
+   },
+   {
+    "resi": "121",
+    "dist": 4.59
+   },
+   {
+    "resi": "112",
+    "dist": 4.62
+   },
+   {
+    "resi": "105",
+    "dist": 14.2
+   },
+   {
+    "resi": "139",
+    "dist": 30.11
+   },
+   {
+    "resi": "17",
+    "dist": 40.82
+   },
+   {
+    "resi": "72",
+    "dist": 59.19
+   },
+   {
+    "resi": "231",
+    "dist": 60.67
+   },
+   {
+    "resi": "207",
+    "dist": 76.67
+   },
+   {
+    "resi": "351",
+    "dist": 123.14
+   },
+   {
+    "resi": "295",
+    "dist": 135.05
+   }
+  ],
+  "_atoms": null
+ },
+ "WT": {
+  "cif": "model_0.cif",
+  "chains": [
+   "A",
+   "B"
+  ],
+  "n_prot_heavy": 8519,
+  "has_Zn": true,
+  "zn_coordinating_atoms_<=4.0A": [
+   {
+    "chain": "A",
+    "resi": "27",
+    "comp": "CYS",
+    "atom": "SG",
+    "elem": "S",
+    "dist": 1.82
+   },
+   {
+    "chain": "B",
+    "resi": "238",
+    "comp": "HIS",
+    "atom": "NE2",
+    "elem": "N",
+    "dist": 2.01
+   },
+   {
+    "chain": "A",
+    "resi": "27",
+    "comp": "CYS",
+    "atom": "CB",
+    "elem": "C",
+    "dist": 2.58
+   },
+   {
+    "chain": "B",
+    "resi": "238",
+    "comp": "HIS",
+    "atom": "CD2",
+    "elem": "C",
+    "dist": 2.61
+   },
+   {
+    "chain": "B",
+    "resi": "295",
+    "comp": "HIS",
+    "atom": "ND1",
+    "elem": "N",
+    "dist": 2.69
+   },
+   {
+    "chain": "A",
+    "resi": "25",
+    "comp": "CYS",
+    "atom": "SG",
+    "elem": "S",
+    "dist": 2.87
+   },
+   {
+    "chain": "B",
+    "resi": "238",
+    "comp": "HIS",
+    "atom": "CE1",
+    "elem": "C",
+    "dist": 3.24
+   },
+   {
+    "chain": "B",
+    "resi": "295",
+    "comp": "HIS",
+    "atom": "CE1",
+    "elem": "C",
+    "dist": 3.47
+   },
+   {
+    "chain": "B",
+    "resi": "295",
+    "comp": "HIS",
+    "atom": "CG",
+    "elem": "C",
+    "dist": 3.62
+   },
+   {
+    "chain": "A",
+    "resi": "27",
+    "comp": "CYS",
+    "atom": "CA",
+    "elem": "C",
+    "dist": 3.85
+   },
+   {
+    "chain": "B",
+    "resi": "238",
+    "comp": "HIS",
+    "atom": "CG",
+    "elem": "C",
+    "dist": 3.9
+   }
+  ],
+  "zn_coord_chains": [
+   "A",
+   "B"
+  ],
+  "interface_AB_atom_contacts_<=4.0A": 448,
+  "interface_res_nesprin(A)": [
+   9,
+   12,
+   13,
+   15,
+   17,
+   19,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   32,
+   35,
+   36,
+   39,
+   42,
+   43,
+   46,
+   53,
+   103,
+   107,
+   113,
+   114,
+   120,
+   124,
+   127,
+   132,
+   136,
+   137,
+   141,
+   144,
+   205,
+   208,
+   209,
+   211,
+   212,
+   215,
+   219,
+   222,
+   223,
+   234,
+   237,
+   238,
+   241,
+   242,
+   244,
+   245,
+   248,
+   277,
+   281,
+   284,
+   285,
+   287,
+   288,
+   289,
+   291,
+   292,
+   294,
+   295,
+   299,
+   302,
+   303,
+   306,
+   307,
+   310,
+   313,
+   314,
+   316,
+   390,
+   440,
+   446
+  ],
+  "interface_res_AKAP6(B,model#)": [
+   56,
+   63,
+   223,
+   224,
+   228,
+   229,
+   231,
+   232,
+   235,
+   236,
+   238,
+   239,
+   242,
+   289,
+   291,
+   292,
+   293,
+   295,
+   296,
+   297,
+   300,
+   302,
+   303,
+   306,
+   309,
+   310,
+   311,
+   312,
+   341,
+   344,
+   349,
+   353,
+   389,
+   392,
+   393,
+   396,
+   397,
+   402,
+   403,
+   404,
+   405,
+   406,
+   407,
+   409,
+   410,
+   413,
+   414,
+   417,
+   418,
+   498,
+   502,
+   505,
+   511,
+   514,
+   517,
+   518,
+   521,
+   525,
+   547,
+   577,
+   580,
+   581,
+   584,
+   585,
+   588,
+   589,
+   591,
+   592,
+   595,
+   596,
+   599,
+   603
+  ],
+  "interface_res_AKAP6(B,native=+584)": [
+   640,
+   647,
+   807,
+   808,
+   812,
+   813,
+   815,
+   816,
+   819,
+   820,
+   822,
+   823,
+   826,
+   873,
+   875,
+   876,
+   877,
+   879,
+   880,
+   881,
+   884,
+   886,
+   887,
+   890,
+   893,
+   894,
+   895,
+   896,
+   925,
+   928,
+   933,
+   937,
+   973,
+   976,
+   977,
+   980,
+   981,
+   986,
+   987,
+   988,
+   989,
+   990,
+   991,
+   993,
+   994,
+   997,
+   998,
+   1001,
+   1002,
+   1082,
+   1086,
+   1089,
+   1095,
+   1098,
+   1101,
+   1102,
+   1105,
+   1109,
+   1131,
+   1161,
+   1164,
+   1165,
+   1168,
+   1169,
+   1172,
+   1173,
+   1175,
+   1176,
+   1179,
+   1180,
+   1183,
+   1187
+  ],
+  "tightest_AB_contacts": [
+   {
+    "A": "ALA114:O",
+    "B": "LYS306:NZ",
+    "B_native": 890,
+    "d": 2.31
+   },
+   {
+    "A": "GLU212:OE1",
+    "B": "TYR418:OH",
+    "B_native": 1002,
+    "d": 2.38
+   },
+   {
+    "A": "ASP19:OD1",
+    "B": "ARG289:CD",
+    "B_native": 873,
+    "d": 2.4
+   },
+   {
+    "A": "CYS25:O",
+    "B": "LYS242:NZ",
+    "B_native": 826,
+    "d": 2.43
+   },
+   {
+    "A": "LYS302:NZ",
+    "B": "GLU591:OE1",
+    "B_native": 1175,
+    "d": 2.46
+   },
+   {
+    "A": "LYS36:NZ",
+    "B": "GLU236:OE1",
+    "B_native": 820,
+    "d": 2.51
+   },
+   {
+    "A": "ASP24:OD1",
+    "B": "LYS292:NZ",
+    "B_native": 876,
+    "d": 2.51
+   },
+   {
+    "A": "GLN285:OE1",
+    "B": "ARG588:NH1",
+    "B_native": 1172,
+    "d": 2.54
+   },
+   {
+    "A": "ARG53:NH2",
+    "B": "ALA311:O",
+    "B_native": 895,
+    "d": 2.58
+   },
+   {
+    "A": "GLU294:O",
+    "B": "GLN599:NE2",
+    "B_native": 1183,
+    "d": 2.6
+   },
+   {
+    "A": "GLU310:OE1",
+    "B": "ARG588:NE",
+    "B_native": 1172,
+    "d": 2.62
+   },
+   {
+    "A": "ASP245:OD1",
+    "B": "SER407:CB",
+    "B_native": 991,
+    "d": 2.62
+   }
+  ],
+  "nesprin_site_17_28": {
+   "17": {
+    "comp": "CYS",
+    "plddt": 49.2,
+    "key_atom": "SG",
+    "dist_to_Zn": 16.41
+   },
+   "24": {
+    "comp": "ASP",
+    "plddt": 69.6,
+    "key_atom": "CB",
+    "dist_to_Zn": 9.26
+   },
+   "25": {
+    "comp": "CYS",
+    "plddt": 75.6,
+    "key_atom": "SG",
+    "dist_to_Zn": 2.87
+   },
+   "26": {
+    "comp": "ASN",
+    "plddt": 65.4,
+    "key_atom": "CB",
+    "dist_to_Zn": 7.15
+   },
+   "27": {
+    "comp": "CYS",
+    "plddt": 73.4,
+    "key_atom": "SG",
+    "dist_to_Zn": 1.82
+   },
+   "28": {
+    "comp": "ASP",
+    "plddt": 68.8,
+    "key_atom": "CB",
+    "dist_to_Zn": 8.51
+   }
+  },
+  "nesprin_CysSG_to_Zn": [
+   {
+    "resi": "27",
+    "dist": 1.82
+   },
+   {
+    "resi": "25",
+    "dist": 2.87
+   },
+   {
+    "resi": "112",
+    "dist": 14.99
+   },
+   {
+    "resi": "17",
+    "dist": 16.41
+   },
+   {
+    "resi": "115",
+    "dist": 18.59
+   },
+   {
+    "resi": "121",
+    "dist": 20.12
+   },
+   {
+    "resi": "105",
+    "dist": 24.77
+   },
+   {
+    "resi": "139",
+    "dist": 41.86
+   },
+   {
+    "resi": "72",
+    "dist": 70.08
+   },
+   {
+    "resi": "231",
+    "dist": 70.49
+   },
+   {
+    "resi": "207",
+    "dist": 88.81
+   },
+   {
+    "resi": "351",
+    "dist": 135.69
+   },
+   {
+    "resi": "295",
+    "dist": 149.78
+   }
+  ],
+  "_atoms": null
+ },
+ "superposition_WTvsMUT": {
+  "superposed_on": "AKAP6 chain B CA",
+  "n_akap6_CA": 603,
+  "AKAP6_CA_rmsd_after_fit": 45.83,
+  "nesprin_CA_rmsd_(AKAP6-framed)": 38.51,
+  "n_nesprin_CA": 450,
+  "Zn_displacement_A": 17.85
+ },
+ "numpy": true
+}

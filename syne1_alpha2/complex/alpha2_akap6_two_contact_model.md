@@ -199,6 +199,11 @@ literature's "CK2 is essential" claims were partly off-target; Licciardello & Wo
 - **Separability.** Deleting the α2 N-terminus (Δ1–29) or mutating C25A/C27A should **abolish Contact
   2 but leave Contact 1 intact** → a weakened-but-retained, now zinc-*independent* interaction (not a
   clean knockout). AF3 Δ1–29 and CxCD→Ala runs already collapse the zinc bridge (`af3_zinc_results.md`).
+  **Tested & confirmed in silico** on the full-length 585–1187 model with a clean two-cysteine mutant
+  (C25A/C27A, Asp28 retained): across all 5 AF3 models the Zn↔AKAP6 PAE collapses (WT 2.2 Å → mutant
+  10.6–24.7 Å), His822/His879 never coordinate Zn, and the nesprin 9–53 ↔ AKAP6 807–896 clasp face is
+  deleted from the interface while the spectrin contact (Contact 1) is unchanged (ipTM ≈ 0.5 in both).
+  Full write-up: [`alpha2_akap6_cys_mutant_clasp.md`](alpha2_akap6_cys_mutant_clasp.md).
 - **Symmetric metal-ligand test.** AKAP6 **H822A/H879A** should break the interaction as cleanly as
   nesprin **C25A/C27A** — a 2+2 prediction orthogonal to zinc chelation (EDTA/TPEN) co-IP.
 - **Zinc-titratable saturable binding** of the α2 N-terminal peptide to AKAP6-SR1 by the same
