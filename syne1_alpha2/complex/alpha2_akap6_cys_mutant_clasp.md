@@ -35,9 +35,13 @@ relationship to AKAP6 and the α2‑unique N‑terminus detaches from the AKAP6 
 weakened‑but‑retained, now zinc‑*independent* interaction — not a clean knockout — exactly as
 the two‑contact model predicts.
 
-**Interactive viewer:** [`viewer/alpha2_akap6_wt_vs_2CA.html`](../viewer/alpha2_akap6_wt_vs_2CA.html)
-— self‑contained side‑by‑side WT vs 2CA, with the Zn–ligand bonds drawn live from the coordinates
-(WT = 4 clasp bonds; mutant = 0–2, backbone/internal only).
+**Interactive viewers** (self‑contained, offline):
+- [`viewer/alpha2_akap6_wt_vs_2CA.html`](../viewer/alpha2_akap6_wt_vs_2CA.html) — side‑by‑side WT vs
+  2CA, Zn–ligand bonds drawn live from the coordinates (WT = 4 clasp bonds; mutant = 0–2).
+- [`viewer/alpha2_akap6_hisface_extension.html`](../viewer/alpha2_akap6_hisface_extension.html) —
+  (1) His‑face overlay: mutant superposed on WT on SR1 (Cα RMSD ≈ 3 Å) showing the His side chains
+  barely move while the N‑terminus undocks; (2) AKAP6 extension: WT (Rg 62 Å, extended) vs mutant
+  (Rg 41 Å, compact) at matched scale.
 
 ## 2. Confidence (best model each; all 5 mutant models consistent)
 
