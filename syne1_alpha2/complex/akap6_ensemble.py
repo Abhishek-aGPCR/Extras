@@ -97,9 +97,17 @@ def mean_plddt(p,rs):
 
 wtdir,mutdir,outp=sys.argv[1],sys.argv[2],sys.argv[3]
 def models(d):
-    return {int(re.search(r'model_(\d+)\.cif',p).group(1)):p for p in glob.glob(os.path.join(d,"*_model_*.cif"))}
+    out={}
+    for p in glob.glob(os.path.join(d,"*model_*.cif")):
+        m=re.search(r'model_(\d+)\.cif',p)
+        if m: out[int(m.group(1))]=p
+    return out
 def sums(d):
-    return {int(re.search(r'(\d+)\.json',p).group(1)):p for p in glob.glob(os.path.join(d,"*summary_confidences*.json"))}
+    out={}
+    for p in glob.glob(os.path.join(d,"*summary_confidences*.json")):
+        m=re.search(r'summary_confidences_(\d+)',p) or re.search(r'model_(\d+)_summary',p)
+        if m: out[int(m.group(1))]=p
+    return out
 WTm,MUm=models(wtdir),models(mutdir); WTs,MUs=sums(wtdir),sums(mutdir)
 WT={i:load(p) for i,p in sorted(WTm.items())}; MU={i:load(p) for i,p in sorted(MUm.items())}
 WTS={i:summ(p) for i,p in WTs.items()}; MUS={i:summ(p) for i,p in MUs.items()}
