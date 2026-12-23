@@ -42,6 +42,10 @@ Contact 2 undocked (20.4 → 0.6 residues), spectrin Contact 1 kept (~52/55), AK
 strong evidence that His822/His879 are the genuine AKAP6 Zn ligands.
 
 **Interactive viewers** (self‑contained, offline):
+- ⭐ [`viewer/alpha2_akap6_structure_atlas.html`](../viewer/alpha2_akap6_structure_atlas.html) —
+  **master viewer: all structure data in one file.** 5 tabs — (1) complex overview (two contacts),
+  (2) clasp 3‑way, (3) spectrin‑repeat fold, (4) AKAP6 extension, (5) full‑length control. The
+  single‑file consolidation of everything below.
 - [`viewer/alpha2_akap6_3way_wt_cys_his.html`](../viewer/alpha2_akap6_3way_wt_cys_his.html) — **3‑way
   WT / C25A·C27A / H822A·H879A.** Tab 1 clasp (live Zn bonds; WT bridges both chains, C25A/C27A broken
   from the nesprin side, H822A/H879A from the AKAP6 side). Tab 2 spectrin‑repeat fold (SR1 of all three
